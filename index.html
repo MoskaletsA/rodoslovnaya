@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><style>:root{color-scheme:light;box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Родословная: Москальцы и Прокоповы</title>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Наша родословная</title><style>:root{color-scheme:light;box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Родословная: Москальцы и Прокоповы</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -246,6 +246,147 @@ body.big .card .gn{font-size:17px} body.big .card .meta{font-size:14px} body.big
 .sendbar p{margin:0 0 12px}
 .status{margin-top:10px;font-weight:600;color:var(--stamp)}
 
+
+/* ===== v2: фокус, раскрывающийся список, форма ===== */
+.views{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 4px}
+.seg .btn{min-width:110px}
+.intro{margin:0;max-width:60ch;color:var(--ink-2);font-size:1.02em}
+.how{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:6px;color:var(--ink-2);font-size:.98em}
+.how b{color:var(--ink)}
+#focusSec,#treeSec,#chartSec{margin-top:18px}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:0 0 14px;font-size:.95em}
+.crumbs button{appearance:none;border:0;background:none;padding:6px 2px;font:inherit;color:var(--stamp);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.crumbs span.sep{color:var(--ink-3)}
+.crumbs b{padding:6px 2px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);gap:0 28px;align-items:center}
+.fcol{display:grid;gap:14px}
+.fcol h4{margin:0;font:600 .78em/1.3 var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.grp{display:grid;gap:10px;padding-left:14px;border-left:2px solid var(--rule-strong)}
+.grp .gl{font-size:.82em;color:var(--ink-3)}
+.fc{position:relative;display:block;width:100%;text-align:left;padding:12px 14px;border-radius:12px;border:1.5px solid var(--rule-strong);background:var(--card);color:var(--ink);font:inherit;box-shadow:var(--shadow)}
+button.fc{cursor:pointer}
+button.fc:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
+.fc .sn{display:block;font:500 .72em/1.3 var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.fc .gn{display:block;font:700 1.05em/1.25 var(--f-display)}
+.fc .mt{display:block;margin-top:3px;font-size:.86em;color:var(--ink-2)}
+.fc .more{display:block;margin-top:6px;font:600 .82em/1.2 var(--f-ui);color:var(--stamp)}
+.fc.s-doc{border-color:var(--stamp)}
+.fc.unk{background:transparent;border-style:dashed;box-shadow:none;color:var(--ink-3)}
+.fc.main{padding:18px;border-width:2px;border-color:var(--stamp)}
+.fc.main .gn{font-size:1.45em}
+.fc.main .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.fnote{margin:0;color:var(--ink-2);font-size:.95em}
+@media (max-width:760px){
+  .fgrid{grid-template-columns:minmax(0,1fr);gap:22px}
+  .fcol.c2 .grp, .fcol.c3 .grp{grid-template-columns:1fr 1fr;padding-left:0;border-left:0}
+  .fcol.c3{grid-template-columns:1fr}
+  .grp .gl{grid-column:1/-1}
+}
+.tl{list-style:none;margin:0;padding:0}
+.tl .tl{margin-left:12px;padding-left:12px;border-left:2px solid var(--rule)}
+.tr{display:flex;align-items:stretch;gap:8px;margin:0 0 8px}
+.tr .nmb{flex:1;min-width:0;display:block;text-align:left;padding:10px 12px;border-radius:12px;border:1.5px solid var(--rule-strong);background:var(--card);color:var(--ink);font:inherit;box-shadow:var(--shadow);cursor:pointer}
+.tr .nmb.s-doc{border-color:var(--stamp)}
+.tr .nmb.self{background:var(--ink);color:var(--paper);border-color:var(--ink);cursor:default}
+.tr .nmb .gn{display:block;font:700 1.02em/1.25 var(--f-display)}
+.tr .nmb .mt{display:block;font-size:.84em;color:var(--ink-2)}
+.tr .nmb.self .mt{color:var(--paper);opacity:.75}
+.tr .tg{flex:none;width:96px;border-radius:12px;border:1.5px solid var(--stamp);background:var(--card);color:var(--stamp);font:600 .8em/1.2 var(--f-ui);cursor:pointer;padding:6px}
+.tr .tg[aria-expanded="true"]{background:var(--stamp);color:var(--card)}
+.tr .tg:focus-visible,.tr .nmb:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
+.addbox{margin-top:48px;max-width:760px;padding:20px;border-radius:14px;background:var(--card);border:2px solid var(--stamp)}
+.addbox h2{margin:0 0 8px;font:700 1.4em/1.2 var(--f-display)}
+.addbox p{margin:0 0 12px;color:var(--ink-2)}
+.sheet .addhist{display:flex;width:100%;margin-top:14px}
+.modal{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center;background:var(--scrim)}
+.modal[hidden]{display:none}
+@media (min-width:720px){.modal{align-items:center}}
+.mbox{width:min(560px,100vw);max-height:94vh;overflow:auto;overscroll-behavior:contain;background:var(--card);border-radius:16px 16px 0 0;padding:20px max(18px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));box-shadow:0 -12px 32px rgba(0,0,0,.15)}
+@media (min-width:720px){.mbox{border-radius:16px}}
+.mbox h2{margin:0;font:700 1.3em/1.2 var(--f-display)}
+.mbox .mtop{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.mbox .close{flex:none;width:52px;height:52px;font-size:28px;border-radius:50%;border:1px solid var(--rule);background:var(--card);color:var(--ink-2);cursor:pointer}
+.fld{margin-top:16px}
+.fld label{display:block;font-weight:600;margin-bottom:6px}
+.fld .hint2{display:block;font-weight:400;font-size:.88em;color:var(--ink-2);margin-top:2px}
+.fld input[type=text],.fld textarea{width:100%;padding:12px;border-radius:10px;border:1.5px solid var(--rule-strong);background:var(--paper);color:var(--ink);font:inherit}
+.fld input[type=text]{min-height:52px}
+.fld textarea{min-height:160px;resize:vertical}
+.filebtn{position:relative;overflow:hidden}
+.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.flist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.flist li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;background:var(--paper);font-size:.9em}
+.flist button{border:0;background:none;color:var(--warn);font:inherit;cursor:pointer;padding:6px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.msend{display:flex;width:100%;margin-top:20px}
+.mstatus{margin-top:12px;font-weight:600}
+.mstatus.err{color:var(--warn)}
+.done{text-align:center;padding:24px 4px}
+.done h2{margin-bottom:10px}
+
+.srch{margin-top:14px;max-width:560px;position:relative}
+.srch label{display:block;font-weight:600;margin-bottom:6px}
+.srch input{width:100%;min-height:52px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--rule-strong);background:var(--card);color:var(--ink);font:inherit}
+.srch input:focus{outline:3px solid var(--stamp);outline-offset:2px}
+.qres[hidden]{display:none}
+.qres{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.qres button{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:10px;border:1.5px solid var(--rule-strong);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.qres button:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
+.qres .gn{display:block;font:700 1em/1.25 var(--f-display)}
+.qres .mt{display:block;font-size:.84em;color:var(--ink-2)}
+.qres .none{padding:8px 2px;color:var(--ink-2)}
+
+.prompts{margin-top:14px;padding:14px;border-radius:12px;background:var(--stamp-wash);border:1px dashed var(--stamp)}
+.prompts h3{margin:0 0 4px;font:700 1em/1.3 var(--f-display)}
+.prompts h3+p{margin:0 0 8px;font-size:.88em;color:var(--ink-2)}
+.prompts ul{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}
+.prompts ul:last-child{margin-bottom:0}
+.prompts button{display:block;width:100%;text-align:left;padding:9px 12px;border-radius:10px;border:1px solid var(--rule-strong);background:var(--card);color:var(--ink);font:inherit;font-size:.95em;cursor:pointer}
+.prompts button::before{content:"+ ";color:var(--stamp);font-weight:700}
+.prompts button:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
+
+.pchips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.pchip{appearance:none;border:1.5px solid var(--stamp);background:var(--stamp-wash);color:var(--stamp);border-radius:999px;padding:8px 14px;font:600 .92em/1.2 var(--f-ui);cursor:pointer;min-height:40px}
+.pchip:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:14px}
+.gph{appearance:none;border:0;padding:0;background:var(--paper);border-radius:8px;overflow:hidden;aspect-ratio:1;cursor:zoom-in}
+.gph img{width:100%;height:100%;object-fit:cover;display:block}
+.gal.short .gph:nth-child(n+10){display:none}
+.gcap{margin:6px 0 0!important;font-size:.82em;color:var(--ink-3)}
+.plist2{list-style:none;padding:0!important;margin:0;display:grid;gap:6px}
+.plist2 button{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:10px;border:1.5px solid var(--rule-strong);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.plist2 b{display:block;font-family:var(--f-display)}
+.plist2 span{display:block;font-size:.85em;color:var(--ink-2)}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(10,10,14,.92);display:flex;align-items:center;justify-content:center;padding:56px 8px 16px}
+.lb[hidden]{display:none}
+.lb figure{margin:0;max-width:100%;max-height:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
+.lb img{max-width:100%;max-height:78vh;object-fit:contain;border-radius:6px}
+.lb figcaption{color:#eee;font-size:.95em;text-align:center;max-width:60ch}
+.lb button{position:absolute;width:56px;height:56px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:30px;cursor:pointer}
+.lbx{top:10px;right:10px}.lbp{left:8px;top:50%}.lbn{right:8px;top:50%}
+.fc.main .pchips{margin-top:12px}
+
+.plink{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;border-radius:12px;border:2px solid var(--stamp);background:var(--stamp-wash);color:var(--ink);font:inherit;cursor:pointer;min-height:60px}
+.plink .pi{font-size:1.4em;flex:none}
+.plink .pt{flex:1;min-width:0}
+.plink .pt b{display:block;font:700 1.05em/1.2 var(--f-display);color:var(--stamp)}
+.plink .pt span{display:block;font-size:.88em;color:var(--ink-2)}
+.plink .pa{flex:none;font:700 1.6em/1 var(--f-ui);color:var(--stamp)}
+.plink:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
+.pchips{flex-direction:column}
+.acc{margin-top:22px;border:1.5px solid var(--rule-strong);border-radius:12px;background:var(--card)}
+.acc summary{cursor:pointer;padding:14px 16px;font:700 1.02em/1.3 var(--f-display);list-style:none;display:flex;justify-content:space-between;gap:10px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"▾";color:var(--stamp)}
+.acc[open] summary::after{content:"▴"}
+.acc .plist2{padding:0 12px 12px!important}
+
+.alist{list-style:none;padding:0!important;margin:8px 0 0;display:grid;gap:8px}
+.alink{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;border:1.5px solid var(--rule-strong);background:var(--card);color:var(--ink);text-decoration:none}
+.alink .ai{flex:none;width:44px;height:44px;border-radius:50%;background:var(--stamp);color:#fff;display:grid;place-items:center;font-size:1em}
+.alink b{display:block;font-family:var(--f-display)}
+.alink span span{display:block;font-size:.86em;color:var(--ink-2)}
+
 @media (prefers-reduced-motion:reduce){
   button.card,.sheet{transition:none}
   button.card:hover{transform:none}
@@ -254,31 +395,32 @@ body.big .card .gn{font-size:17px} body.big .card .meta{font-size:14px} body.big
 
 <div class="page">
   <header class="head">
-    <p class="eyebrow">Родословное древо семьи · собрала Алёна Москалец</p>
-    <h1>Москальцы и Игнатьевы</h1>
-    <div class="help" role="note">
-      <h2>Как смотреть</h2>
-      <ol>
-        <li>Найдите человека в списке ниже. Люди разложены по семьям: Москальцы, Безручко, Игнатьевы, Григорьевы, Прокоповы, Казанцевы, Пивновы и Мещёркины.</li>
-        <li><b>Нажмите на имя</b> — откроется рассказ: когда родился, где жил, что о нём известно и откуда это известно.</li>
-        <li>Чтобы вернуться, нажмите большую кнопку <b>«Закрыть»</b> или крестик вверху.</li>
-        <li>В самом низу — <b>вопросы</b>. Если что-то помните, напишите там, и ответ придёт Алёне.</li>
-      </ol>
-      <div class="tools">
-        <div class="seg" role="group" aria-label="Как показать древо">
-          <button class="btn" id="vList" type="button" aria-pressed="true">Списком</button>
-          <button class="btn" id="vChart" type="button" aria-pressed="false">Схемой</button>
-        </div>
-        <button class="btn" id="bigText" type="button" aria-pressed="false">Крупнее шрифт</button>
-        <a class="btn" href="#ask">К вопросам ↓</a>
+    <p class="eyebrow">Семейный архив · собрала Алёна Москалец</p>
+    <h1>Наша родословная</h1>
+    <p class="intro">Предки Алёны по папе и по маме: Москальцы, Безручко, Падалки, Игнатьевы, Григорьевы, Прокоповы, Казанцевы, Пивновы и Мещёркины. Всё, что удалось найти в архивах и узнать от родных.</p>
+    <ul class="how">
+      <li><b>Нажмите на человека</b>, чтобы увидеть, что о нём известно.</li>
+      <li><b>«Дополнить историю»</b> — если вы что-то помните или у вас есть фото и документы.</li>
+    </ul>
+    <div class="views">
+      <div class="seg" role="group" aria-label="Как показать древо">
+        <button class="btn" id="vFocus" type="button" aria-pressed="false">Древо</button>
+        <button class="btn" id="vTree" type="button" aria-pressed="false">Списком</button>
+        <button class="btn" id="vChart" type="button" aria-pressed="false">Целиком</button>
       </div>
+      <button class="btn" id="bigText" type="button" aria-pressed="false">Крупнее шрифт</button>
     </div>
-    <p class="lede">Шесть фамильных линий. Отцовская: донбасские Москальцы и Безручко, уральские казаки Игнатьевы и сибирские Григорьевы. Нажмите на человека, чтобы увидеть, что о нём известно, откуда это известно и как он связан с вами. Материнская линия: Прокоповы и Казанцевы под Искитимом, Пименовы (Пивновы), Мещёркины и Афиногенцевы из пензенской деревни Ушинка — там древо доходит до 1727 года.</p>
-    <ul class="legend" id="legend" aria-label="Обозначения"></ul>
+    <div class="srch">
+      <label for="q">Найти человека</label>
+      <input id="q" type="search" placeholder="Имя, фамилия или село" autocomplete="off" aria-controls="qres">
+      <ul id="qres" class="qres" hidden></ul>
+    </div>
   </header>
 
-  <div class="plist" id="plist" aria-label="Люди по семьям"></div>
+  <section id="focusSec" aria-label="Древо" hidden><nav class="crumbs" id="crumbs" aria-label="Путь от Алёны"></nav><div class="fgrid" id="fgrid"></div></section>
+  <section id="treeSec" aria-label="Список" hidden><ul class="tl" id="tlist"></ul></section>
   <section aria-label="Древо" id="chartSec" hidden>
+    <ul class="legend" id="legend" aria-label="Обозначения"></ul>
     <div class="scroller" id="scroller">
       <div class="chart" id="chart">
         <svg class="links" id="links" aria-hidden="true"></svg>
@@ -290,7 +432,7 @@ body.big .card .gn{font-size:17px} body.big .card .meta{font-size:14px} body.big
 
   <section class="map" aria-labelledby="map-h">
     <h2 id="map-h">Места</h2>
-    <p class="sub">Одиннадцать мест, от Слобожанщины до Кузбасса. Нажмите на точку: откроется история места — когда и как оно появилось, откуда туда приходили люди, кто там жил и чем занимался — и ссылка, чтобы посмотреть само место на OpenStreetMap.</p>
+    <p class="sub">Нажмите на точку, чтобы прочитать об этом месте.</p>
     <div class="mapwrap"><div id="lmap" role="region" aria-label="Карта мест семьи"></div></div>
     <ul class="maplg">
       <li><i style="background:var(--stamp)"></i>Родовые места, где семья жила поколениями</li>
@@ -315,23 +457,13 @@ body.big .card .gn{font-size:17px} body.big .card .meta{font-size:14px} body.big
     </ul>
   </section>
 
-  <section class="ask" id="ask" aria-labelledby="ask-h">
-    <h2 id="ask-h">Помогите дополнить</h2>
-    <p class="sub">Если что-то помните, хотя бы примерно, напишите. Отвечать на все вопросы не нужно — достаточно одного. Годы можно писать «около 1920», имена — как называли дома.</p>
-    <div id="qwrap"></div>
-    <div class="q"><label for="aName">Как вас зовут и кем вы приходитесь семье</label><input type="text" id="aName" autocomplete="name" placeholder="Например: Ирина, внучка Галины Павловны"></div>
-    <div class="sendbar">
-      <p>Когда напишете, нажмите одну из кнопок. Откроется WhatsApp или Telegram — выберите там Алёну и нажмите «Отправить».</p>
-      <div class="tools" style="margin-top:0">
-        <a class="btn solid" id="sWa" href="#" target="_blank" rel="noopener">Отправить в WhatsApp</a>
-        <a class="btn" id="sTg" href="#" target="_blank" rel="noopener">Отправить в Telegram</a>
-        <button class="btn" id="sCopy" type="button">Скопировать текст</button>
-      </div>
-      <p class="status" id="sStatus" role="status" aria-live="polite"></p>
-    </div>
+  <section class="addbox" id="ask" aria-labelledby="ask-h">
+    <h2 id="ask-h">Расскажите, что помните</h2>
+    <p>Любая история, имя, дата или старая фотография помогут. Можно написать про конкретного человека — для этого откройте его и нажмите «Дополнить историю». Или просто расскажите о семье здесь.</p>
+    <button class="btn solid" type="button" id="addGeneral">Рассказать о семье</button>
   </section>
 
-  <p class="foot">Источники: метрические книги Оренбургского (ф. 173) и Донецкого (ф. 378) архивов через Яндекс Поиск по архивам и FamilySearch, базы Челябинского архива («Книга памяти жертв репрессий», «Награды Родины», «Проверенные граждане»), «Память героев Великой войны», «Память народа» и семейные документы. Сведения о живых родственниках ограничены именами. Имя отца взято из семейного древа — поправьте, если ошибка.</p>
+  <p class="foot">Источники: метрические книги, ревизские сказки и переписи из архивов Донецка, Харькова, Сум, Оренбурга, Пензы и Новосибирска (через FamilySearch и «Яндекс Поиск по архивам»), военные базы «Память народа» и «Мемориал», рассказы родных. О живых людях здесь только имена.</p>
 </div>
 
 <div class="scrim" id="scrim" hidden></div>
@@ -341,10 +473,34 @@ body.big .card .gn{font-size:17px} body.big .card .meta{font-size:14px} body.big
     <button class="close" id="close" type="button" aria-label="Закрыть">×</button>
   </div>
   <div id="sheet-body"></div>
-  <button class="btn solid back" id="close2" type="button">Закрыть и вернуться к списку</button>
+  <button class="btn addhist" id="addHere" type="button">Дополнить историю</button>
+  <button class="btn solid back" id="close2" type="button">Закрыть</button>
 </aside>
+<div class="modal" id="modal" hidden>
+  <div class="mbox" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <div id="mform">
+      <div class="mtop"><h2 id="m-title">Дополнить историю</h2><button class="close" id="mclose" type="button" aria-label="Закрыть">×</button></div>
+      <p class="fnote" id="m-about"></p>
+      <div class="prompts" id="mPrompts"></div>
+      <div class="fld"><label for="fText">Что вы знаете или помните<span class="hint2">Пишите как рассказали бы вслух. Можно примерно: «кажется», «около 1950-го».</span></label><textarea id="fText"></textarea></div>
+      <div class="fld"><label>Фото или документы<span class="hint2">Можно сфотографировать прямо сейчас. До 8 файлов.</span></label>
+        <span class="btn filebtn">Прикрепить фото или файл<input type="file" id="fFiles" accept="image/*,application/pdf" multiple></span>
+        <ul class="flist" id="fList"></ul></div>
+      <div class="fld"><label for="fName">Ваше имя<span class="hint2">И кем вы приходитесь семье, например «Ирина, внучка Галины Павловны».</span></label><input type="text" id="fName" autocomplete="name"></div>
+      <div class="fld"><label for="fContact">Как с вами связаться<span class="hint2">Телефон или почта, если хотите, чтобы Алёна могла переспросить. Необязательно.</span></label><input type="text" id="fContact"></div>
+      <div class="hp" aria-hidden="true"><label>Не заполняйте<input type="text" id="fHp" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn solid msend" id="fSend" type="button">Отправить Алёне</button>
+      <p class="mstatus" id="fStatus" role="status" aria-live="polite"></p>
+    </div>
+    <div class="done" id="mdone" hidden>
+      <h2>Спасибо!</h2>
+      <p>Алёна получила ваш рассказ.</p>
+      <button class="btn solid" id="mok" type="button">Закрыть</button>
+    </div>
+  </div>
+</div>
 
-<script>/* @preserve
+<script>window.PUBLIC_SITE=true;</script><script>/* @preserve
  * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
  * (c) 2010-2023 Vladimir Agafonkin, (c) 2010-2011 CloudMade
  */
@@ -615,7 +771,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 const counts = {};
 ids.forEach(k => { const st = P[k].st; counts[st] = (counts[st] || 0) + 1; });
 document.getElementById('legend').innerHTML = ['doc','family','version','patr','unknown'].map(st =>
-  `<li><span class="sw ${st}"></span><span>${STATUS[st].label}${STATUS[st].hint ? ', ' + STATUS[st].hint : ''}</span><b>${counts[st] || 0}</b></li>`).join('');
+  `<li><span class="sw ${st}"></span><span>${STATUS[st].label}</span></li>`).join('');
 
 /* cards */
 const chart = document.getElementById('chart');
@@ -653,24 +809,34 @@ function layout() {
   const W = narrow ? 170 : 188, GX = narrow ? 26 : 34, TOP = 44, GY = 10;
   ids.forEach(k => { P[k].el.style.width = W + 'px'; });
   ids.forEach(k => { P[k].h = P[k].el.offsetHeight; P[k].x = P[k].gen * (W + GX); });
-  let cursor = TOP;
-  (function place(id) {
+  /* компактная укладка: поддеревья отца и матери сдвигаются вплотную по колонкам, без пустых полос */
+  function lay(id) {
     const n = P[id], ps = [n.f, n.m].filter(Boolean);
-    if (!ps.length) { n.y = cursor; cursor += n.h + GY; return; }
-    ps.forEach(place);
-    cursor += GAP_AFTER[n.gen] || 0;
-    const cs = ps.map(k => P[k].y + P[k].h / 2);
-    n.y = cs.reduce((a, b) => a + b) / cs.length - n.h / 2;
-  })('self');
-  for (let g = maxGen; g >= 0; g--) {
-    const col = ids.map(k => P[k]).filter(n => n.gen === g);
-    col.forEach(n => {
-      const ps = [n.f, n.m].filter(Boolean);
-      if (ps.length) { const cs = ps.map(k => P[k].y + P[k].h / 2); n.y = cs.reduce((a, b) => a + b) / cs.length - n.h / 2; }
+    let nodes = [], c = {};
+    ps.forEach((pk, i) => {
+      const t = lay(pk);
+      let off = 0;
+      if (i > 0) {
+        Object.keys(t.c).forEach(g => { if (c[g]) off = Math.max(off, c[g][1] + GY + (GAP_AFTER[n.gen] || 0) - t.c[g][0]); });
+      }
+      t.nodes.forEach(k => { P[k].y += off; });
+      Object.keys(t.c).forEach(g => {
+        const v = [t.c[g][0] + off, t.c[g][1] + off];
+        c[g] = c[g] ? [Math.min(c[g][0], v[0]), Math.max(c[g][1], v[1])] : v;
+      });
+      nodes = nodes.concat(t.nodes);
     });
-    col.sort((a, b) => a.y - b.y);
-    col.forEach((n, i) => { const min = i ? col[i - 1].y + col[i - 1].h + GY : TOP; if (n.y < min) n.y = min; });
+    if (ps.length) {
+      const cs = ps.map(k => P[k].y + P[k].h / 2);
+      n.y = cs.reduce((x, y) => x + y) / cs.length - n.h / 2;
+    } else n.y = 0;
+    c[n.gen] = [n.y, n.y + n.h];
+    nodes.push(id);
+    return {nodes, c};
   }
+  const all = lay('self');
+  const minY = Math.min(...all.nodes.map(k => P[k].y));
+  all.nodes.forEach(k => { P[k].y += TOP - minY; });
   let H = 0;
   ids.forEach(k => { const n = P[k]; n.el.style.transform = `translate(${n.x}px, ${Math.round(n.y)}px)`; H = Math.max(H, n.y + n.h); });
   const Wt = (maxGen + 1) * W + maxGen * GX;
@@ -734,7 +900,7 @@ function render(n) {
   if (n.sibs) h += `<h3>Братья и сёстры</h3><p>${esc(n.sibs)}</p>`;
   if (n.src && n.src.length) h += `<h3>Источники</h3><ul class="src">${n.src.map(srcItem).join('')}</ul>`;
   if (n.caveat) h += `<p class="caveat" style="margin-top:12px">${esc(n.caveat)}</p>`;
-  if (n.next) h += `<h3>Что проверить дальше</h3><p>${esc(n.next)}</p>`;
+  if (n.next && !window.PUBLIC_SITE) h += `<h3>Что проверить дальше</h3><p>${esc(n.next)}</p>`;
   return h;
 }
 function select(id) {
@@ -862,8 +1028,8 @@ function openPlace(k) {
   if (p.came) h += `<h3>Откуда сюда приходили люди</h3><p>${esc(p.came)}</p>`;
   if (p.eth) h += `<h3>Кто здесь жил</h3><p>${esc(p.eth)}</p>`;
   if (p.work) h += `<h3>Чем занимались</h3><p>${esc(p.work)}</p>`;
-  if (p.life) h += `<h3>Как здесь жили наши</h3><p>${esc(p.life)}</p><p class="caveat">Связь занятий и обстоятельств с историей места — наша реконструкция, а не документ.</p>`;
-  if (p.arch) h += `<h3>Где искать</h3><p>${esc(p.arch)}</p>`;
+  if (p.life && !window.PUBLIC_SITE) h += `<h3>Как здесь жили наши</h3><p>${esc(p.life)}</p><p class="caveat">Связь занятий и обстоятельств с историей места — наша реконструкция, а не документ.</p>`;
+  if (p.arch && !window.PUBLIC_SITE) h += `<h3>Где искать</h3><p>${esc(p.arch)}</p>`;
   if (p.came||p.eth||p.work) h += `<p class="caveat">Разделы о переселенцах, жителях и занятиях — общая история края по справочной литературе, а не документы нашей семьи.</p>`;
   document.getElementById('sheet-body').innerHTML = h;
   sheet.scrollTop = 0;
@@ -872,123 +1038,352 @@ function openPlace(k) {
 }
 
 
-/* ===== версия для родных ===== */
+/* ===== версия для родных v2 ===== */
 (function(){
-  const FAMS = [
-    {t:'Москальцы и Безручко', sub:'Линия папы Алёны по отцу: Донбасс (Кураховка, Гродовка) и Харьковщина (Рябушки)', root:'viktor'},
-    {t:'Игнатьевы и Григорьевы', sub:'Линия папы Алёны по матери: уральские казаки и Сибирь', root:'nellya'},
-    {t:'Прокоповы и Казанцевы', sub:'Линия мамы Алёны по отцу: Искитим', root:'anatolyP'},
-    {t:'Пивновы, Мещёркины и Афиногенцевы', sub:'Линия мамы Алёны по матери: деревня Ушинка Пензенской губернии', root:'galina'}
-  ];
-  const GEN = ['','Родители Алёны','Бабушки и дедушки','Прадеды и прабабушки','Прапрадеды','3 «пра»','4 «пра»','5 «пра»','6 «пра»','7 «пра»'];
-  const list = document.getElementById('plist');
-  function under(root){ const out=[]; (function w(id){ const n=P[id]; if(!n) return; out.push(n); if(n.f) w(n.f); if(n.m) w(n.m); })(root); return out; }
-  let html = '';
-  FAMS.forEach(F => {
-    const ppl = under(F.root).filter(n => clickable(n.st));
-    const byGen = {};
-    ppl.forEach(n => (byGen[n.gen] = byGen[n.gen] || []).push(n));
-    html += `<section class="fam"><h2>${esc(F.t)}</h2><p class="famsub">${esc(F.sub)}</p>`;
-    Object.keys(byGen).map(Number).sort((a,b)=>a-b).forEach(g => {
-      html += `<p class="gen">${esc(GEN[g] || (g + '-е поколение'))}</p>`;
-      byGen[g].forEach(n => {
-        const yrs = n.d ? ' · ' + n.d : '';
-        html += `<button class="prow s-${n.st}" type="button" data-id="${esc(n.id)}"><span class="who"><span class="nm">${esc((n.sn ? n.sn + ' ' : '') + n.gn)}</span><span class="rl">${esc(relation(n) + yrs)}</span></span><span class="go">Открыть ›</span></button>`;
-      });
-    });
-    html += '</section>';
-  });
-  list.innerHTML = html;
-  list.addEventListener('click', e => { const b = e.target.closest('.prow'); if (b) select(b.dataset.id); });
+  const ENDPOINT = window.STORY_ENDPOINT || 'https://script.google.com/macros/s/AKfycbxQR15pjcTxZi2HyAG5-spI_2ENTnwH7OMekQgOQ2e_smPo_8QlxVqgdbCi63AgIlQbUw/exec';
+  const $ = id => document.getElementById(id);
+  const yrs = n => n.d ? n.d : '';
+  const fullName = n => ((n.sn ? n.sn + ' ' : '') + (n.gn || '')).trim();
+  const canOpen = n => n && clickable(n.st);
 
-  const vL = document.getElementById('vList'), vC = document.getElementById('vChart'), sec = document.getElementById('chartSec');
-  function setView(v){
-    const chartOn = v === 'chart';
-    sec.hidden = !chartOn; list.hidden = chartOn;
-    vL.setAttribute('aria-pressed', String(!chartOn)); vC.setAttribute('aria-pressed', String(chartOn));
-    if (chartOn) layout();
-    try { localStorage.setItem('treeView', v); } catch(e) {}
+  /* ---------- вид «Древо»: человек, родители, бабушки и дедушки ---------- */
+  let focusId = 'self';
+  function pathTo(id){ const out=[]; let n=P[id]; while(n){ out.unshift(n.id); n = n.child ? P[n.child] : null; } return out; }
+  function relShort(n){ if(!n.gen) return ''; const r = REL[n.gen][n.role==='f'?0:1]; return n.gen===1 ? r+' Алёны' : r+' Алёны по '+n.side; }
+  function card(n, cls, label){
+    if (!n || n.st === 'unknown') return `<div class="fc unk ${cls||''}"><span class="gn">Неизвестно</span><span class="mt">${esc(label||'')}</span></div>`;
+    const hasUp = n.f || n.m;
+    const meta = [yrs(n), n.pl || ''].filter(Boolean).join(' · ');
+    return `<button class="fc s-${n.st} ${cls||''}" type="button" data-focus="${esc(n.id)}"><span class="sn">${esc(n.sn||'')}</span><span class="gn">${esc(n.gn)}</span>${meta?`<span class="mt">${esc(meta)}</span>`:''}${label?`<span class="mt">${esc(label)}</span>`:''}<span class="more">${hasUp ? 'Показать его предков ›'.replace('его', n.role==='m'?'её':'его') : (canOpen(n)?'Открыть ›':'')}</span></button>`;
   }
-  vL.addEventListener('click', () => setView('list'));
-  vC.addEventListener('click', () => setView('chart'));
-  let v0 = null; try { v0 = localStorage.getItem('treeView'); } catch(e) {}
-  setView(v0 || (matchMedia('(min-width: 1000px)').matches ? 'chart' : 'list'));
+  function renderFocus(){
+    const n = P[focusId];
+    const path = pathTo(focusId);
+    $('crumbs').innerHTML = path.map((k,i) => {
+      const m = P[k]; const nm = k==='self' ? 'Алёна' : (m.gn || '?').split(' ')[0];
+      return i === path.length-1 ? `<b>${esc(nm)}</b>` : `<button type="button" data-focus="${esc(k)}">${esc(nm)}</button><span class="sep">›</span>`;
+    }).join('');
+    const f = n.f ? P[n.f] : null, m = n.m ? P[n.m] : null;
+    const isSelf = focusId === 'self';
+    const mainMeta = [yrs(n), n.pl||''].filter(Boolean).join(' · ');
+    let main = `<div class="fc main s-${n.st}"><span class="sn">${esc(isSelf?'':n.sn||'')}</span><span class="gn">${esc(isSelf?'Алёна Москалец':n.gn)}</span>${mainMeta?`<span class="mt">${esc(mainMeta)}</span>`:''}<span class="mt">${esc(isSelf?'Отсюда начинается древо':relShort(n))}</span>${isSelf?'':placeChips(n)}<div class="acts">`;
+    if (canOpen(n)) main += `<button class="btn solid" type="button" data-open="${esc(n.id)}">Открыть рассказ</button>`;
+    if (!isSelf) main += `<button class="btn" type="button" data-add="${esc(n.id)}">Дополнить историю</button>`;
+    if (n.child) main += `<button class="btn" type="button" data-focus="${esc(n.child)}">‹ Назад</button>`;
+    main += `</div></div>`;
+    let c2 = '', c3 = '';
+    if (!f && !m) {
+      c2 = `<p class="fnote">Родители пока не найдены. Если вы что-то знаете — нажмите «Дополнить историю».</p>`;
+    } else {
+      const fl = isSelf ? 'папа' : 'отец', ml = isSelf ? 'мама' : 'мать';
+      c2 = `<h4>Родители</h4><div class="grp">${card(f,'',fl)}${card(m,'',ml)}</div>`;
+      const gp = (p, side) => {
+        if (!p || p.st==='unknown') return '';
+        const a = p.f ? P[p.f] : null, b = p.m ? P[p.m] : null;
+        if (!a && !b) return `<div class="grp"><span class="gl">${esc(side)}</span><p class="fnote">пока неизвестны</p></div>`;
+        return `<div class="grp"><span class="gl">${esc(side)}</span>${card(a,'','')}${card(b,'','')}</div>`;
+      };
+      const g1 = gp(f, isSelf?'родители папы':'родители отца'), g2 = gp(m, isSelf?'родители мамы':'родители матери');
+      if (g1 || g2) c3 = `<h4>Бабушки и дедушки</h4>${g1}${g2}`;
+    }
+    $('fgrid').innerHTML = `<div class="fcol c1">${main}</div><div class="fcol c2">${c2}</div><div class="fcol c3">${c3}</div>`;
+  }
+  function setFocus(id, scroll){
+    focusId = id; renderFocus();
+    if (scroll) $('focusSec').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+  $('focusSec').addEventListener('click', e => {
+    const o = e.target.closest('[data-open]'); if (o) { select(o.dataset.open); return; }
+    const a = e.target.closest('[data-add]'); if (a) { openForm(a.dataset.add); return; }
+    const f = e.target.closest('[data-focus]'); if (f) { const k = f.dataset.focus; const n = P[k];
+      if (k !== focusId && (n.f || n.m || k==='self' || P[focusId].child===k)) setFocus(k, true);
+      else if (canOpen(n)) select(k); }
+  });
 
-  const big = document.getElementById('bigText');
-  function setBig(on){ document.body.classList.toggle('big', on); big.setAttribute('aria-pressed', String(on)); big.textContent = on ? 'Обычный шрифт' : 'Крупнее шрифт'; try{localStorage.setItem('treeBig', on?'1':'0');}catch(e){} if(!sec.hidden) layout(); }
+  /* ---------- вид «Списком»: раскрывающееся древо ---------- */
+  const open = new Set(['self','alexander','mother']);
+  function li(id){
+    const n = P[id]; if (!n || n.st==='unknown') return '';
+    const up = [n.f, n.m].filter(k => k && P[k] && P[k].st !== 'unknown');
+    const isSelf = id === 'self';
+    const meta = isSelf ? 'отсюда начинается древо' : [yrs(n), relShort(n)].filter(Boolean).join(' · ');
+    const nm = isSelf ? 'Алёна Москалец' : fullName(n);
+    const btn = canOpen(n) ? `<button class="nmb s-${n.st}" type="button" data-open="${esc(id)}"><span class="gn">${esc(nm)}</span><span class="mt">${esc(meta)}</span></button>`
+                           : `<div class="nmb ${isSelf?'self':''}"><span class="gn">${esc(nm)}</span><span class="mt">${esc(meta)}</span></div>`;
+    const ex = open.has(id);
+    const tg = up.length ? `<button class="tg" type="button" data-tg="${esc(id)}" aria-expanded="${ex}">${ex ? 'Скрыть родителей' : 'Родители ▾'}</button>` : '';
+    const kids = ex && up.length ? `<ul class="tl">${up.map(li).join('')}</ul>` : '';
+    return `<li><div class="tr">${btn}${tg}</div>${kids}</li>`;
+  }
+  function renderTree(){ $('tlist').innerHTML = li('self'); }
+  $('treeSec').addEventListener('click', e => {
+    const t = e.target.closest('[data-tg]'); if (t) { const k = t.dataset.tg; open.has(k) ? open.delete(k) : open.add(k); renderTree(); const nb = document.querySelector(`[data-tg="${CSS.escape(k)}"]`); if (nb) nb.focus(); return; }
+    const o = e.target.closest('[data-open]'); if (o) select(o.dataset.open);
+  });
+
+  /* ---------- переключение видов и шрифта ---------- */
+  const views = {focus:['vFocus','focusSec'], tree:['vTree','treeSec'], chart:['vChart','chartSec']};
+  function setView(v){
+    Object.entries(views).forEach(([k,[b,sec]]) => { $(sec).hidden = k!==v; $(b).setAttribute('aria-pressed', String(k===v)); });
+    if (v==='focus') renderFocus(); if (v==='tree') renderTree(); if (v==='chart') layout();
+    try { localStorage.setItem('treeView2', v); } catch(e) {}
+  }
+  Object.entries(views).forEach(([k,[b]]) => $(b).addEventListener('click', () => setView(k)));
+  let v0 = null; try { v0 = localStorage.getItem('treeView2'); } catch(e) {}
+  setView(v0 && views[v0] ? v0 : (matchMedia('(min-width: 900px)').matches ? 'focus' : 'tree'));
+
+  /* ---------- поиск ---------- */
+  const norm = t => String(t||'').toLowerCase().replace(/ё/g,'е').replace(/[()«»"',.?]/g,' ').replace(/\s+/g,' ').trim();
+  const IDX = [];
+  Object.keys(P).forEach(k => { const n = P[k]; if (!n || n.st==='unknown') return;
+    const nm = k==='self' ? 'Алёна Москалец' : fullName(n);
+    IDX.push({k, focus:k, nm, mt:[yrs(n), k==='self'?'':relShort(n)].filter(Boolean).join(' · '), t:norm(nm+' '+(n.pl||'')+' '+(n.meta||''))}); });
+  Object.keys(KIDS).forEach(pk => { const par = P[pk]; if (!par) return; (KIDS[pk]||[]).forEach(c => {
+    const nm = c[0] + (par.sn ? ' ' + par.sn.replace(/\s*\(.*\)/,'') : '');
+    IDX.push({k:pk, focus:pk, nm, mt:'ребёнок: ' + fullName(par) + (c[1] ? ' · род. ' + c[1] : ''), t:norm(nm)}); }); });
+  const qi = $('q'), qr = $('qres');
+  function doSearch(){
+    const q = norm(qi.value); if (q.length < 2) { qr.hidden = true; qr.innerHTML=''; return; }
+    const words = q.split(' ');
+    const hits = IDX.filter(x => words.every(w => x.t.includes(w))).slice(0, 10);
+    qr.hidden = false;
+    qr.innerHTML = hits.length ? hits.map(x => `<li><button type="button" data-go="${esc(x.focus)}"><span class="gn">${esc(x.nm)}</span>${x.mt?`<span class="mt">${esc(x.mt)}</span>`:''}</button></li>`).join('')
+                               : '<li class="none">Никого не нашлось. Попробуйте только фамилию или имя.</li>';
+  }
+  qi.addEventListener('input', doSearch);
+  qr.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (!b) return;
+    qr.hidden = true; qi.value = ''; setView('focus'); setFocus(b.dataset.go, true); });
+
+  const big = $('bigText');
+  function setBig(on){ document.body.classList.toggle('big', on); big.setAttribute('aria-pressed', String(on)); big.textContent = on ? 'Обычный шрифт' : 'Крупнее шрифт'; try{localStorage.setItem('treeBig', on?'1':'0');}catch(e){} if(!$('chartSec').hidden) layout(); }
   big.addEventListener('click', () => setBig(!document.body.classList.contains('big')));
   let b0 = null; try { b0 = localStorage.getItem('treeBig'); } catch(e) {}
   setBig(b0 === '1');
 
-  /* вопросы */
-  const QS = [
-    {t:'Безручко и вторая семья Павла Аверьяновича', q:[
-      'Как звали вторую дочь Павла Аверьяновича и Натальи, родившуюся в 1923 году? Где она жила, за кого вышла замуж?',
-      'Что рассказывали про Евдокию Аврамовну, первую жену Павла и маму Екатерины? Когда и отчего она умерла? Не звучала ли её девичья фамилия — например, Педык?',
-      'Откуда была родом Наталья Керсанова, как звали её родителей? Венчались они с Павлом в церкви или расписывались?',
-      'Не сохранились ли фотографии или документы Павла Аверьяновича? Говорят, он был фельдшером на Русско-японской войне.',
-      'Что помнят о братьях и сёстрах Павла: Самуиле (был в плену в Первую мировую), Максиме, Марии Кульбатской?'
-    ]},
-    {t:'Москальцы', q:[
-      'Когда и где поженились Владимир Михайлович Москалец и Екатерина Павловна Безручко?',
-      'Не рассказывали ли, откуда Москальцы пришли в Кураховку или Голицыновку? Не звучала ли фамилия Москаленко?',
-      'Что помнят о Евфимии, жене Михаила Москальца? В документах она Падалкина из села Рябушки на Харьковщине.'
-    ]},
-    {t:'Прокоповы и Казанцевы', q:[
-      'Откуда родом Фёкла Казанцева и в каком году она родилась? Помнят ли её девичью фамилию?',
-      'Как звали маму Дмитрия Тихоновича Прокопова — Татьяна Семёновна? И как звали жену Тихона Тимофеевича?',
-      'Таисия Осиповна — так её и звали всю жизнь? В военном донесении 1942 года у Дмитрия записана «Татьяна».'
-    ]},
-    {t:'Игнатьевы и Григорьевы', q:[
-      'Как девичья фамилия Серафимы Матвеевны, жены Фёдора Спиридоновича Игнатьева? Может быть, Скрипникова?',
-      'Что помнят о братьях Анны Дмитриевны Григорьевой — Степане и Александре? Годы рождения, где жили и работали, воевали ли?',
-      'Как звали маму Анны Дмитриевны?'
-    ]},
-    {t:'Общее', q:[
-      'Есть ли у вас старые фотографии, письма, свидетельства о рождении или браке, военные документы? Что на них?',
-      'Что ещё рассказывали в семье — любая история, даже если не уверены?'
-    ]}
-  ];
-  let qh = '', qi = 0;
-  QS.forEach(G => {
-    qh += `<div class="qgroup"><h3>${esc(G.t)}</h3>`;
-    G.q.forEach(q => { const id = 'q' + (qi++); qh += `<div class="q"><label for="${id}">${esc(q)}</label><textarea id="${id}" data-q="${esc(q)}" rows="3"></textarea></div>`; });
-    qh += '</div>';
+  /* ---------- форма «Дополнить историю» ---------- */
+  const modal = $('modal'); let formFor = null, files = [], lastFocusM = null;
+  function openForm(id){
+    formFor = id || null; files = []; drawFiles();
+    const n = id ? P[id] : null;
+    $('m-title').textContent = n ? 'Дополнить историю' : 'Рассказать о семье';
+    $('m-about').textContent = n ? (fullName(n) + (yrs(n) ? ', ' + yrs(n) : '')) : 'Любые воспоминания о родных.';
+    let draft = ''; try { draft = localStorage.getItem('story:' + (id||'_')) || ''; } catch(e) {}
+    $('fText').value = draft;
+    try { $('fName').value = localStorage.getItem('storyName') || ''; $('fContact').value = localStorage.getItem('storyContact') || ''; } catch(e) {}
+    $('mPrompts').innerHTML = promptsFor(n);
+    $('fStatus').textContent = ''; $('fStatus').className = 'mstatus';
+    $('mform').hidden = false; $('mdone').hidden = true;
+    lastFocusM = document.activeElement;
+    modal.hidden = false; setTimeout(() => $('fText').focus(), 50);
+  }
+  function promptsFor(n){
+    const she = n && n.role === 'm';
+    const miss = [];
+    if (n) {
+      const unk = k => !k || !P[k] || P[k].st === 'unknown' || P[k].st === 'patr';
+      const d = String(n.d || ''), first = d.split('–')[0].trim(), last = (d.split('–')[1] || '').trim();
+      if (!first || /\?|ок\./.test(first)) miss.push(she ? 'Когда и где она родилась' : 'Когда и где он родился');
+      if (!last || /\?/.test(last)) miss.push(she ? 'Когда умерла и где похоронена' : 'Когда умер и где похоронен');
+      if (she && (!n.sn || /\?|\(/.test(n.sn))) miss.push('Девичья фамилия');
+      if (unk(n.f)) miss.push('Как звали отца (имя и отчество)');
+      if (unk(n.m)) miss.push('Как звали мать, её девичья фамилия');
+      if (!KIDS[n.id]) miss.push('Братья, сёстры, дети — имена и примерные годы');
+      miss.push('Откуда семья родом, если не отсюда');
+    }
+    const story = [
+      'Где жил' + (she ? 'а' : '') + ', почему и когда переезжали',
+      'Кем работал' + (she ? 'а' : '') + ', чему учил' + (she ? 'ась' : 'ся'),
+      'Война, голод, раскулачивание, репрессии — как пережили',
+      'Каким человеком был' + (she ? 'а' : '') + ': характер, привычки, любимые слова',
+      'Как познакомились с мужем или женой',
+      'Семейные праздники, рецепты, песни, приметы',
+      'Случай, который помнят в семье',
+      'Есть ли фото, письма, документы: свидетельства, военный билет, трудовая книжка, награды'
+    ];
+    const li = arr => arr.map(t => `<li><button type="button" data-ins="${esc(t)}">${esc(t)}</button></li>`).join('');
+    let h = '';
+    if (miss.length) h += `<h3>Чего нам не хватает</h3><p>Это помогает искать в архивах.</p><ul>${li(miss)}</ul>`;
+    h += `<h3>Что важно сохранить для детей и внуков</h3><p>Нажмите на пункт, чтобы ответить на него. Отвечать на всё не нужно.</p><ul>${li(story)}</ul>`;
+    return h;
+  }
+  $('mPrompts').addEventListener('click', e => {
+    const b = e.target.closest('[data-ins]'); if (!b) return;
+    const ta = $('fText'); const pre = ta.value.trim() ? ta.value.replace(/\s+$/,'') + '\n\n' : '';
+    ta.value = pre + b.dataset.ins + ': '; ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
+    ta.dispatchEvent(new Event('input'));
   });
-  document.getElementById('qwrap').innerHTML = qh;
+  function closeForm(){ modal.hidden = true; if (lastFocusM) lastFocusM.focus({preventScroll:true}); }
+  $('mclose').addEventListener('click', closeForm); $('mok').addEventListener('click', closeForm);
+  modal.addEventListener('click', e => { if (e.target === modal) closeForm(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeForm(); });
+  $('fText').addEventListener('input', () => { try { localStorage.setItem('story:' + (formFor||'_'), $('fText').value); } catch(e) {} });
+  $('addHere').addEventListener('click', () => { if (current) openForm(current); });
+  $('addGeneral').addEventListener('click', () => openForm(null));
 
-  const st = document.getElementById('sStatus');
-  function compose(){
-    const nm = document.getElementById('aName').value.trim();
-    const parts = [];
-    document.querySelectorAll('#qwrap textarea').forEach(t => { const v = t.value.trim(); if (v) parts.push('— ' + t.dataset.q + '\n' + v); });
-    if (!parts.length) return null;
-    return 'Алёна, ответы для родословной' + (nm ? ' (от: ' + nm + ')' : '') + ':\n\n' + parts.join('\n\n');
+  function drawFiles(){
+    $('fList').innerHTML = files.map((f,i) => `<li><span>${esc(f.name)} · ${Math.max(1, Math.round(f.size/1024))} КБ</span><button type="button" data-rm="${i}">Убрать</button></li>`).join('');
   }
-  function draftSave(){ try{ const d={n:document.getElementById('aName').value, a:[...document.querySelectorAll('#qwrap textarea')].map(t=>t.value)}; localStorage.setItem('treeDraft', JSON.stringify(d)); }catch(e){} }
-  try{ const d = JSON.parse(localStorage.getItem('treeDraft')||'null'); if(d){ document.getElementById('aName').value=d.n||''; document.querySelectorAll('#qwrap textarea').forEach((t,i)=>{ t.value=(d.a&&d.a[i])||''; }); } }catch(e){}
-  document.getElementById('ask').addEventListener('input', draftSave);
-
-  function saveDb(){ return Promise.resolve(false); }
-  function go(kind, ev){
-    const text = compose();
-    if (!text) { ev.preventDefault(); st.textContent = 'Сначала напишите ответ хотя бы на один вопрос.'; return; }
-    const u = kind === 'wa' ? 'https://wa.me/?text=' + encodeURIComponent(text) : 'https://t.me/share/url?url=' + encodeURIComponent(location.href) + '&text=' + encodeURIComponent(text);
-    ev.currentTarget.href = u;
-    st.textContent = 'Открываю ' + (kind === 'wa' ? 'WhatsApp' : 'Telegram') + '… Выберите там Алёну и нажмите «Отправить». Спасибо!';
-    saveDb(text).then(ok => { if (ok) st.textContent += ' Ответ также сохранён на странице.'; });
+  $('fList').addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (b) { files.splice(+b.dataset.rm, 1); drawFiles(); } });
+  $('fFiles').addEventListener('change', e => {
+    [...e.target.files].forEach(f => { if (files.length < 8) files.push(f); });
+    e.target.value = ''; drawFiles();
+  });
+  function shrink(file){
+    return new Promise(res => {
+      if (!/^image\//.test(file.type) || /gif|svg/.test(file.type)) { const r = new FileReader(); r.onload = () => res({name:file.name, type:file.type || 'application/octet-stream', data:String(r.result).split(',')[1]}); r.onerror = () => res(null); r.readAsDataURL(file); return; }
+      const url = URL.createObjectURL(file), img = new Image();
+      img.onload = () => { const max = 2200, k = Math.min(1, max / Math.max(img.width, img.height)); const c = document.createElement('canvas'); c.width = Math.round(img.width*k); c.height = Math.round(img.height*k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); res({name: file.name.replace(/\.\w+$/, '') + '.jpg', type:'image/jpeg', data:c.toDataURL('image/jpeg', .85).split(',')[1]}); };
+      img.onerror = () => { URL.revokeObjectURL(url); const r = new FileReader(); r.onload = () => res({name:file.name, type:file.type, data:String(r.result).split(',')[1]}); r.readAsDataURL(file); };
+      img.src = url;
+    });
   }
-  document.getElementById('sWa').addEventListener('click', e => go('wa', e));
-  document.getElementById('sTg').addEventListener('click', e => go('tg', e));
-  document.getElementById('sCopy').addEventListener('click', async () => {
-    const text = compose();
-    if (!text) { st.textContent = 'Сначала напишите ответ хотя бы на один вопрос.'; return; }
-    let ok = false;
-    try { await navigator.clipboard.writeText(text); ok = true; } catch(e) {}
-    st.textContent = ok ? 'Текст скопирован. Вставьте его в сообщение Алёне.' : 'Не получилось скопировать. Выделите ответы и скопируйте вручную.';
-    saveDb(text).then(ok2 => { if (ok2) st.textContent += ' Ответ также сохранён на странице.'; });
+  function messengerText(){
+    const n = formFor ? P[formFor] : null;
+    return 'Алёна, для родословной' + (n ? ' — про ' + fullName(n) : '') + ':\n\n' + $('fText').value.trim() + ($('fName').value.trim() ? '\n\n— ' + $('fName').value.trim() : '');
+  }
+  function fallback(msg){
+    const t = messengerText();
+    $('fStatus').className = 'mstatus err';
+    $('fStatus').innerHTML = esc(msg) + ' Отправьте, пожалуйста, через мессенджер — текст уже готов, фото прикрепите там же:<br><a class="btn" style="margin-top:8px" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(t) + '">WhatsApp</a> <a class="btn" style="margin-top:8px" target="_blank" rel="noopener" href="https://t.me/share/url?url=' + encodeURIComponent(location.href) + '&text=' + encodeURIComponent(t) + '">Telegram</a>';
+  }
+  $('fSend').addEventListener('click', async () => {
+    const text = $('fText').value.trim();
+    if (!text && !files.length) { $('fStatus').className = 'mstatus err'; $('fStatus').textContent = 'Напишите хотя бы пару слов или прикрепите фото.'; $('fText').focus(); return; }
+    try { localStorage.setItem('storyName', $('fName').value); localStorage.setItem('storyContact', $('fContact').value); } catch(e) {}
+    if (!ENDPOINT) { fallback(''); return; }
+    const btn = $('fSend'); btn.disabled = true; $('fStatus').className = 'mstatus'; $('fStatus').textContent = files.length ? 'Отправляю, фото загружаются…' : 'Отправляю…';
+    try {
+      const packed = (await Promise.all(files.map(shrink))).filter(Boolean);
+      const n = formFor ? P[formFor] : null;
+      const body = {person: n ? fullName(n) + (yrs(n) ? ' (' + yrs(n) + ')' : '') : 'О семье', personId: formFor || '', text, name: $('fName').value.trim(), contact: $('fContact').value.trim(), hp: $('fHp').value, page: location.href, files: packed};
+      const r = await fetch(ENDPOINT, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(body)});
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw new Error(j.error || 'bad');
+      try { localStorage.removeItem('story:' + (formFor||'_')); } catch(e) {}
+      $('mform').hidden = true; $('mdone').hidden = false; $('mok').focus();
+    } catch(e) {
+      fallback('Не получилось отправить.');
+    } finally { btn.disabled = false; }
   });
 })();
+/* ===== страницы мест ===== */
+var PLACE_RX = {ryabushki:/Рябушк/i, kurakhovka:/Кураховк/i, grodovka:/Гродовк/i, ushinka:/Ушинк/i, neplyuevka:/Неплюев/i, troitsk:/Троицк/i, leningrad:/Ленинград|Гатчин/i, koynovo:/Искитим|Койнов|Черноречк/i, sekty:/Сект/i, belovo:/Белово/i, lenki:/Леньк|Кулунд/i};
+var GK = 'Госкаталог музейного фонда РФ';
+var PHOTOS = {
+  ushinka: [
+    ['001','Коммуна имени К. Маркса. Правление коммуны. 1923'],
+    ['004','Коммуна имени К. Маркса в Ушинке. 1923'],
+    ['003','Коммуна имени К. Маркса. Общежитие для детей. 1923'],
+    ['018','Вид улицы. 1923'],
+    ['023','Изба крестьянина Прокина. 1923'],
+    ['015','Постройка дома крестьянина Герасимова на Карнеевской улице. 1923'],
+    ['010','Внутри дома. 1923'],
+    ['007','Кузница Фёдора Ивановича Сулуянова. 1923'],
+    ['009','Ветряная мельница А. И. Горакина. 1923'],
+    ['008','Ручная мельница. 1923'],
+    ['017','Сельскохозяйственные орудия крестьянина Прошкина. 1923'],
+    ['002','Ткацкий станок. 1923'],
+    ['011','Ткацкий станок. 1923'],
+    ['016','Пожарная команда. 1923'],
+    ['014','Выход из церкви. 1923'],
+    ['022','Выход из церкви. 1923'],
+    ['021','Хоровод на улице. 1923'],
+    ['012','«Типы мещеры». Мужчины. 1923'],
+    ['019','«Типы мещеры». Женщины. 1923'],
+    ['020','Женщины в праздничных костюмах. 1923'],
+    ['024','Девушки в праздничных костюмах. 1923'],
+    ['005','Нагрудник и понька (понёва) — женский костюм Ушинки. Фото С. К. Жегаловой, экспедиция Исторического музея, 1949'],
+    ['006','Нагрудник и понька. Фото С. К. Жегаловой, 1949'],
+    ['025','Гайтан из ткани с иконкой Богородицы. Первая четверть XX века'],
+    ['026','Гайтан из бисера с крестиком, монетками и сливовыми косточками. Конец XIX — начало XX века']
+  ]
+};
+var AUDIO = {
+  ushinka: [
+    {t:'Частушки «Семёновна»', d:'Слова, мотив и комментарий. Исполняет Раиса Ивановна Грушина, 1940 г. р. Записано 29 июля 2016 года', u:'https://vk.ru/audio13967833_456240185_6d8faa771fb7f1fb01'},
+    {t:'Рассказывают жители Ушинки', d:'Наталия Ильинична Баранова, Наталия Гурина и другие. Из цикла «Репортажи по этнографии обо всём»', u:'https://vk.ru/audio13967833_456240184_930f47059795c17f22'}
+  ]
+};
+var FEATURES = {
+  ushinka: [
+    {t:'«Мещера»', p:['На фотографиях 1923 года жителей Ушинки называют «мещерой»: «Типы мещеры. Мужчины», «Типы мещеры, женщины». Мещерой или мещеряками звали русских крестьян северной Пензенщины и Тамбовщины, у которых были свои говор, одежда и обычаи.','Наша догадка: фамилия Мещёркины может быть связана с этим словом. Документом это не подтверждено.']},
+    {t:'Рогатая кичка', p:['Замужние женщины юга и центра России, в том числе Пензенской губернии, носили кичку — головной убор с твёрдой основой из луба или бересты, обтянутой тканью. У некоторых кичек были «рога»: высокие или низкие, прямые или загнутые.','Рога связывают с древними представлениями о плодородии, но единого объяснения нет. В XIX веке священники кое-где не пускали женщин в рогатых кичках в церковь. Постепенно кичку сменил платок, но в отдельных сёлах её носили ещё в XX веке.']},
+    {t:'Понька и нагрудник', p:['В 1949 году экспедиция Исторического музея сфотографировала в Ушинке женский костюм: «понька» — понёва, шерстяная юбка из нескольких полотнищ, которую носили замужние, и «нагрудник».']},
+    {t:'Гайтан', p:['Гайтан — шейное украшение на шнурке или тесьме, на котором носили крест или образок. В Ушинке их плели из бисера и шили из ткани. К одному из сохранившихся гайтанов кроме креста привешены монетки по полкопейки и две сливовые косточки.']}
+  ]
+};
+
+function peopleIn(k){
+  const rx = PLACE_RX[k]; if (!rx) return [];
+  return Object.keys(P).map(id => P[id]).filter(n => n && clickable(n.st) && rx.test([n.pl, n.born, n.died, n.meta].filter(Boolean).join(' ')))
+    .sort((a, b) => a.gen - b.gen);
+}
+function placesOf(n){
+  const t = [n.pl, n.born, n.died, n.meta].filter(Boolean).join(' ');
+  return Object.keys(PLACE_RX).filter(k => PLACES[k] && PLACE_RX[k].test(t));
+}
+function placeChips(n){ const ks = placesOf(n); return ks.length ? `<div class="pchips">${ks.map(k => `<button class="plink" type="button" data-place="${k}"><span class="pi" aria-hidden="true">📍</span><span class="pt"><b>${esc(PLACES[k].t)}</b><span>История села, фото и кто там жил</span></span><span class="pa" aria-hidden="true">›</span></button>`).join('')}</div>` : ''; }
+
+openPlace = function(k) {
+  const p = PLACES[k]; if (!p) return;
+  if (typeof MARK !== 'undefined') Object.entries(MARK).forEach(([kk,m]) => m.setStyle && m.setStyle({weight: kk === k ? 4 : 2}));
+  if (typeof highlight === 'function') highlight(null);
+  current = null;
+  document.getElementById('sheet-rel').textContent = 'Место';
+  const osm = `https://www.openstreetmap.org/?mlat=${p.lat}&mlon=${p.lon}#map=${p.z||12}/${p.lat}/${p.lon}`;
+  let h = `<h2>${esc(p.t)}</h2><p class="pl">${esc(p.sub)}</p>`;
+  h += `<button class="btn solid" type="button" data-addplace="${k}" style="margin-top:12px">Рассказать об этом месте</button>`;
+  const ph = PHOTOS[k] || [];
+  if (ph.length) h += `<div class="gal${ph.length>9?' short':''}">${ph.map(([f, c], i) => `<button type="button" class="gph" data-ph="${k}:${i}"><img loading="lazy" src="img/${k}/${f}.jpg" alt="${esc(c)}"></button>`).join('')}</div>${ph.length>9?`<button class="btn" type="button" data-galmore style="margin-top:8px">Показать все ${ph.length} фото</button>`:''}<p class="gcap">Нажмите на фото, чтобы увеличить · источник: ${GK}</p>`;
+  const ppl = peopleIn(k);
+  let pplHtml = '';
+  if (ppl.length) pplHtml = `<details class="acc"><summary>Кто здесь жил — ${ppl.length} ${(ppl.length%10>=2&&ppl.length%10<=4&&(ppl.length%100<12||ppl.length%100>14))?'человека':'человек'} из древа</summary><ul class="plist2">${ppl.map(n => `<li><button type="button" data-person="${esc(n.id)}"><b>${esc(fullName(n))}</b><span>${esc([n.d, relShortP(n)].filter(Boolean).join(' · '))}</span></button></li>`).join('')}</ul></details>`;
+  h += '<h3>История</h3>' + p.hist.map(x => `<p>${esc(x)}</p>`).join('');
+  if (p.came) h += `<h3>Откуда сюда приходили люди</h3><p>${esc(p.came)}</p>`;
+  if (p.eth) h += `<h3>Кто жил вокруг</h3><p>${esc(p.eth)}</p>`;
+  if (p.work) h += `<h3>Чем занимались</h3><p>${esc(p.work)}</p>`;
+  (FEATURES[k] || []).forEach(f => { h += `<h3>${esc(f.t)}</h3>` + f.p.map(x => `<p>${esc(x)}</p>`).join(''); });
+  const au = AUDIO[k] || [];
+  if (au.length) h += `<h3>Послушать</h3><p>Записи жителей села. Откроются во ВКонтакте.</p><ul class="alist">${au.map(a => `<li><a class="alink" href="${esc(a.u)}" target="_blank" rel="noopener"><span class="ai" aria-hidden="true">▶</span><span><b>${esc(a.t)}</b><span>${esc(a.d)}</span></span></a></li>`).join('')}</ul>`;
+  if (p.life) h += `<div class="box lead"><h3>Как могли жить наши</h3><p>${esc(p.life)}</p><p class="caveat">Это вероятный сценарий: он собран из истории места и того, что известно о семье, а не из документа.</p></div>`;
+  if (p.arch && !window.PUBLIC_SITE) h += `<h3>Где искать</h3><p>${esc(p.arch)}</p>`;
+  h += `<a class="osm" href="${osm}" target="_blank" rel="noopener">Посмотреть место на карте ↗</a>`;
+  h += pplHtml;
+
+  document.getElementById('sheet-body').innerHTML = h;
+  document.getElementById('addHere').hidden = true;
+  sheet.scrollTop = 0;
+  if (sheet.hidden) { sheet.hidden = false; scrim.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => sheet.classList.add('in'))); }
+  document.getElementById('close').focus({preventScroll: true});
+};
+function relShortP(n){ if(!n.gen) return ''; const r = REL[n.gen][n.role==='f'?0:1]; return n.gen===1 ? r+' Алёны' : r+' Алёны по '+n.side; }
+function fullName(n){ return ((n.sn ? n.sn + ' ' : '') + (n.gn || '')).trim(); }
+
+/* в профиле человека — ссылки на места */
+const _render = render;
+render = function(n){ let h = _render(n); const c = placeChips(n); if (c) h = h.replace('</h2>', '</h2>' + c); document.getElementById('addHere').hidden = false; return h; };
+
+/* лайтбокс */
+const LB = document.createElement('div'); LB.className = 'lb'; LB.hidden = true;
+LB.innerHTML = '<button class="lbx" type="button" aria-label="Закрыть">×</button><button class="lbp" type="button" aria-label="Предыдущее">‹</button><figure><img alt=""><figcaption></figcaption></figure><button class="lbn" type="button" aria-label="Следующее">›</button>';
+document.body.appendChild(LB);
+let lbK = null, lbI = 0;
+function lbShow(){ const [f, c] = PHOTOS[lbK][lbI]; LB.querySelector('img').src = `img/${lbK}/${f}.jpg`; LB.querySelector('img').alt = c; LB.querySelector('figcaption').textContent = `${c} · ${GK} · ${lbI + 1} из ${PHOTOS[lbK].length}`; }
+LB.querySelector('.lbx').onclick = () => { LB.hidden = true; };
+LB.querySelector('.lbp').onclick = () => { lbI = (lbI - 1 + PHOTOS[lbK].length) % PHOTOS[lbK].length; lbShow(); };
+LB.querySelector('.lbn').onclick = () => { lbI = (lbI + 1) % PHOTOS[lbK].length; lbShow(); };
+document.addEventListener('keydown', e => { if (LB.hidden) return; if (e.key === 'Escape') { LB.hidden = true; e.stopPropagation(); } if (e.key === 'ArrowRight') LB.querySelector('.lbn').click(); if (e.key === 'ArrowLeft') LB.querySelector('.lbp').click(); }, true);
+
+/* клики: места, люди, фото */
+document.addEventListener('click', e => {
+  const pl = e.target.closest('[data-place]'); if (pl) { e.preventDefault(); openPlace(pl.dataset.place); return; }
+  const pr = e.target.closest('#sheet [data-person]'); if (pr) { select(pr.dataset.person); return; }
+  const gm = e.target.closest('[data-galmore]'); if (gm) { const g2 = document.querySelector('#sheet .gal'); g2.classList.remove('short'); gm.remove(); return; }
+  const g = e.target.closest('[data-ph]'); if (g) { const [k, i] = g.dataset.ph.split(':'); lbK = k; lbI = +i; lbShow(); LB.hidden = false; return; }
+  const ap = e.target.closest('[data-addplace]'); if (ap) { const b = document.getElementById('addGeneral'); window.__placeCtx = PLACES[ap.dataset.addplace].t; b.click(); const t = document.getElementById('fText'); if (!t.value) t.value = 'Про ' + window.__placeCtx + ': '; document.getElementById('m-about').textContent = 'Об этом месте: ' + window.__placeCtx; }
+});
+
+
 
 if (!document.getElementById('chartSec').hidden) layout();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!document.getElementById('chartSec').hidden) layout(); });
