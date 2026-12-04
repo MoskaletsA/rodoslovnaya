@@ -6,42 +6,44 @@
 <style>
 /* Layout: horizontal pedigree, one column per generation, you on the left and the oldest on the right; each person opens a side sheet with evidence */
 :root{
-  --paper:#F2F2F6;
-  --card:#FFFFFF;
-  --ink:#1B1D2A;
-  --ink-2:#545969;
-  --ink-3:#868A9A;
-  --rule:#D4D5DE;
-  --rule-strong:#A6A9B7;
-  --stamp:#5B3F9F;
-  --stamp-wash:#EEE9F8;
-  --warn:#AD441B;
-  --warn-wash:#FAECE4;
+  --paper:#E9DFC9;
+  --card:#F7F1E3;
+  --ink:#2B251D;
+  --ink-2:#5D5446;
+  --ink-3:#8B7F6D;
+  --rule:#D8CBAE;
+  --rule-strong:#AE9E80;
+  --stamp:#6A5239;
+  --stamp-wash:#E3D8C2;
+  --warn:#97502F;
+  --warn-wash:#EFDFCF;
   --shadow:0 1px 2px rgba(27,29,42,.06),0 3px 10px rgba(27,29,42,.05);
   --scrim:rgba(27,29,42,.2);
-  --sea:#DCE3EC; --land:#F7F6F3; --border:#B9BCC8;
+  --sea:#D3D8D2; --land:#F4EEE1; --border:#BCB096;
   --f-display:"PT Serif",Georgia,"Times New Roman",serif;
   --f-ui:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --paper:#131419; --card:#1C1D25; --ink:#E8E9EF; --ink-2:#A8ACBA; --ink-3:#777B8C;
-    --rule:#353846; --rule-strong:#565A6B; --stamp:#AE97F2; --stamp-wash:#252036;
+    --paper:#1A1711; --card:#24201A; --ink:#EDE5D5; --ink-2:#B6AB97; --ink-3:#8B816F;
+    --rule:#3A3429; --rule-strong:#5F5646; --stamp:#CFB38E; --stamp-wash:#332B21;
     --warn:#EF8E62; --warn-wash:#36211A;
     --shadow:0 1px 2px rgba(0,0,0,.35),0 3px 10px rgba(0,0,0,.25); --scrim:rgba(0,0,0,.5); --sea:#10141C; --land:#232530; --border:#4A4E5E;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --paper:#131419; --card:#1C1D25; --ink:#E8E9EF; --ink-2:#A8ACBA; --ink-3:#777B8C;
-  --rule:#353846; --rule-strong:#565A6B; --stamp:#AE97F2; --stamp-wash:#252036;
+  --paper:#1A1711; --card:#24201A; --ink:#EDE5D5; --ink-2:#B6AB97; --ink-3:#8B816F;
+  --rule:#3A3429; --rule-strong:#5F5646; --stamp:#CFB38E; --stamp-wash:#332B21;
   --warn:#EF8E62; --warn-wash:#36211A;
   --shadow:0 1px 2px rgba(0,0,0,.35),0 3px 10px rgba(0,0,0,.25); --scrim:rgba(0,0,0,.5); --sea:#10141C; --land:#232530; --border:#4A4E5E;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-body{background:var(--paper);color:var(--ink);font:400 15px/1.55 var(--f-ui);-webkit-font-smoothing:antialiased}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .24 0 0 0 0 .13 0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E"),radial-gradient(ellipse at 50% 30%,transparent 55%,rgba(0,0,0,.35))!important;background-size:260px 260px,cover!important;background-repeat:repeat,no-repeat!important}}
+:root[data-theme="dark"] body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .24 0 0 0 0 .13 0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E"),radial-gradient(ellipse at 50% 30%,transparent 55%,rgba(0,0,0,.35))!important;background-size:260px 260px,cover!important;background-repeat:repeat,no-repeat!important}
+body{background-color:var(--paper);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .24 0 0 0 0 .13 0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .16 0 0 0 .5 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E"),radial-gradient(ellipse at 50% 30%,transparent 55%,rgba(110,80,40,.10));background-repeat:repeat,no-repeat,no-repeat;background-size:260px 260px,cover,cover;background-attachment:scroll,fixed,fixed;color:var(--ink);font:400 15px/1.55 var(--f-ui);-webkit-font-smoothing:antialiased}
 .page{max-width:1380px;margin:0 auto;padding-block:40px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 @media (min-width:720px){.page{padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}}
 
@@ -335,6 +337,7 @@ button.fc:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
 .qres .gn{display:block;font:700 1em/1.25 var(--f-display)}
 .qres .mt{display:block;font-size:.84em;color:var(--ink-2)}
 .qres .none{padding:8px 2px;color:var(--ink-2)}
+.acl{position:relative;z-index:5;max-height:320px;overflow:auto}
 
 .prompts{margin-top:14px;padding:14px;border-radius:12px;background:var(--stamp-wash);border:1px dashed var(--stamp)}
 .prompts h3{margin:0 0 4px;font:700 1em/1.3 var(--f-display)}
@@ -374,7 +377,68 @@ button.fc:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
 .plink .pa{flex:none;font:700 1.6em/1 var(--f-ui);color:var(--stamp)}
 .plink:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
 .pchips{flex-direction:column}
-.pph{margin:6px 0 14px;max-width:240px}.pph img{width:100%;border-radius:10px;display:block}.pph figcaption{font-size:.85em;color:var(--ink-3);margin-top:6px}.howto{margin-top:48px}.addbtns{display:flex;flex-wrap:wrap;gap:10px}.howto .acc{margin-top:12px}.accb{padding:0 16px 14px}.accb ul{padding-left:20px;margin:8px 0}.accb li{margin:6px 0}.accb a{color:var(--stamp)}
+.kin-top{margin:0 0 12px}
+#kin.off{display:none}
+.fromwho{margin:6px 0 0;font-size:14px;color:var(--ink-3)}
+.kin{margin:0 0 18px;padding:16px;border-radius:14px;background:var(--stamp-wash)}
+.kin-h{margin:0 0 10px;color:var(--ink-2)}
+.kin-row{display:flex;flex-wrap:wrap;gap:10px}.kin-row label{flex:1 1 220px;display:flex;flex-direction:column;gap:6px;font-weight:600}
+.kin-row input{font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--rule-strong);border-radius:12px;background:var(--card);color:var(--ink)}
+.kin-seg{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}.kin-seg .btn[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.kin-out{margin-top:14px;overflow-x:auto;padding-bottom:6px}
+.kin-res{margin:0 0 12px;font-size:1.05em}
+.kc{display:flex;flex-direction:column;gap:2px;text-align:left;font:inherit;width:200px;padding:9px 11px;border-radius:12px;background:var(--card);color:var(--ink);border:1.5px solid var(--rule-strong);cursor:pointer}
+.kc:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
+.kc.s-doc{border-color:var(--stamp)}.kc.me{box-shadow:0 0 0 3px var(--stamp)}
+.kc-n{font-weight:600;line-height:1.25}.kc-d{font-size:13px;color:var(--ink-3)}.kc-r{font-size:13px;color:var(--ink-2)}
+.ksib{margin:4px 0 0;font-size:13px;color:var(--ink-3);max-width:220px;line-height:1.5}
+.ksib button,.fchips button{font:inherit;font-size:13px;border:0;background:none;color:var(--stamp);text-decoration:underline;padding:2px 0;cursor:pointer;min-height:24px}
+.lam{display:flex;flex-direction:column;align-items:center;gap:0;min-width:max-content}
+.lam-top{display:flex;gap:10px;justify-content:center}
+.lam-cols{display:flex;gap:28px;justify-content:center}
+.lam-col{display:flex;flex-direction:column;align-items:center}
+.lam-st{display:flex;flex-direction:column;align-items:center}
+.lam-st::before{content:'';display:block;width:1.5px;height:18px;background:var(--rule-strong)}
+.ped,.ped ul{list-style:none;margin:0;padding:0}
+.ped{display:flex;min-width:max-content}
+.ped li{display:flex;align-items:center}
+.ped .pn{display:flex;flex-direction:column}
+.ped ul{display:flex;flex-direction:column;justify-content:center;padding-left:14px;position:relative}
+.ped ul::before{content:'';position:absolute;left:0;top:50%;width:14px;border-top:1.5px solid var(--rule-strong)}
+.ped ul>li{position:relative;padding:5px 0 5px 14px}
+.ped ul>li::before{content:'';position:absolute;left:0;top:50%;width:14px;border-top:1.5px solid var(--rule-strong)}
+.ped ul>li::after{content:'';position:absolute;left:0;top:0;bottom:0;border-left:1.5px solid var(--rule-strong)}
+.ped ul>li:first-child::after{top:50%}.ped ul>li:last-child::after{bottom:50%}.ped ul>li:only-child::after{display:none}
+.fam{margin-top:6px}.fchips{display:flex;flex-wrap:wrap;gap:4px 12px;margin:4px 0 10px}
+.famb{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.pph img{cursor:zoom-in}
+.lb.one .lbp,.lb.one .lbn{display:none}
+.topnav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin:-16px 0 22px;padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.topnav a,.topnav button{font:600 15px/1.2 var(--f-ui);color:var(--ink);text-decoration:none;background:none;border:0;padding:10px 2px;cursor:pointer;min-height:44px}
+.topnav a:hover,.topnav button:hover{color:var(--stamp)}
+.topnav button{margin-left:auto;padding:10px 16px;border-radius:999px;background:var(--ink);color:var(--card)}
+.topnav button:hover{color:var(--card);opacity:.9}
+@media(max-width:560px){.topnav{gap:4px 14px}.topnav a{font-size:14px}.topnav button{padding:8px 12px;font-size:14px}}
+.who{margin:4px 0 6px;padding:18px;border-radius:16px;background:var(--card);border:1.5px solid var(--rule-strong);box-shadow:var(--shadow);max-width:860px}
+.who label{display:block;font:700 22px/1.2 var(--f-display);margin-bottom:10px}
+.who-row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}.who-f{flex:1 1 300px;min-width:0}
+.who input{width:100%;font:inherit;font-size:17px;padding:14px 16px;border:1.5px solid var(--rule-strong);border-radius:12px;background:var(--paper);color:var(--ink)}
+.who .btn.solid{min-height:52px}
+.who .fnote{margin:10px 0 0}
+.linkb{font:inherit;border:0;background:none;color:var(--stamp);text-decoration:underline;padding:0;cursor:pointer}
+.mesec{margin:0 0 30px}.me-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.me-top h2{margin:0 auto 0 0;font:700 28px/1.15 var(--f-display);text-wrap:balance}
+.rq-me{margin:14px 0 4px;color:var(--ink-2);font-size:15px}
+.me-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.mesec .sub{color:var(--ink-2);margin:8px 0 12px;max-width:70ch}
+.relq{margin:0 0 34px}
+.photos{margin-top:52px}.photos h2{margin:0;font:700 26px/1.2 var(--f-display)}.photos .sub{color:var(--ink-2);margin:8px 0 14px;max-width:64ch}
+.phgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.phgrid button{display:flex;flex-direction:column;gap:6px;text-align:left;font:inherit;border:0;background:none;padding:0;cursor:zoom-in;color:var(--ink)}
+.phgrid img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;box-shadow:var(--shadow);filter:sepia(.12)}
+.phgrid span{font-size:13px;color:var(--ink-2);line-height:1.35}
+.sibn{display:block;margin-top:4px;font-size:12px;color:var(--ink-3)}
+.pph{margin:6px 0 14px;max-width:240px}.pph img{width:100%;border-radius:10px;display:block}.pph figcaption{font-size:.85em;color:var(--ink-3);margin-top:6px}.relq{margin-top:48px}.rq-row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}.rq-row label{flex:1 1 240px;display:flex;flex-direction:column;gap:6px;font-weight:600}.rq-row input{font:inherit;padding:12px 14px;border:1.5px solid var(--rule-strong);border-radius:12px;background:var(--card);color:var(--ink)}.rq-out{margin-top:16px;padding:16px;border-radius:14px;background:var(--stamp-wash)}.rq-res{font-size:1.1em;margin:0 0 2px}.rq-for{margin:0 0 10px;color:var(--ink-3)}.rq-why{margin:0;color:var(--ink-2);line-height:1.7}.rq-p{white-space:nowrap}.rq-half{color:var(--ink-3);font-size:.9em}
+.howto{margin-top:48px}.addbtns{display:flex;flex-wrap:wrap;gap:10px}.howto .acc{margin-top:12px}.accb{padding:0 16px 14px}.accb ul{padding-left:20px;margin:8px 0}.accb li{margin:6px 0}.accb a{color:var(--stamp)}
 .acc{margin-top:22px;border:1.5px solid var(--rule-strong);border-radius:12px;background:var(--card)}
 .acc summary{cursor:pointer;padding:14px 16px;font:700 1.02em/1.3 var(--f-display);list-style:none;display:flex;justify-content:space-between;gap:10px}
 .acc summary::-webkit-details-marker{display:none}
@@ -392,18 +456,203 @@ button.fc:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
   button.card,.sheet{transition:none}
   button.card:hover{transform:none}
 }
+
+/* ===== редизайн: шапка, hero, виджеты, сёла, галерея ===== */
+.page{padding-top:0}
+.site-h{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:28px;padding:12px 0;margin:0 0 8px;isolation:isolate}
+.site-h{background:color-mix(in srgb,var(--paper) 94%,#fff);box-shadow:0 1px 0 var(--rule),0 0 0 100vmax color-mix(in srgb,var(--paper) 94%,#fff);clip-path:inset(0 -100vmax -1px)}
+html{scroll-padding-top:84px;overflow-x:clip}body{overflow-x:clip}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:700 19px/1 var(--f-display);white-space:nowrap}
+.brand svg{width:28px;height:28px;color:var(--stamp)}
+.mainnav{display:flex;gap:22px;flex:1;min-width:0}
+.mainnav a{color:var(--ink-2);text-decoration:none;font:500 15px/1 var(--f-ui);padding:12px 0;white-space:nowrap}
+.mainnav a:hover{color:var(--ink)}
+.hstory{gap:0!important;min-height:42px!important;padding:8px 16px!important;font-size:15px}
+@media(max-width:860px){.site-h{flex-wrap:wrap;gap:6px 16px}.mainnav{order:3;flex-basis:100%;overflow-x:auto;gap:18px;scrollbar-width:none}.mainnav a{padding:6px 0 10px}.hstory{margin-left:auto}}
+@media(max-width:480px){.brand span{font-size:17px}.brand svg{width:24px;height:24px}.hstory{font-size:14px;padding:6px 12px!important;min-height:40px!important}.hstory .hm{display:none}}
+.btn{border-radius:6px;border-width:1.5px;border-color:var(--ink);color:var(--ink);min-height:46px;font-weight:600}
+.btn.solid,.btn[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.seg{border:1.5px solid var(--ink);border-radius:6px}
+.btn:focus-visible{outline-color:var(--stamp)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(28px,6vw,72px) 0 clamp(28px,4vw,48px)}
+.hero h1{font:700 clamp(42px,6.4vw,76px)/1.02 var(--f-display);margin:0 0 18px;letter-spacing:-.015em}
+.lead{font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:var(--ink-2);max-width:44ch;margin:0 0 28px}
+.who{margin:0;padding:22px 22px 18px;border-radius:4px;background:var(--card);border:1px solid var(--rule-strong);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 10px 30px -18px rgba(60,40,15,.45);max-width:560px}
+.who label{font:700 24px/1.2 var(--f-display);margin-bottom:12px}
+.who input{border-radius:4px;font-size:18px;padding:15px 16px;background:var(--paper)}
+.who .fnote{margin:10px 0 6px;color:var(--ink-3);font-size:14px}
+.seeall{font-weight:600;font-size:16px;color:var(--ink);text-underline-offset:4px;padding:8px 0;min-height:44px}
+.hero-p{position:relative;height:clamp(320px,38vw,480px)}
+.hero-p figure{position:absolute;margin:0;padding:10px 10px 28px;background:#FBF8F0;box-shadow:0 2px 4px rgba(50,35,15,.18),0 18px 36px -18px rgba(50,35,15,.55)}
+.hero-p img{display:block;width:100%;height:100%;object-fit:cover;filter:sepia(.18) contrast(1.02)}
+.hero-p .ph1{width:44%;height:62%;left:4%;top:4%;transform:rotate(-4deg);z-index:2}
+.hero-p .ph2{width:56%;height:46%;right:0;top:0;transform:rotate(3deg)}
+.hero-p .ph3{width:42%;height:58%;right:10%;bottom:0;transform:rotate(-1.5deg);z-index:3}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.hero-p{height:240px;max-width:460px}.who{max-width:none}}
+.stats{margin:0 0 20px}
+.stats ul{list-style:none;margin:0;padding:18px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:1px solid var(--rule-strong);border-bottom:1px solid var(--rule-strong)}
+.stats li{padding:6px 18px;border-left:1px solid var(--rule)}
+.stats li:first-child{border-left:0;padding-left:0}
+.stats b{display:block;font:700 clamp(28px,3.4vw,40px)/1.05 var(--f-display);color:var(--ink)}
+.stats span{font-size:14px;color:var(--ink-3)}
+@media(max-width:560px){.stats ul{grid-template-columns:1fr 1fr}.stats li{border-left:0;padding:8px 0}}
+.sec-h{margin:0 0 18px}.sec-h h2{margin:0;font:700 clamp(28px,3vw,36px)/1.15 var(--f-display)}
+.sec-h .sub{margin:8px 0 0;color:var(--ink-2);max-width:64ch}
+.treebox,.relq,.villages,.photos,.howto{margin-top:clamp(48px,7vw,88px)}
+.treebox .tbar{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;margin-bottom:18px}
+.treebox .views{display:flex;flex-wrap:wrap;gap:10px;margin:0}
+.treebox .srch{flex:1 1 280px;max-width:440px;margin:0}
+.relq h2{font:700 clamp(28px,3vw,36px)/1.15 var(--f-display)}
+.rq-out,.kin{background:var(--card);border:1px solid var(--rule);border-radius:4px}
+.rq-row input,.kin-row input,.srch input{border-radius:4px}
+.vgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+.villages .mapwrap{margin:0;border-radius:2px;position:sticky;top:76px}
+.villages #lmap{height:600px}
+.maplg{margin:8px 0 0}
+.vcards{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-height:640px;overflow:auto;padding-right:4px}
+.vcard{display:grid;grid-template-columns:84px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:14px;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--rule);padding:12px;cursor:pointer;min-height:96px}
+.vcard:hover,.vcard:focus-visible{border-color:var(--ink);outline:none}
+.vcard img{grid-row:1/4;width:84px;height:84px;object-fit:cover;filter:sepia(.2)}
+.vcard:not(:has(img)){grid-template-columns:minmax(0,1fr)}
+.vt{font:700 19px/1.2 var(--f-display)}.vs{font-size:13px;color:var(--ink-3);margin-top:2px}.vw{font-size:14px;color:var(--ink-2);margin-top:6px}
+.vcard.sec .vt{font-weight:400}
+@media(max-width:820px){.vgrid{grid-template-columns:minmax(0,1fr)}.villages .mapwrap{position:relative;top:0}.villages #lmap{height:380px}.vcards{max-height:none;overflow:visible;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}}
+.phtabs{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 16px;border-bottom:1px solid var(--rule)}
+.phtabs .tab{font:500 15px/1 var(--f-ui);background:none;border:0;border-bottom:2px solid transparent;color:var(--ink-2);padding:12px 0;cursor:pointer;margin-bottom:-1px}
+.phtabs .tab[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.gal{columns:4 220px;column-gap:16px}
+.gal figure{break-inside:avoid;margin:0 0 18px}
+.gal button{display:block;width:100%;padding:0;border:0;background:#FBF8F0;padding:6px 6px 6px;cursor:zoom-in;box-shadow:0 1px 3px rgba(50,35,15,.18)}
+.gal img{display:block;width:100%;height:auto;border-radius:0;filter:sepia(.1);transition:filter .25s}
+.gal button:hover img{filter:none}
+.gal figcaption{font:italic 14px/1.4 var(--f-display);color:var(--ink-2);margin-top:8px}
+#phMore{margin-top:6px}
+.pph img,.lb img{border-radius:0!important}
+.addbox{border-radius:4px;border:1px solid var(--rule-strong);max-width:none;padding:clamp(20px,4vw,40px);margin-top:clamp(48px,7vw,88px)}
+.addbox h2{font-size:clamp(26px,2.6vw,32px)}
+.howto .acc{border-radius:4px}
+.kc,.card,.fc,.prow{border-radius:4px}
+
+/* сёла v2 */
+.villages .vmap{margin:0 0 28px}
+.villages .mapwrap{position:relative;top:0;margin:0;border:0;border-radius:0;box-shadow:0 0 0 1px var(--rule-strong),0 18px 40px -26px rgba(60,40,15,.5)}
+.villages #lmap{height:clamp(320px,42vw,480px)}
+.villages .maplg{display:flex;gap:18px;margin:10px 0 0;padding:0;list-style:none;font-size:14px;color:var(--ink-3)}
+.vcards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;max-height:none;overflow:visible}
+.vgh{grid-column:1/-1;margin:12px 0 -4px;display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--rule);padding-bottom:8px}
+.vgh:first-child{margin-top:0}
+.vgh h3{margin:0;font:700 22px/1.2 var(--f-display)}.vgh p{margin:0;color:var(--ink-3);font-size:14px}
+.vcard{display:flex;flex-direction:column;gap:0;height:100%;width:100%;padding:0;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--rule);cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s;min-height:0}
+.vcard:hover,.vcard:focus-visible{transform:translateY(-2px);border-color:var(--rule-strong);box-shadow:0 14px 28px -20px rgba(60,40,15,.55);outline:none}
+.vcard:focus-visible{outline:2px solid var(--stamp);outline-offset:2px}
+.vcard .pm{align-self:flex-start;margin:18px 0 0 20px;width:58px;height:58px;border-radius:50%;border:1.5px solid var(--stamp);box-shadow:0 0 0 4px var(--card),0 0 0 5px color-mix(in srgb,var(--stamp) 45%,transparent);display:grid;place-items:center;font:700 26px/1 var(--f-display);color:var(--stamp);transform:rotate(-8deg);background:var(--stamp-wash)}
+.vcard.now .pm{border-color:var(--warn);color:var(--warn);background:var(--warn-wash)}
+.vcard.sec .pm{border-color:var(--ink-3);color:var(--ink-3);background:transparent;box-shadow:0 0 0 4px var(--card),0 0 0 5px var(--rule)}
+.vimg{position:relative;display:block;height:150px;overflow:hidden}
+.vimg img{width:100%;height:100%;object-fit:cover;filter:sepia(.25);display:block;grid-row:auto}
+.vcnt{position:absolute;left:10px;bottom:10px;background:rgba(30,22,12,.72);color:#F4EEDF;font-size:12px;padding:4px 8px}
+.vtx{display:flex;flex-direction:column;padding:14px 20px 18px;flex:1}
+.vt{font:700 23px/1.15 var(--f-display)}
+.vs{font-size:13px;color:var(--ink-3);margin-top:4px;line-height:1.4}
+.vw{margin-top:12px;font:600 15px/1.35 var(--f-ui);color:var(--ink)}
+.vy{margin-top:2px;font:italic 15px/1.4 var(--f-display);color:var(--ink-2)}
+.vgo{margin-top:auto;padding-top:14px;font-size:14px;color:var(--stamp);font-weight:600}
+.vcard.sec .vt{font-weight:700;font-size:20px}
+@media(max-width:560px){.vcards{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== страницы ===== */
+body[data-page] .pg{}
+body[data-page="home"] .pg:not(.pg-home),body[data-page="tree"] .pg:not(.pg-tree),body[data-page="kin"] .pg:not(.pg-kin),body[data-page="places"] .pg:not(.pg-places),body[data-page="photos"] .pg:not(.pg-photos),body[data-page="help"] .pg:not(.pg-help){display:none!important}
+body:not([data-page="home"]) .treebox,body:not([data-page="home"]) .relq,body:not([data-page="home"]) .villages,body:not([data-page="home"]) .photos,body:not([data-page="home"]) .howto{margin-top:clamp(20px,3vw,36px)}
+body:not([data-page="home"]) .sec-h h2,body:not([data-page="home"]) .relq>h2,body:not([data-page="home"]) .howto>h2{font:700 clamp(34px,4.4vw,52px)/1.06 var(--f-display);margin:0 0 6px}
+.mesec{margin-top:clamp(20px,3vw,36px)}
+.mainnav a[aria-current="page"]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.entry{margin:8px 0 0}
+.ecards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.ecard{display:flex;flex-direction:column;height:100%;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--rule);transition:transform .2s,box-shadow .2s,border-color .2s}
+.ecard:hover,.ecard:focus-visible{transform:translateY(-3px);border-color:var(--rule-strong);box-shadow:0 18px 32px -22px rgba(60,40,15,.6);outline:none}
+.ecard:focus-visible{outline:2px solid var(--stamp);outline-offset:2px}
+.ecard img{width:100%;height:170px;object-fit:cover;filter:sepia(.22);display:block}
+.et{font:700 24px/1.15 var(--f-display);padding:16px 18px 0}.et::after{content:' →';color:var(--stamp)}
+.ed{padding:6px 18px 20px;color:var(--ink-2);font-size:15px;line-height:1.5}
+.addbox h3{margin:0 0 8px;font:700 clamp(24px,2.4vw,30px)/1.2 var(--f-display)}
+.howto .addbox{margin:18px 0 0}
+.h3sec{margin:40px 0 4px;font:700 24px/1.2 var(--f-display)}
+.scrim{z-index:55!important}
+@media (min-width:720px){.scrim{display:block!important;background:rgba(40,28,12,.12)}}
+.scrim[hidden]{display:none!important}
+.sheet{z-index:60!important}
+.sheet .close{font-size:30px;line-height:1}
+#tree.me #focusSec,#tree.me #treeSec,#tree.me #chartSec,#tree.me .views{display:none!important}
+#tree.me .fromwho{font-size:15px;color:var(--ink-2)}
+.kin{background:transparent!important;border:0!important;padding:0!important}
+.kin-seg{display:none!important}
+.pedw{display:flex;align-items:center;min-width:max-content}
+.pkids{list-style:none;margin:0;padding:0 14px 0 0;display:flex;flex-direction:column;gap:10px;position:relative}
+.pkids li{position:relative;margin-right:14px}
+.pkids li::after{content:'';position:absolute;right:-14px;top:50%;width:14px;border-top:1.5px solid var(--rule-strong)}
+.pkids::before{content:'';position:absolute;right:14px;top:28px;bottom:28px;border-right:1.5px solid var(--rule-strong)}
+.pkids li:only-child~*,.pkids:has(li:only-child)::before{display:none}
+.pkids::after{content:'';position:absolute;right:0;top:50%;width:14px;border-top:1.5px solid var(--rule-strong)}
+.pkids .kc{width:180px}
+.kc.sel{background:var(--ink);color:var(--paper);border-color:var(--ink);box-shadow:0 10px 24px -12px rgba(40,25,10,.6)}
+.kc.sel .kc-d,.kc.sel .kc-r{color:color-mix(in srgb,var(--paper) 78%,transparent)}
+.kc.sel.me{box-shadow:0 0 0 3px var(--stamp),0 10px 24px -12px rgba(40,25,10,.6)}
+.hcta{margin-top:clamp(40px,6vw,72px);display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center;justify-content:space-between;padding:clamp(22px,4vw,40px);background:var(--card);border:1px solid var(--rule-strong)}
+.hcta h2{margin:0 0 6px;font:700 clamp(24px,2.6vw,30px)/1.2 var(--f-display)}.hcta p{margin:0;color:var(--ink-2);max-width:56ch}
+a.btn{text-decoration:none}
+.who2{flex:0 1 260px!important}
 </style>
 
 <div class="page">
-  <header class="head">
-    <p class="eyebrow">Семейный архив · общее дело всей родни</p>
-    <h1>Наша родословная</h1>
-    <p class="intro">Москальцы, Безручко, Падалки, Игнатьевы, Григорьевы, Прокоповы, Казанцевы, Пивновы и Мещёркины — всё, что удалось найти в архивах и узнать от родных. Древо начали сёстры Алёна и Анна Москалец, поэтому родство в карточках указано от них. Но оно общее: если вы наша родня, добавьте свою ветку, и на древе появятся и ваши предки.</p>
-    <ul class="how">
-      <li><b>Нажмите на человека</b>, чтобы увидеть, что о нём известно.</li>
-      <li><b>«Дополнить историю»</b> — если вы что-то помните или у вас есть фото и документы.</li>
-      <li><b>«Добавить свою ветку»</b> — если вы родственник и хотите, чтобы здесь были ваши родители, бабушки и дедушки.</li>
+<script>(function(){var h=location.hash.slice(1),m={derevo:"tree",celikom:"tree","kto-kto":"kin",sela:"places",foto:"photos",pomoch:"help"};document.body.dataset.page=m[h]||(/^(ya|kto)-/.test(h)?"tree":"home");})();</script>
+  <header class="site-h" id="top">
+    <a class="brand" href="#glavnaya"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29V15M16 19l-6-5M16 17l6-6M10 14c-4 0-6-3-6-6 3 0 6 2 6 6zM22 11c0-4 3-7 7-7 0 4-3 7-7 7zM16 15c-3-2-3-6 0-9 3 3 3 7 0 9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Наша родословная</span></a>
+    <nav class="mainnav" aria-label="Разделы сайта"><a href="#derevo" data-nav="tree">Древо</a><a href="#kto-kto" data-nav="kin">Кто кому кто</a><a href="#sela" data-nav="places">Сёла</a><a href="#foto" data-nav="photos">Фото</a><a href="#pomoch" data-nav="help">Как помочь</a></nav>
+    <button class="btn solid hstory" type="button" id="navStory">Рассказать<span class="hm">&nbsp;историю</span></button>
+  </header>
+
+  <section class="hero pg pg-home" aria-labelledby="hero-h">
+    <div class="hero-t">
+      <h1 id="hero-h">Наша родословная</h1>
+      <p class="lead">Москальцы, Безручко, Игнатьевы, Григорьевы, Прокоповы и ещё пять фамилий. Хутора Донбасса, казачьи посёлки Оренбуржья, сёла под Пензой и Сибирь — всё, что нашлось в архивах и в памяти родных.</p>
+      <div class="who" id="who">
+        <label for="meIn">Кто вы?</label>
+        <div class="who-f"><input id="meIn" type="search" autocomplete="off" placeholder="Начните вводить своё имя"></div>
+        <p class="fnote">Выберите себя — и древо покажет ваших предков и кем вам приходится каждый.</p>
+        <button class="linkb seeall" type="button" id="seeAll">Смотреть древо целиком →</button>
+      </div>
+    </div>
+    <div class="hero-p" aria-hidden="true">
+      <figure class="ph1"><img src="img/people/pavel-bezruchko.jpg" alt=""></figure>
+      <figure class="ph2"><img src="img/people/grigorieva-novyi-god.jpg" alt=""></figure>
+      <figure class="ph3"><img src="img/people/ignatyev-bulgakov.jpg" alt=""></figure>
+    </div>
+  </section>
+
+  <section class="stats pg pg-home" aria-label="Коротко о древе"><ul id="stats"></ul></section>
+
+  <section class="entry pg pg-home" aria-labelledby="entry-h">
+    <h2 id="entry-h" class="vh">Разделы</h2>
+    <ul class="ecards">
+      <li><a class="ecard" href="#derevo"><img src="img/people/ignatyeva-grigorievy-dvor.jpg" alt="" loading="lazy"><span class="et">Древо</span><span class="ed">Все предки по линиям: от вас до XVIII века. У каждого — что известно и откуда это знаем.</span></a></li>
+      <li><a class="ecard" href="#kto-kto"><img src="img/people/bulgakovy-skameika.jpg" alt="" loading="lazy"><span class="et">Кто кому кто</span><span class="ed">Выберите двух человек — и увидите, кем они приходятся друг другу и через кого связаны.</span></a></li>
+      <li><a class="ecard" href="#sela"><img src="img/ushinka/005.jpg" alt="" loading="lazy"><span class="et">Сёла и города</span><span class="ed">Карта мест, откуда мы родом и куда переезжали, с историей каждого села.</span></a></li>
+      <li><a class="ecard" href="#foto"><img src="img/people/natalia-berezka.jpg" alt="" loading="lazy"><span class="et">Фото</span><span class="ed">Семейные снимки и Ушинка 1923 года — всё в одном альбоме.</span></a></li>
     </ul>
+  </section>
+
+  <section class="hcta pg pg-home" aria-labelledby="hcta-h">
+    <div><h2 id="hcta-h">Помните что-то о семье?</h2><p>Имя, дата, история или старое фото — всё пригодится. Пишите про любого человека: это займёт пару минут.</p></div>
+    <div class="addbtns"><button class="btn solid" type="button" onclick="document.getElementById('addGeneral').click()">Рассказать историю</button><a class="btn" href="#pomoch">Как ещё помочь</a></div>
+  </section>
+
+
+  <div class="treebox pg pg-tree" id="tree">
+    <div class="sec-h"><h2>Древо</h2><p class="sub">Найдите человека или нажмите на любого в древе — откроется его карточка. В карточке можно посмотреть его предков, путь родства до вас или выбрать «Это я», чтобы всё древо подписывалось от вашего лица.</p><p class="fromwho" id="fromWho"></p></div>
+
+    <div class="tbar">
     <div class="views">
       <div class="seg" role="group" aria-label="Как показать древо">
         <button class="btn" id="vFocus" type="button" aria-pressed="false">Древо</button>
@@ -414,14 +663,33 @@ button.fc:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
     </div>
     <div class="srch">
       <label for="q">Найти человека</label>
-      <input id="q" type="search" placeholder="Имя, фамилия или село" autocomplete="off" aria-controls="qres">
+      <input id="q" type="search" placeholder="Имя или фамилия — откроется карточка" autocomplete="off" aria-controls="qres">
       <ul id="qres" class="qres" hidden></ul>
     </div>
-  </header>
+  <section class="mesec" id="meSec" aria-labelledby="me-h" hidden>
+    <div class="me-top"><h2 id="me-h" class="vh"></h2><button class="btn" type="button" id="meReset">Вернуть общее древо</button><button class="btn" type="button" id="meShare">Ссылка на эту страницу</button></div>
+    <p class="sub" id="me-sub" hidden></p>
+    <div class="kin-out" id="meOut"></div>
+  </section>
+    </div>
+
 
   <section id="focusSec" aria-label="Древо" hidden><nav class="crumbs" id="crumbs" aria-label="Путь от Алёны"></nav><div class="fgrid" id="fgrid"></div></section>
   <section id="treeSec" aria-label="Список" hidden><ul class="tl" id="tlist"></ul></section>
   <section aria-label="Древо" id="chartSec" hidden>
+    <div class="kin" id="kin">
+      <div class="kin-top"><button class="btn" type="button" id="kinBack">← Всё древо</button></div>
+      <div class="kin-row" hidden>
+        <label>Человек<input id="kinX" list="relq-list" autocomplete="off" placeholder="Начните вводить имя"></label>
+        <label>Родство с<input id="kinA" list="relq-list" autocomplete="off"></label>
+      </div>
+      <div class="seg kin-seg" role="group" aria-label="Что показать">
+        <button class="btn" type="button" id="kinRel" aria-pressed="false" hidden>Как связаны</button>
+        <button class="btn" type="button" id="kinPed" aria-pressed="false">Его предки</button>
+        <button class="btn" type="button" id="kinAll" aria-pressed="true" hidden>Всё древо</button>
+      </div>
+      <div id="kinOut" class="kin-out" aria-live="polite" hidden></div>
+    </div>
     <ul class="legend" id="legend" aria-label="Обозначения"></ul>
     <div class="scroller" id="scroller">
       <div class="chart" id="chart">
@@ -430,21 +698,51 @@ button.fc:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
     </div>
     <p class="hint" id="hint" hidden>Древо шире экрана, его можно листать вбок.</p>
   </section>
+  </div>
 
-
-  <section class="map" aria-labelledby="map-h">
-    <h2 id="map-h">Места</h2>
-    <p class="sub">Нажмите на точку, чтобы прочитать об этом месте.</p>
-    <div class="mapwrap"><div id="lmap" role="region" aria-label="Карта мест семьи"></div></div>
-    <ul class="maplg">
-      <li><i style="background:var(--stamp)"></i>Родовые места, где семья жила поколениями</li>
-      <li><i style="background:var(--ink-3)"></i>Места, куда переезжали</li>
-    </ul>
+  <section class="relq pg pg-kin" id="relq" aria-labelledby="relq-h">
+    <h2 id="relq-h">Кто кому кто</h2>
+    <p class="sub">Выберите двух человек — и сайт подскажет, кем они приходятся друг другу и через кого связаны. В списке есть и живые родственники, только по именам.</p>
+    <div class="rq-row"><label>Кто (например, вы)<input id="relq-a" list="relq-list" autocomplete="off" placeholder="Ваше имя"></label>
+    <button class="btn" type="button" id="relq-swap" aria-label="Поменять местами">⇅</button>
+    <label>Кем приходится<input id="relq-b" list="relq-list" autocomplete="off" placeholder="Имя родственника"></label></div>
+    <datalist id="relq-list"></datalist>
+    <div id="relq-out" class="rq-out" aria-live="polite"></div>
+    <details class="acc"><summary>Самые ранние известные предки</summary><div class="accb"><p class="fnote">Те, дальше кого ветка пока не уходит. Нажмите, чтобы открыть карточку.</p><ul class="plist2" id="relq-roots"></ul></div></details>
+    <div class="addbtns" style="margin-top:16px"><button class="btn solid" type="button" id="relq-share">Отправить ссылку родственнику</button><button class="btn" type="button" onclick="document.getElementById('addBranch').click()">Добавить свою ветку</button></div>
   </section>
 
-  <section class="next" aria-labelledby="next-h">
-    <h2 id="next-h">Что откроет следующие поколения</h2>
-    <p class="sub">Метрики Оренбургского архива через Яндекс и военные базы дали почти всё, что могли: все находки по Игнатьевым происходят из одного фонда и потому не подтверждают друг друга. Дальше нужны документы из других архивов и два письма.</p>
+  <section class="villages pg pg-places" id="places" aria-labelledby="map-h">
+    <div class="sec-h"><h2 id="map-h">Сёла и города</h2><p class="sub">Откуда наши родом и куда переезжали. Нажмите на карточку или точку на карте.</p></div>
+    <div class="vmap"><div class="mapwrap"><div id="lmap" role="region" aria-label="Карта мест семьи"></div></div>
+      <ul class="maplg"><li><i style="background:var(--stamp)"></i>Родовые места</li><li><i style="background:var(--ink-3)"></i>Куда переезжали</li><li><i style="background:var(--warn)"></i>Где мы сейчас</li></ul></div>
+    <ul class="vcards" id="vcards"></ul>
+  </section>
+
+  <section class="photos pg pg-photos" id="photos" aria-labelledby="ph-h">
+    <div class="sec-h"><h2 id="ph-h">Фото</h2><p class="sub">Семейные снимки и Ушинка 1923 года. Нажмите, чтобы открыть крупнее. Есть старое фото — <button type="button" class="linkb" onclick="document.getElementById('addGeneral').click()">пришлите его</button>.</p></div>
+    <div class="phtabs" id="phtabs" role="group" aria-label="Какие фото показать"></div>
+    <div class="gal" id="phgrid"></div>
+    <button class="btn" type="button" id="phMore" hidden>Показать все фото</button>
+  </section>
+
+
+
+
+
+
+
+  <section class="howto pg pg-help" id="howto" aria-labelledby="howto-h">
+    <h2 id="howto-h">Как помочь</h2>
+    <p class="sub">Самое ценное — то, что помните вы и старшие. Документы можно найти и самому: подсказки ниже. Перед платным запросом напишите Алёне — возможно, этот документ уже нашли.</p>
+  <div class="addbox" id="ask">
+    <h3 id="ask-h">Расскажите, что помните</h3>
+    <p>Любая история, имя, дата или старая фотография помогут. Можно написать про конкретного человека — для этого откройте его и нажмите «Дополнить историю». Или просто расскажите о семье здесь.</p>
+    <div class="addbtns"><button class="btn solid" type="button" id="addGeneral">Рассказать о семье</button><button class="btn" type="button" id="addBranch">Добавить свою ветку</button></div>
+  </div>
+    <h3 class="h3sec">Как найти документы самому</h3>
+
+    <details class="acc"><summary>Какие документы мы ищем сейчас</summary><div class="accb"><p class="sub">Метрики Оренбургского архива через Яндекс и военные базы дали почти всё, что могли: все находки по Игнатьевым происходят из одного фонда и потому не подтверждают друг друга. Дальше нужны документы из других архивов и два письма.</p>
     <ul class="req">
       <li><div><span class="what">Следственное дело Фёдора Спиридоновича Игнатьева</span><span class="where">ОГАЧО, ф. Р-467, оп. 3, дд. 751–755 · социально-правовой запрос, бесплатно</span></div><div class="gives">Анкета арестованного: жена, дети по именам и возрастам, место рождения, служба у белых. Подтвердит сразу несколько звеньев другим архивом.</div></li>
       <li><div><span class="what">Фильтрационное дело Ивана Фёдоровича Игнатьева, 1919 г. р.</span><span class="where">ОГАЧО, ф. Р-467, оп. 1, д. 4495</span></div><div class="gives">Назовёт его родителей. Сейчас это только совпадение отчества и села — родство не доказано.</div></li>
@@ -457,12 +755,7 @@ button.fc:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
       <li><div><span class="what">Письмо правнучке Егора Игнатьева</span><span class="where">страница на «Моём полку» · кнопка «Связаться с автором»</span></div><div class="gives">У неё семейный архив: оттуда уже пришли справка 1941 года и письмо дочерей. Следующая находка, скорее всего, придёт от родственников, а не из архива.</div></li>
       <li><div><span class="what">Личная карточка члена КПСС Виктора Москальца</span><span class="where">№ 14014445, Благовещенский райком · Госархив Алтайского края</span></div><div class="gives">Биография по годам: где родился, учился и работал. Проверит версию о приезде на целину.</div></li>
     </ul>
-  </section>
-
-
-  <section class="howto" id="howto" aria-labelledby="howto-h">
-    <h2 id="howto-h">Как искать документы самому</h2>
-    <p class="sub">Короткие подсказки. Перед тем как отправлять запрос, напишите Алёне через «Дополнить историю»: возможно, этот документ уже нашли, и не придётся делать работу или платить дважды.</p>
+  </div></details>
     <details class="acc"><summary>ЗАГС: свидетельства о рождении, браке и смерти</summary><div class="accb">
       <p>Записи за последние сто лет хранятся в ЗАГСе. Повторное свидетельство или справку получает сам человек, а если он умер — его родственник.</p>
       <ul>
@@ -494,13 +787,9 @@ button.fc:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
       </ul></div></details>
   </section>
 
-  <section class="addbox" id="ask" aria-labelledby="ask-h">
-    <h2 id="ask-h">Расскажите, что помните</h2>
-    <p>Любая история, имя, дата или старая фотография помогут. Можно написать про конкретного человека — для этого откройте его и нажмите «Дополнить историю». Или просто расскажите о семье здесь.</p>
-    <div class="addbtns"><button class="btn solid" type="button" id="addGeneral">Рассказать о семье</button><button class="btn" type="button" id="addBranch">Добавить свою ветку</button></div>
-  </section>
 
-  <p class="foot">Посещения сайта считает Яндекс Метрика: без имён, только город и устройство. Источники: метрические книги, ревизские сказки и переписи из архивов Донецка, Харькова, Сум, Оренбурга, Пензы и Новосибирска (через FamilySearch и «Яндекс Поиск по архивам»), военные базы «Память народа» и «Мемориал», рассказы родных. О живых людях здесь только имена.</p>
+
+  <p class="foot">Источники: метрические книги, ревизские сказки и переписи из архивов Донецка, Харькова, Сум, Оренбурга, Пензы и Новосибирска (через FamilySearch и «Яндекс Поиск по архивам»), военные базы «Память народа» и «Мемориал», рассказы родных. О живых людях здесь только имена.</p>
 </div>
 
 <div class="scrim" id="scrim" hidden></div>
@@ -511,7 +800,6 @@ button.fc:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
   </div>
   <div id="sheet-body"></div>
   <button class="btn addhist" id="addHere" type="button">Дополнить историю</button>
-  <button class="btn solid back" id="close2" type="button">Закрыть</button>
 </aside>
 <div class="modal" id="modal" hidden>
   <div class="mbox" role="dialog" aria-modal="true" aria-labelledby="m-title">
@@ -660,7 +948,7 @@ const P = {
     facts:['Окончил среднюю школу в Кураховке и поступил в железнодорожный техникум в Ростове-на-Дону. После техникума его направили в Кулунду, вместе с ним приехали многие однокурсники, среди них Александр Ветров. В Леньки он приехал лет в 21–22, то есть около 1958–1959 года (со слов сына, Александра Викторовича Москальца).','Член КПСС, учётная карточка № 14014445 Благовещенского райкома Алтайского края, станция Кулунда.'],
     src:[{t:'Александр Викторович Москалец, сын — сообщение Алёне Москалец, 2 декабря 2026', ref:'переписка'},'Партийная карточка (номер записан в семейном древе)'],
     next:'Личная карточка члена КПСС в Государственном архиве Алтайского края: там биография по годам, где родился, учился и работал. Диплом железнодорожного техникума в Ростове-на-Дону и направление в Кулунду подтвердят годы.'},
-  nellya:{sn:'Игнатьева', gn:'Нелия (Нэлия) Егоровна', st:'doc', pl:'в браке Москалец', f:'egor', m:'annaG',
+  nellya:{sn:'Игнатьева', gn:'Нелия (Нэлия) Егоровна', st:'doc', photo:'img/people/ignatyeva-grigorievy-dvor.jpg', photoCap:'Слева направо: Анна Дмитриевна Григорьева; Нелия Егоровна Игнатьева, на руках Ирина Викторовна Москалец; Наталья Дмитриевна Григорьева с Олегом на руках; Людмила Фёдоровна Игнатьева, мама Олега. Снимок раскрашен нейросетью, цвета не настоящие. Фото — Александр Викторович Москалец; Подписи к фото — со слов Алёны Александровны Москалец, 4.12.2026', pl:'в браке Москалец', f:'egor', m:'annaG',
     facts:['Одна из пяти детей Егора Фёдоровича Игнатьева.','Александр Викторович Москалец, её сын, пишет «Нэлия», Татьяна Николаевна Яковченко — «Нелия». В письме сестёр 1982 года она подписана «Нелля».','Через её брак сходятся две линии: уральские казаки Игнатьевы и донбасские Москальцы.'],
     src:[{t:'Письмо дочерей Егора Игнатьева от 30 июня 1982 года: подписи «Зверева Людмила Егоровна, Москалец Нелля Егоровна, Булгакова Полина Егоровна, Мельникова Галина Егоровна, сын Игнатьев Владимир Егорович»', ref:'семейный архив', url:'https://drive.google.com/file/d/1Kek-SnZzU277hlYdXwq6oFD85bnuwlJW/view'}],
     next:'Запись о браке Нелли и Виктора (Алтайский край, около 1960) даст возраст обоих, места рождения и адрес семьи.'},
@@ -677,12 +965,12 @@ const P = {
     facts:['Росла с отцом и мачехой Натальей Кирсановной Берёзкой: мать, Евдокия, умерла, и около 1919–1920 года, когда Кате было около пяти лет, Павел Аверьянович женился на Наталье. Сёстры по отцу: Галина Павловна (21 января 1921) и ещё одна дочь (1923). Со слов семьи.','Сын Виктор родился в 1937 году.'],
     src:[{t:'Метрическая книга 1913 года, часть 1 «о родившихся», запись № 295, лист 100: «Села Гродовки крестьянина Павла Аверьянова Безручко и законная жена его Евдокия Аврамова, оба православные». Восприемники: того же села Максим Аверьянов Безручко и [Михаила?] … жена Мария Авер[ьянова?]. Скан прочитан', ref:'ГАДО, ф. 401, оп. 1, д. 16 · FamilySearch, плёнка 007606128, item 3, кадр 106 · скан в папке «Древо/Безручко»', url:'https://drive.google.com/file/d/1HIQ_QdbA5Xa_6v4eKDDKGmo4GA2fQUpG/view'},FAMILY],
     next:'Свидетельство о браке Владимира и Екатерины или о рождении Виктора 1937 года — только они назовут её девичью фамилию в связке с Москальцами. Вопросы для родственников собраны в деле.'},
-  egor:{sn:'Игнатьев', gn:'Егор Фёдорович', st:'doc', d:'1914 – 1985', pl:'с. Неплюевка → Белово → Леньки', f:'fedor', m:'serafima',
+  egor:{sn:'Игнатьев', gn:'Егор Фёдорович', st:'doc', d:'1914 – 1985', photo:'img/people/ignatyev-bulgakov.jpg', photoCap:'Слева направо: сын Егора Фёдоровича Владимир Игнатьев и Григорий Родионович Булгаков, муж его дочери Полины. Дети: внизу Александр Москалец и Таня Булгакова (сейчас Попова), на руках Марина Булгакова. Фото и подпись — Александр Викторович Москалец', pl:'с. Неплюевка → Белово → Леньки', f:'fedor', m:'serafima',
     born:'3 апреля 1914, село Неплюевка Полтавского района', died:'23 февраля 1985',
     facts:['Машинист паровоза. До войны работал в городе Белово на Томской железной дороге.','С 7 июля по 1 декабря 1941 года — машинист бронепоезда БЭПО-110, 110-й полк войск НКВД по охране железнодорожных сооружений, блокадный Ленинград, депо Гатчина.','В апреле 1942 года эвакуирован домой истощённым, восемь месяцев был на уходе, ходил на костылях.','Записи об участии в войне в военном билете не оказалось — в 1982 году дочери писали письмо с просьбой её восстановить.'],
     src:[{t:'Свидетельство о рождении № 75, выдано 22 июня 1933 года Полтавским районом Уральской области: родители Игнатьев Фёдор Спиридонович и Игнатьева Серафима', ref:'семейный архив', url:'https://drive.google.com/file/d/1EJGXWJiazDfcNm3TlO-OOUsHVO-meb15/view'},{t:'Справка № 052 от 1 декабря 1941 года, станция Левашово, подписи капитана Андреева, лейтенанта Кудряшова и военкома Спирина', ref:'копия заверена цехкомом подменного пункта Леньки', url:'https://drive.google.com/file/d/1xvBAcjblxqpv03rO1SQne8FnCidEMV-F/view'},{t:'Письмо дочерей от 30 июня 1982 года с просьбой восстановить запись об участии в войне', ref:'семейный архив', url:'https://drive.google.com/file/d/1Kek-SnZzU277hlYdXwq6oFD85bnuwlJW/view'},'Страница на «Моём полку», её ведёт правнучка'],
     next:'Запись о браке с Анной Григорьевой (около 1935–1940) и запись о смерти 1985 года. В заявлении о смерти будет имя того, кто её подал, — то есть живой родственник с адресом.'},
-  annaG:{sn:'Григорьева', gn:'Анна Дмитриевна', st:'family', d:'1906 – ?', pl:'с. Секты, Чулымский район', f:'dmitryG', m:'u2',
+  annaG:{sn:'Григорьева', gn:'Анна Дмитриевна', st:'family', d:'1906 – ?', photo:'img/people/grigorieva-novyi-god.jpg', photoCap:'Новый год. Слева направо: Галина Егоровна Мельникова с сыном Валерой Мельниковым, баба Анна Дмитриевна Григорьева, Егор Фёдорович Игнатьев. В сковороде — жареная свеженина (поросёнок). Фото — Александр Викторович Москалец; Подписи к фото — со слов Алёны Александровны Москалец, 4.12.2026', pl:'с. Секты, Чулымский район', f:'dmitryG', m:'u2',
     born:'11 сентября 1906, село Секты Чулымского района',
     facts:['Братья и сёстры: Мотя, Степан, Александр и Наталья (Леля).','Степан жил в Бускускане, работал энергетиком, начальником подстанции.'],
     src:[FAMILY],
@@ -801,8 +1089,10 @@ if (window.ROOT_PAGE) window.ROOT_PAGE(P, LINES);
   if (n.f) walk(n.f, gen + 1, 'f', id, side, line);
   if (n.m) walk(n.m, gen + 1, 'm', id, side, line);
 })('self', 0, null, null, null, null);
+window.P_ALL = Object.assign({}, P);
 if (window.ROOT_PAGE) Object.keys(P).forEach(k => { if (P[k].gen === undefined) delete P[k]; });
 
+Object.keys(P).forEach(k => { if (P[k].gen === undefined) delete P[k]; }); /* узлы, до которых не дошёл обход, не рисуем */
 const ids = Object.keys(P);
 const maxGen = Math.max(...ids.map(k => P[k].gen));
 const clickable = st => st === 'doc' || st === 'family' || st === 'version' || st === 'patr';
@@ -935,7 +1225,7 @@ function render(n) {
   if (rows.length) h += `<dl>${rows.map(r => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>`;
   if (n.written) h += `<p class="written">Как записано в метрической книге: <q>${esc(n.written)}</q></p>`;
   if (n.facts && n.facts.length) h += `<h3>Что известно</h3><ul>${n.facts.map(f => `<li>${esc(f)}</li>`).join('')}</ul>`;
-  if (KIDS[n.id]) h += `<h3>Дети</h3><ul class="kids">${KIDS[n.id].map(c => `<li><b>${esc(c[0])}</b>${c[1]?` · ${esc(c[1])}`:''}${c[2]?` – ${esc(c[2])}`:''} <span class="kst ${c[3]}">${KST[c[3]]||c[3]}</span><span class="ref">${esc(c[4])}${c[5]?' · '+esc(c[5]):''}</span></li>`).join('')}</ul>`;
+  if (KIDS[n.id]) h += `<h3>Дети</h3><ul class="kids">${KIDS[n.id].map(c => `<li><b>${esc(c[0])}</b>${c[1]?` · ${esc(c[1])}`:''}${c[2]?` – ${esc(c[2])}`:''} <span class="kst ${c[3]}">${KST[c[3]]||c[3]}</span><span class="ref">${esc(c[4])}${c[5]?' · '+esc(c[5]):''}</span>${c[6]&&c[6].photo?`<figure class="pph"><img src="${c[6].photo}" alt="${esc(c[0])}" loading="lazy"><figcaption>${esc(c[6].cap||'')}</figcaption></figure>`:''}</li>`).join('')}</ul>`;
   if (n.conflict) h += `<div class="box conflict"><h3>Расхождение</h3><p>${esc(n.conflict)}</p></div>`;
   if (n.lead) h += `<div class="box lead"><h3>${esc(n.lead.title)}</h3><p>${esc(n.lead.text)}<span class="ref">${esc(n.lead.ref)}</span></p>${n.lead.caveat ? `<p class="caveat">${esc(n.lead.caveat)}</p>` : ''}</div>`;
   if (n.sibs) h += `<h3>Братья и сёстры</h3><p>${esc(n.sibs)}</p>`;
@@ -965,16 +1255,21 @@ function closeSheet() {
   if (lastFocus) lastFocus.focus({preventScroll: true});
 }
 document.getElementById('close').addEventListener('click', closeSheet);
-document.getElementById('close2').addEventListener('click', closeSheet);
+
 scrim.addEventListener('click', closeSheet);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
 
 /* ---- карта мест ---- */
 const SIBS_SELF = window.ROOT_SIBS || 'У Анны — муж Давиде и дочь София';
 const KIDS = {"daniloS": [["Терентий Данилович", "1775", "29.06.1775", "doc", "МК Рябушек, индекс FamilySearch: https://www.familysearch.org/ark:/61903/1:1:6X37-WZKH", "умер новорождённым"], ["Семен (Симеон) Данилович", "16.04.1776", "", "doc", "МК Рябушек, индекс FamilySearch: https://www.familysearch.org/ark:/61903/1:1:6XQW-TFBD; ревизия 1811", "дети: Прокофий 1797, Филипп 1799, Георгий 1801"], ["Параскева Даниловна", "~1778", "", "doc", "МК Рябушек, индекс FamilySearch: https://www.familysearch.org/ark:/61903/1:1:6XSY-BJ72", "вышла замуж 13.01.1801 (23 г.) за Михаила Григорьевича Сызонова"], ["Андрей Данилович", "2.10.1780", "", "doc", "МК Рябушек, индекс FamilySearch: https://www.familysearch.org/ark:/61903/1:1:6XQW-6R5Z; ревизия 1811", "сдан в рекруты 1804; сын Пётр 30.10.1801 (https://www.familysearch.org/ark:/61903/1:1:6XQW-2XHM)"], ["Пелагия Даниловна", "8.10.1782", "", "doc", "МК Рябушек, индекс FamilySearch: https://www.familysearch.org/ark:/61903/1:1:6XQW-LRGD", ""], ["Демьян (Дамиан) Данилович", "1.11.1784", "1848", "doc", "МК Рябушек 1784 № 87 (FS DGS 007821185 изобр. 641); ревизии 1811, 1835, 1850", "прямая линия"], ["Григорий Данилович", "21.11.1786", "", "doc", "МК Рябушек, индекс FamilySearch: https://www.familysearch.org/ark:/61903/1:1:6XQ4-HCN9; ревизия 1811; 1835 — двор 102", ""], ["Андрей Данилович (2-й)", "29.11.1789", "13.07.1790", "doc", "МК Рябушек, индекс FamilySearch: https://www.familysearch.org/ark:/61903/1:1:6XQ4-7S71; смерть https://www.familysearch.org/ark:/61903/1:1:6X37-Q39C", "умер младенцем"], ["Василий Данилович", "~1789", "28.01.1795", "doc", "МК Рябушек, индекс FamilySearch: https://www.familysearch.org/ark:/61903/1:1:6X37-9R4Z", "умер ребёнком"], ["Степан (Стефан) Данилович", "27.03.1792", "29.01.1857", "doc", "МК Рябушек 1792 № 33 (изобр. 711); смерть https://www.familysearch.org/ark:/61903/1:1:6X3Z-VQ1C", "близнец; крёстные Андрей Падалка с женой Ульяной"], ["Иван (Иоанн) Данилович", "27.03.1792", "", "doc", "МК Рябушек 1792 № 33; ревизия 1811", "близнец"], ["Мотрона Даниловна", "3.11.1794", "", "doc", "МК Рябушек, индекс FamilySearch: https://www.familysearch.org/ark:/61903/1:1:6XQW-TZ1W", ""], ["Ксения Даниловна", "", "10.08.1795", "doc", "МК Рябушек, индекс FamilySearch: https://www.familysearch.org/ark:/61903/1:1:6X37-WBTD", "умерла ребёнком"]], "demyanD": [["Харитон Демьянович", "~1818", "", "doc", "ревизия 1850, двор 139; по индексу FS дети: Феодосий 11.01.1857 (мать Надежда Иванова, https://www.familysearch.org/ark:/61903/1:1:6XQ4-925P), Никифор 8.02.1859 (мать Надежда Стефанова, https://www.familysearch.org/ark:/61903/1:1:6XQW-66FC)", "в бегах 1847–1850"], ["Дорофей Демьянович", "~1822", "", "doc", "ревизия 1850; сын Евфимий ~1848, жена Татьяна Григорьевна", "дядя Евфимии; прежде считался её дедом"], ["Алексей Демьянович", "~1825", "", "doc", "сдан в рекруты в 1847; возможно он: «Алексей Дамианов Падалка» с женой Мариной Марковной — дети Анна 1878, Анастасия 1880, Матрона 1883 (https://www.familysearch.org/ark:/61903/1:1:6X3J-J6TM) — сомнительно по возрасту (род. ~1825, рекрут 1847)", ""], ["Гордей Демьянович", "~1839", "", "doc", "ревизия 1850; дочь Агафия 6.04.1875 (мать София Демьянова), https://www.familysearch.org/ark:/61903/1:1:6X32-1YZW; ещё сын Гавриил 12.07.1879 (https://www.familysearch.org/ark:/61903/1:1:6X3V-3W5D). Умер между 1879 и 1886: 30.04.1886 «вдова София Дамианова дочь Падалкина», 45 л., вышла за Стефана Стефановича Лихого; её поручители — братья Митрофан и Григорий Дамиановичи Стрельники (https://www.familysearch.org/ark:/61903/1:1:6XST-1YN8)", "жена София, урожд. Стрельник (?)"], ["Михаил Демьянович", "~1841", "", "doc", "ревизия 1850; сын Афанасий 4.05.1884 (мать Марфа Авксентиева), https://www.familysearch.org/ark:/61903/1:1:6X3V-HGF2; по индексу FS: от Анны Петровны — Дария 6.03.1874 (https://www.familysearch.org/ark:/61903/1:1:6X3L-3Y7M); от Мавры (Марфы) Авксентьевны — Иулиания 16.12.1880, Афанасий 1884 (†1884); третий брак 23.05.1884 с Анной Гавриловной Бурмоковой (https://www.familysearch.org/ark:/61903/1:1:6XST-6YDS) — Феодот ~1885 (†1905), Пётр 23.08.1886, Мотрона 19.03.1889 (†1895), Евгения 23.12.1890, Иоанн 30.01.1893, Василий 27.02.1895 (†1895), Анастасия 21.12.1896. Умер 5.01.1912, ~70 л. (https://www.familysearch.org/ark:/61903/1:1:6X3H-X4MV)", "три брака"], ["Евфрем Демьянович", "~1842", "1911", "doc", "ревизия 1850; смерть 3.03.1911 — индекс https://www.familysearch.org/ark:/61903/1:1:6X34-DN5F", "прямая линия (версия)"], ["Марина Демьяновна", "", "", "doc", "в бегах с 1847", ""]], "evfremP": [["Евфимия", "~1873", "", "version", "брак 1896 (23 г.); отчество у детей «Евфремова»", "прямая линия"], ["Стефанида", "1874", "", "doc", "МК Рябушек 1874; брак 3.11.1896 с Димитрием Прокопьевичем Заманой, хутор Смирновщина [?] — https://www.familysearch.org/ark:/61903/1:1:6XST-RL5W", "замужем за Заманой"], ["Агрипина", "1877", "1878", "doc", "МК Рябушек 1877", ""], ["Мария", "13.02.1879", "", "doc", "МК Рябушек; индекс FS https://www.familysearch.org/ark:/61903/1:1:6X3J-BXKN (13.02.1879, мать Екатерина Сергеева)", ""], ["Марина", "", "1881", "unclear", "1881 — «солдата Евфимия Падалки дочь» (имя отца как у Евфимии в браке)", "возможно дочь Евфрема"], ["Варвара", "2.12.1883", "", "doc", "МК Рябушек; индекс FS https://www.familysearch.org/ark:/61903/1:1:6X3V-H8V2. Дети от Давида Давидова (дочь Матрона — https://www.familysearch.org/ark:/61903/1:1:6X39-PFZM); брак 12.04.1915 с Филиппом Петровичем Рябушкой (индекс) — https://www.familysearch.org/ark:/61903/1:1:6XST-X935", "новая находка"], ["Анна", "11.10.1886", "", "doc", "индекс FS «Ukraine, Kharkiv Church Records»: https://www.familysearch.org/ark:/61903/1:1:6X3V-D6BJ (отец Евфрем Дамианов, мать Екатерина Сергиева)", "новая находка"], ["Кодрат", "21.09.1889", "", "doc", "МК Рябушек; индекс FS https://www.familysearch.org/ark:/61903/1:1:6X3L-VVH5", ""]], "fedor": [["Александр Фёдорович", "1907", "", "doc", "МК 1907 (оп.11 д.2330 скан 14)", ""], ["Пётр Фёдорович", "1911", "", "doc", "род. 23, крещ. 24 (ноябрь, по заверке страницы); восприемники — дядя Василий (урядник) и тётя Пелагия (ОГАОО ф.173 оп.11 д.2402 скан 215)", "новая находка"], ["Егор Фёдорович", "1914", "", "doc", "см. карточку", ""], ["Иван Фёдорович", "~1919", "", "unclear", "см. карточку", "вероятно"]], "spiridon": [["Василий Спиридонович", "до 1884", "", "doc", "1894 и 1899 — восприемник «малолеток»; урядник с 1906; жена Дарья Архиповна; дети: Иван (ум. ~1904, 1½ г.), Анна (1904, ум. 4 мес.; оп.11 д.2299 сканы 163, 206–207), Иоанн (1906, оп.11 д.2321 скан 4), Андрей (1907, крёстный — брат Фёдор; оп.11 д.2330 скан 23)", "старший сын"], ["Анастасия Спиридоновна", "1882", "", "doc", "МК 1882 № 75: род. 25, крещ. 30 (вероятно октябрь) — «Ишлюевскаго [Неплюевского] поселка служащій казакъ Спиридонъ Ѳеодоровъ Игнатьевъ и законная жена его Ѳедосія Васильева»; крёстный Никифор Никитин Киселев (ОГАОО ф.173 оп.12 д.234 скан 24)", "подтверждена документом"], ["Фёдор Спиридонович", "12.02.1884", "", "doc", "МК 1884 № 14 (ОГАОО ф.173 оп.12 д.254)", "прямая линия"], ["Симеон (Семён) Спиридонович", "~1890", "", "doc", "жена Екатерина Ивановна; сын Иоанн род. 1911, 23-го числа (оп.11 д.2402 скан 193), ум. 1914, 3 лет; сын Гавриил род. 7.07.1913 (оп.11 д.2441 скан 18)", "запасной казак (1913)"], ["Косьма Спиридонович", "1894", "", "doc", "МК 1894 (ОГАОО ф.173 оп.16 д.34, скан 106)", ""], ["Иаков и Пелагия Спиридоновичи, близнецы", "1896", "", "doc", "МК 1896: род. 27, крещ. 28 (апрель, по странице) — «Иаков и Пелагия близнецы» (ОГАОО ф.173 оп.16 д.36, скан 9, сверено по скану); Иаков венчался 3.02.1917, 20 лет, с Мариамной Егоровной Верногоровой, 18 (оп.12 д.343 скан 35)", "Пелагия: венчалась 7.01.1913, 16 лет, с Михаилом Прокопьевичем Кошигиным, 18 (оп.11 д.2441 скан 39); дети Пётр (окт. 1913, скан 28) и, по расшифровке, Варвара (нояб. 1914, оп.11 д.2457 скан 237)"], ["Евдокия Спиридоновна (?)", "", "", "unclear", "1909 — «казачья девица Евдокия Спиридонова Игнатьева», крёстная (оп.11 д.2363 скан 177); 1912–1917 — жена казака Василия Петровича Лучевникова, рядом с ней крёстной — Пелагия Спиридоновна (оп.11 д.2426 скан 10)", "вероятно дочь Спиридона: в посёлке был и другой Спиридон (Беляев); запись о браке не найдена"], ["Михаил Спиридонович", "~1898", "", "doc", "жених 1917, 19 лет; невеста Александра Прокопьевна Плишкина (ОГАОО ф.173 оп.12 д.343 скан 36, сверено); 1915 — крёстный (оп.11 д.2478 скан 156)", "новая находка"], ["Флегонт Спиридонович", "", "", "doc", "1909, 1911 поручитель; донесение о потерях Оренбургского казачьего полка: казак 3-й сотни, Могутовская станица, Неплюевский посёлок, Верхнеуральский уезд — «ранен бомбой в обе руки» 27.06.1916, эвакуирован (gwar.mil.ru, https://gwar.mil.ru/heroes/chelovek_donesenie15752462/)", ""]], "fedorSt": [["Татьяна Фёдоровна (?)", "", "", "unclear", "1868 — «Неплюевского отряда … казачья дочь девица Татьяна Феодорова Игнатьева», крёстная (ОГАОО ф.173, книга 1868 г. Браиловский/Кацбахский/Полоцкий, скан 79)", "вероятно сестра Спиридона: первая Игнатьева в книгах посёлка; в 1861–1867 Игнатьевых в книгах нет"], ["Спиридон Фёдорович", "~1851", "23.11.1907", "doc", "МК 1907 ч.3 № 43", "прямая линия"], ["Михаил Фёдорович", "", "", "doc", "1880 вместе со Спиридоном поручитель по невесте; 1883 — «служащий казак Михаил Федоров Игнатьев и законная жена его Пелагия Иванова»", "брат, ок. 1857 г.р.; венчался 4.02.1883, 26 лет, с девицей Пелагией Ивановной (фамилия в расшифровке «Занивалова» — вероятно Запивалова), 18 лет (оп.12 д.242 скан 97); дети: Григорий род. 14.11.1883 (оп.12 д.242 скан 29); Андрей (~1893, венч. 1911 с Марией Ивановной Козловой, поручитель — Флегонт Спиридонович; оп.11 д.2402 скан 221); Гликерия (венч. 7.01.1913 с Адрианом Максимовичем Быстровым, поручитель — брат Андрей; оп.11 д.2441 скан 39)"]], "emelianB": [["Аверкий (Аверьян) Емелианович", "", "", "doc", "отчество в МК детей 1875–1898", "прямая линия; жена Параскева Васильевна"], ["Яков Емелианович", "", "", "doc", "МК детей: Мелания 3.01.1883, Ефросиния ~1889 (ум. 1895), Анна 21.11.1891 (ум. 1895), Герасим 3.03.1895, Ольга 28.06.1897, Иаков 21.03.1900; мать Агрипина Самуилова", "семейная память подтверждена"], ["Андрей Емелианович", "", "", "unclear", "МК: Иулиания 1.11.1905, ребёнок 09.1909; мать Мелания Логгинова", "возможный брат; может быть военнопленный Андрей Безручко 1883 — проверить"]], "averkiy": [["Соломония Аверкиевна", "27.07.1875", "", "doc", "МК Новоэкономическое 1875", ""], ["Павел Аверкиевич", "", "1953", "unclear", "по отчеству в метриках детей", "прямая линия"], ["Самуил Аверкиевич (Аверьянович)", "21.08.1882", "", "doc", "МК 1882 (индекс FS); карточка военнопленного: «Безручко Самуил Аверьянович, род. 82, Гродовка Екатеринослав. губ.», 320-й пехотный полк, 5-я рота; плен в Австро-Венгрии, лагерь Дунасердахели, отметка 7.01.1915 (gwar.mil.ru, https://gwar.mil.ru/heroes/chelovek_plen32887501/)", "был в плену — подтверждено"], ["Максим Аверкиевич (Аверьянович)", "", "", "doc", "крёстный племянницы Екатерины 1913 (МК Гродовки № 295); по индексу FS жена Феодосия Григорьевна, дети Моисей, Елеазар (https://www.familysearch.org/ark:/61903/1:1:6X7R-TLKJ)", "новая находка"], ["Марфа и Лукия Аверкиевны (двойняшки)", "04.07.1891", "", "doc", "МК Гродовка 1891", ""], ["Ефимия Аверкиевна", "~1897", "07.04.1898", "doc", "МК Гродовка 1898 ч. 3", ""], ["Мария Аверкиевна (Аверьяновна)", "~1895", "", "doc", "8.02.1913 вышла замуж за Михаила Сергеевича Кульбатского (https://www.familysearch.org/ark:/61903/1:1:6XWD-8Q71); крёстная Екатерины 1913 и Алексея 1918", "новая находка"]], "osipK": [["Таисия Осиповна", "1906", "1985", "family", "семейная память", "прямая линия"], ["Иван Осипович", "1910", "", "doc", "«Память народа»: 1910, г. Искитим; список 112 зсп (ЦАМО ф.8397 оп.550718 д.14) — «жена Казанцева Анна Федоровна»; мама независимо назвала жену Ивана Анной", "две медали «За отвагу»"], ["Александр Осипович (Иосифович)", "1918?", "", "unclear", "семейная память: вернулся с войны, работал электриком, сорвался со столба; кандидат — «Память народа»: Казанцев Александр Иосифович, 1918, г. Искитим, 212 азсп (ЦАМО ф.8508)", "кандидат, родство не подтверждено"], ["Анна Осиповна, в замужестве Волкова", "", "", "family", "семейная память", "сын Фёдор Андреевич Волков (Бердск)"]], "yakovP": [["Галина Яковлевна", "1942", "", "family", "семейная память", "прямая линия"], ["Василий Яковлевич", "", "", "family", "семейная память", ""]], "timofeyP": [["Василий Тимофеевич", "22.01.1900", "", "doc", "МК 1900 муж. № 10 (A-0027)", ""], ["Иван Тимофеевич", "1902", "", "familio", "Familio", ""], ["Яков Тимофеевич", "22.10.1904", "ок. 1996", "doc", "брак 1926 (выписка исследователя); МК 1904 — нет страницы", "прямая линия"]], "gavriilM": [["Михаил Гаврилович", "~11–12.1898", "08.04.1899", "doc", "МК 1899 ч. 3 № 29", ""], ["Анастасия Гавриловна", "01.11.1900", "", "doc", "брак 1926 (выписка); мать — вывод", "прямая линия"], ["Марина Гавриловна", "14.07.1908", "", "familio", "Familio", ""], ["Екатерина Гавриловна", "1910", "", "doc", "похоз. книга 1935 хоз. 211 (A-0031)", ""], ["Пелагея Гавриловна", "1915", "", "doc", "похоз. книга 1935 хоз. 211", ""]], "maksimP": [["Андрей Максимович", "1855", "", "familio", "Familio", "1855 — до 1-го брака Максима (02.1856): дата сомнительна"], ["Яков Максимович", "~1864", "", "doc", "перепись 1917 карт. № 496 «Пимонов Яков Максимович» 53; Familio 1864", ""], ["Павел Максимович", "", "", "familio", "Familio", ""], ["Тимофей Максимович", "26.01.1868", "", "doc", "МК 1868 муж. № 13 (A-0045)", "прямая линия"]], "pavelM": [["Авдотья Павловна", "~1850 (Familio 12.02.1851)", "", "doc", "ревизия 1858 сем. 114 (8 лет)", ""], ["Елена Павловна", "~1855", "", "doc", "ревизия 1858 сем. 114 (3 года)", ""], ["Семён Павлович", "1858", "17.01.1867", "familio", "Familio", ""], ["Кузьма (Косма) Павлович", "~1861", "1917", "doc", "поручитель «Косма Павлов Мещеркин» на браке брата 1896 (A-0074); годы — Familio", ""], ["Акилина Павловна", "21.05.1864", "20.06.1864 (Familio)", "doc", "МК 1864 жен. № 44 (A-0037)", ""], ["Гавриил Павлович", "~1878", "до 1917", "doc", "брак 1896 (18 лет)", "прямая линия"]], "fedorSp": [["Максим Фёдорович", "19.01.1836", "", "doc", "МК 1836; ревизии 1850 1858", "прямая линия"], ["Василий Фёдорович", "1839", "", "doc", "ревизия 1850 сем. 352; исповедная 1846 (6 лет)", ""], ["Григорий и Леонтий («Андреевы»)", "~1825 и ~1827", "", "unclear", "исповедная 1846 двор 43", "в семье Трудовых 1834 их нет — вероятно дети Агафьи от другого мужа; не дети Фёдора"]], "ivanP": [["Агафья Ивановна", "~1807", "", "doc", "ревизия 1816 сем. 140; исповедная 1846", "прямая линия"], ["Пётр Иванович", "~1811", "1820", "doc", "ревизии 1816 (5 лет) 1834 (ум. 1820)", ""], ["Екатерина Ивановна", "24.11.1813", "", "doc", "МК 1813 № 69; ревизии 1834 1850 1858; исповедная 1846", "незамужняя в 1858 (43 г.)"]], "gavriilE": [["Павел Гаврилович", "~1829", "", "doc", "ревизии 1834 1850 1858", "прямая линия"], ["Ульяна Гавриловна", "~1831", "", "doc", "ревизия 1834 (3 года)", "в заметках была записана сестрой Гавриила — ошибка"], ["Аверьян Гаврилович", "1834", "", "doc", "ревизии 1850 1858; МК 1861 (сын Карп)", "жена Васса Афанасьевна"]], "egorM": [["Прасковья Егоровна", "~1828", "", "doc", "ревизия 1834 сем. 276 (6 лет)", "прямая линия"], ["Анастасия (Настасья) Егоровна", "~1842", "", "doc", "ревизии 1850 (8) 1858 (15); брак 1859 с Михаилом Антиповым Бодровым (A-0048)", ""], ["Григорий Егорович", "12.1845", "", "doc", "ревизии 1850 1858", ""], ["Ефим Егорович", "1849", "", "doc", "ревизии 1850 1858", "Familio даёт вместо него «Филипп 1849» — расхождение"]], "yakovA": [["Иван Яковлевич", "~1802", "1829", "doc", "ревизии 1816 1834", ""], ["Федора Яковлевна", "~1803", "", "doc", "ревизия 1816 (13)", ""], ["Гавриил Яковлевич", "26.03.1806", "1837", "doc", "МК 1806 № 22; ревизии", "прямая линия"], ["Феврония Яковлевна", "06.1808", "", "doc", "МК 1808 № 45; ревизия 1816", ""], ["Евдокия Яковлевна", "01.03.1811", "", "doc", "МК 1811 № 25", "в ревизии 1816 не записана (умерла?)"]], "spiridonE": [["Фёдор Спиридонович", "~1804", "1839", "doc", "ревизии 1816 1834 1850", "прямая линия"], ["Алексей Спиридонович", "~1806", "", "doc", "ревизии 1816 1834 (рекрут 1829)", ""]], "efimI": [["Спиридон Ефимович", "~1780", "1836", "doc", "ревизии 1816 1834 1850", "прямая линия"], ["Андрей Ефимович", "~1797", "", "doc", "ревизии 1816 1834 1850", "жена Акулина Харитонова (1850)"]], "andreyIs": [["Егор Андреевич", "~1805", "1855", "doc", "ревизии 1816 1834 1850 1858", "прямая линия"], ["Илья Андреевич", "~1811", "1858", "doc", "ревизии 1816 1834 1850 1858", "жена Авдотья Семёнова"]], "erofey": [["Яков Ерофеевич", "~1777", "1820", "doc", "ревизии 1816 1834", "прямая линия"], ["Иван Ерофеевич Ерохин", "~1781", "1827", "doc", "ревизии 1816 (сем. 108) 1834", "брат — по фамилии и соседству дворов; прямо не назван"]], "kleninA": [["Евфимия Алексеевна", "?", "", "familio", "Familio; МК 1900 (имя и отчество)", "прямая линия; рождение не найдено"], ["Кузьма Алексеевич Клёнин", "", "", "doc", "перепись 1917 (свой двор)", "брат Евфимии — вывод по отчеству и фамилии"], ["Никита Алексеевич Клёнин", "1873 (Familio)", "", "doc", "перепись 1917", "брат — вывод"], ["Пётр Алексеевич Клёнин", "1881 (Familio)", "", "doc", "перепись 1917", "брат — вывод"], ["Николай Алексеевич Клёнин[?]", "до 1850", "", "doc", "МК 1870 жен. № 21 (отец ребёнка)", "возможный брат — вывод; фамилия читается неуверенно"], ["Афанасий Алексеевич Клёнин[?]", "до 1855", "", "doc", "МК 1870 (восприемник)", "возможный брат — вывод"]]};
+/*EXTRA*/ window.EXTRA_P = {"nikolaiM":{"sn":"Моргун","gn":"Николай Иванович","st":"family","d":"7.12.1924 – 16.10.1994","pl":"х. Емельяновка → Ивановка → Донецк","born":"7 декабря 1924, хутор Емельяновка, Ивановский сельсовет, Красноармейский район (форма на сайте, 4.12.2026, без подписи)","died":"16 октября 1994, Донецк (там же)","meta":"папа Татьяны и Люды","f":"ivanVM","m":"paraskevaPK","facts":["Младший из двенадцати детей. В Гражданскую войну в их доме останавливались махновцы.","Жил с Мотей в одном селе, Ивановке, и учился с ней в одной школе: в школу ходили пешком за километр по грунтовой дороге.","Пятеро его братьев погибли на фронтах Великой Отечественной. Все призывались Красноармейским военкоматом в октябре 1943 года, когда Донбасс освободили от немцев. Николай Иванович сам искал их могилы, писал в военкоматы, установил места захоронения и добился, чтобы их внесли в Книгу памяти Донецкой области (со слов Татьяны Николаевны Яковченко).","Сам он остался жив после тяжёлого ранения в бедро: лежал в госпитале с 4 января по 19 июня 1944 года, а в 1945-м поступил в Донецкий политехнический институт (со слов Татьяны Николаевны Яковченко).","Воевал, был ранен. После войны окончил горный факультет Донецкого политехнического института.","Всю жизнь работал в системе Шахтостроя, в конце карьеры — заместитель генерального директора «Укршахтстроя». Ездил с отчётами в Москву, в Министерство угольной промышленности."],"src":[{"t":"Татьяна Николаевна Яковченко (Моргун), дочь Моти Павловны — рассказ в переписке с Алёной Москалец, 2026","ref":"переписка"},{"t":"Семейная схема потомков Моти Павловны — прислала Татьяна Николаевна Яковченко, 2026","ref":"семейный архив"}]},"motyaB":{"sn":"Безручко","gn":"Мотя Павловна","st":"family","d":"1923 – 14.12.2001","died":"14 декабря 2001, Донецк (форма на сайте, 4.12.2026, без подписи)","pl":"с. Гродовка → Киев → Донецк","meta":"мама Татьяны и Люды","f":"pavelB","m":"nataliaK","born":"1923, село Гродовка (со слов семьи)","facts":["Младшая дочь Павла Аверьяновича и Натальи. Полное имя, вероятно, Матрёна — наша догадка.","Училась в одной школе с будущим мужем в селе Ивановке. После школы поступила в Киевский институт лёгкой промышленности и хорошо училась. Очень хорошо знала немецкий, а в институте был английский — быстро освоила и его.","В войну около года вместе с сестрой Галиной пряталась в подвале у старшей сестры Лукерьи от угона в Германию. Еду им спускали вниз.","Была главным инженером швейной фабрики в Донецке, потом главным инженером швейного объединения «Донбасс». В подчинении — семь фабрик в Донецке, Красноармейске, Артёмовске, Снежном и других городах; она отвечала за выполнение плана.","Опекала Веру Москалец: устроила её на фабрику, сначала Вера жила у них, потом получила жильё от фабрики.","Взяла к себе из деревни маму, Наталью Кирсановну. В их семье, пока учились, жили и дочери Галины — Валя и Нина.","Муж — Николай Иванович Моргун. Дочери — Таня и Люда."],"src":[{"t":"Татьяна Николаевна Яковченко (Моргун), дочь Моти Павловны — рассказ в переписке с Алёной Москалец, 2026","ref":"переписка"},{"t":"Семейная схема потомков Моти Павловны — прислала Татьяна Николаевна Яковченко, 2026","ref":"семейный архив"}]},"nataliaK":{"sn":"Берёзка","gn":"Наталья Кирсановна (Хрисанфовна)","photo":"img/people/natalia-berezka.jpg","photoCap":"Фото из семейного архива Татьяны Николаевны Яковченко","st":"family","d":"ок. 1888 – июль 1982","pl":"д. Зелёная (Селидовский приход) → хутор Емельяновка","meta":"бабушка Татьяны по маме","f":"khrisanfB","m":"efrosiniaP","facts":["Рано потеряла маму и росла с отцом и злой мачехой, помогала растить их детей. Мачеха будила её в пять-шесть утра, таская за косы, и даже в начальную школу её не отдали (со слов Татьяны Николаевны Яковченко).","Вторая жена Павла Аверьяновича: поженились около 1920 года, оба овдовевшие. Старалась быть хорошей матерью падчерицам — Луше и Кате.","В старости Мотя забрала её из деревни к себе в семью. Внуки звали её «бабушка Тала». Сначала она спала в одной комнате с внучками, а когда семья получила четырёхкомнатную квартиру, у неё появилась своя комната. Перед сном молилась. Пенсию получала у почтальона и расписывалась сама — «Безручко». Внукам она много рассказывала (со слов Татьяны Николаевны Яковченко).","Кирсан — народная форма церковного имени Хрисанф. В метрической книге Селидовской церкви 5 октября 1907 года записан брак: «девица Наталия Хрисанфова, дочь крестьянина деревни Зеленой Хрисанфа Березки», 18 лет, и «деревни Зеленой крестьянина Андрея Моторного сын Антоний Андреев», 18 лет, первым браком. Имя, отчество, фамилия отца и возраст совпадают с нашей Натальей.","Замуж вышла рано, чтобы поскорее уйти из семьи отца. Мужа звали Антон Моторный; он погиб случайно — в поле его убило молнией. После этого она вышла замуж второй раз, за Павла Аверьяновича (со слов Татьяны Николаевны Яковченко, подтверждено метриками).","Первый муж — Антоний (Антон) Андреевич Моторный из той же деревни Зелёной. У них по метрикам четверо детей: Марфа (1909), Пётр (1912), Павел (1914) и Анастасия (1917). Пётр умер годовалым в 1913 году. Марфа умерла 23 октября 1919 года, в десять лет, от тифа — осенью 1919-го в Селидовском приходе от тифа и оспы умирали каждый день. Около 1920 года Наталья, вдова, вышла за Павла Аверьяновича.","Дочери — Галина (21 января 1921) и Мотя (1923).","В войну в её доме квартировали немцы, а семья в это же время прятала раненого солдата Веню, еврея, рискуя жизнью."],"src":[{"t":"Татьяна Николаевна Яковченко (Моргун), дочь Моти Павловны — рассказ в переписке с Алёной Москалец, 2026","ref":"переписка"}]},"khrisanfB":{"sn":"Березка","gn":"Хрисанф (Кирсан) Павлович","st":"version","d":"19.03.1868 – ?","pl":"д. Зелёная, Селидовский приход","f":"paulSB","m":"annaIv","lead":{"title":"Почему мы думаем, что это отец Натальи","text":"Татьяна Николаевна Яковченко называет бабушку Натальей Кирсановной Берёзкой, 1888 года, и рассказывает, что та рано потеряла маму и росла с мачехой, помогая растить её детей. В метриках ровно так: первая жена Хрисанфа, Евфросиния Петрова, умерла в 1891 году в 21 год, через полгода он женился на Анне Осиповне Лучаниновой, и с 1895 года у них пошли дети. В 1907 году венчается его дочь Наталия, 18 лет.","ref":"индекс FamilySearch, Донецкие метрические книги 1809–1928","caveat":"Запись о рождении Натальи пока не найдена, поэтому связь — версия."},"facts":["Крестьянин деревни Зелёной Селидовского прихода. Родился 19 марта 1868 года, сын Павла Симеонова Березки и Анны Ивановой.","Первая жена — Евфросиния Петрова. В книге умерших: «Деревни Зеленой крестьянина Хрисанфа Березки жена Евфросиния Петрова», умерла 21 июня 1891 года от горячки, 21 год, похоронена 23 июня.","Вторая жена — Анна Осиповна Лучанинова, 20 лет; венчались 15 января 1892 года. Это, видимо, та самая мачеха из рассказа.","В 1895 году при крещении дочери Соломонии записан так: «Деревни Зеленой крестьянин Хрисанф Павлов Березка и законная жена его Анна Иосифова»; крёстная — девица Мария Павлова, видимо его сестра.","В 1907 году выдал замуж дочь Наталию, 18 лет."],"src":[{"t":"Рождение Хрисанфа 19.03.1868","ref":"FamilySearch, индекс","url":"https://www.familysearch.org/ark:/61903/1:1:6X7G-JPLS"},{"t":"Смерть Евфросинии Петровой 21.06.1891, № 86. Скан прочитан","ref":"МК Селидово 1890–1891 · FamilySearch, плёнка 007605860, item 5, изобр. 248","url":"https://www.familysearch.org/ark:/61903/1:1:6J47-CDV9"},{"t":"Брак с Анной Осиповной Лучаниновой 15.01.1892","ref":"FamilySearch, индекс","url":"https://www.familysearch.org/ark:/61903/1:1:6XWD-J51F"},{"t":"Брак дочери Наталии Хрисанфовой с Антонием Андреевым 5.10.1907, № 45. Скан прочитан","ref":"МК Селидово 1907 · FamilySearch, плёнка 007605857, item 3, изобр. 126","url":"https://www.familysearch.org/ark:/61903/1:1:6XWD-DC39"},{"t":"Рождение дочери Соломонии 1.08.1895, № 123. Скан прочитан","ref":"FamilySearch, плёнка 007605855, item 3, изобр. 48","url":"https://www.familysearch.org/ark:/61903/1:1:6X72-27Z5"}]},"efrosiniaP":{"sn":"","gn":"Евфросиния Петрова","st":"version","d":"ок. 1870 – 21.06.1891","pl":"д. Зелёная, Селидовский приход","meta":"первая жена Хрисанфа; вероятно, мама Натальи","facts":["«Деревни Зеленой крестьянина Хрисанфа Березки жена Евфросиния Петрова» умерла 21 июня 1891 года от горячки, ей был 21 год. Девичья фамилия в записи не указана.","Татьяна Николаевна Яковченко: Наталья Кирсановна рано осталась без мамы."],"src":[{"t":"Запись о смерти 21.06.1891","ref":"МК Селидово 1890–1891 · FamilySearch, плёнка 007605860","url":"https://www.familysearch.org/ark:/61903/1:1:6J47-CDV9"}]},"paulSB":{"sn":"Березка","gn":"Павел Симеонович","st":"version","d":"ок. 1826 – 24.06.1901","pl":"Селидовский приход","meta":"отец Хрисанфа","facts":["Жена — Анна Иванова. Дети по индексу: Хрисанф (1868), Гавриил (1873), Мария.","Умер 24 июня 1901 года, около 75 лет."],"src":[{"t":"Рождение сына Хрисанфа 19.03.1868","ref":"FamilySearch, индекс","url":"https://www.familysearch.org/ark:/61903/1:1:6X7G-JPLS"}]},"annaIv":{"sn":"","gn":"Анна Ивановна","st":"version","pl":"Селидовский приход","meta":"жена Павла Симеоновича Березки"},"ivanVM":{"sn":"Моргун","gn":"Иван Васильевич","st":"doc","d":"1883/1888 – 27.10.1961","pl":"с. Гродовка → с. Ивановка","meta":"дедушка Татьяны по папе","f":"vasilyM","m":"stepanidaM","facts":["Работал на шахте 5-6, позже в колхозе (со слов Татьяны Николаевны Яковченко).","Умер 27 октября 1961 года. Год рождения Татьяна Николаевна называет 1888-й; в записи о браке 1906 года его возраст даёт около 1883 года.","Для него и для жены это был второй брак (со слов Татьяны Николаевны Яковченко). По индексу метрик первой женой, видимо, была Феодосия Ивановна: у «Иоанна Василиева Моргуна и Феодосии Иоанновой» родились Трофим (16.03.1903) и Филипп (3.07.1905).","11 октября 1906 года в Архангельской церкви: «Села Гродовки крестьянин Иоанн Васильев Моргун, православный, вдов первым браком», 23 года, и «Параскева Порфириева Калесниченко», православная, тоже вдова первым браком. Так подтверждается, что для обоих это был второй брак (скан прочитан).","Первая жена, Феодосия Ивановна, умерла 15 ноября 1905 года, ей было 20 лет.","По возрасту в записи о браке Иван родился около 1883 года. В метриках Гродовки есть «Иоанн» 24 сентября 1883 года — сын Василия Феодорова Моргуна и Вассы Афанасьевны. Если это он, то маму звали Васса, а не Степанида; это нужно уточнить у семьи.","Дети с Параскевой Порфирьевной по метрикам: Стефан (28.11.1907), Василий (2.08.1909), Анна (25.07.1913), Пётр (18.06.1915), Георгий (22.04.1917). Николай — младший, родился уже после того, как книги на FamilySearch заканчиваются."],"src":[{"t":"Татьяна Николаевна Яковченко, рассказ в переписке с Алёной Москалец, 2026","ref":"переписка"},{"t":"Брак Иоанна Васильева Моргуна и Параскевы Порфириевой Калесниченко 11.10.1906, № 29, оба «вдов(а) первым браком». Скан прочитан","ref":"МК Архангельской церкви 1905–1907 · FamilySearch, плёнка 007605470, item 3, изобр. 215","url":"https://www.familysearch.org/ark:/61903/1:1:6XW8-19SS"},{"t":"Смерть Феодосии Иоанновой, жены Иоанна Моргуна, 15.11.1905, 20 лет","ref":"индекс FamilySearch","url":"https://www.familysearch.org/ark:/61903/1:1:6XW8-8XTD"},{"t":"Смерть Василия Феодорова Моргуна 12.02.1901, № 32, 47 лет. Скан прочитан","ref":"МК Гродовки, умершие 1896–1901 · FamilySearch, плёнка 007606126, item 3, изобр. 205","url":"https://www.familysearch.org/ark:/61903/1:1:6XWC-XSSR"},{"t":"Рождение Иоанна 24.09.1883, родители Василий Феодоров Моргун и Васса Афанасиева (кандидат)","ref":"МК Гродовки 1881–1884 · FamilySearch, плёнка 007605848, item 5","url":"https://www.familysearch.org/ark:/61903/1:1:6X7G-PKCX"},{"t":"Рождения детей Иоанна Василиева Моргуна 1903–1917","ref":"индекс FamilySearch, Донецкие метрические книги"}]},"paraskevaPK":{"sn":"Колесниченко","gn":"Прасковья Порфирьевна","st":"doc","d":"? – август 1976","meta":"бабушка Татьяны по папе","facts":["Умерла в августе 1976 года. Для неё брак с Иваном Васильевичем был вторым (со слов Татьяны Николаевны Яковченко).","В записи о браке 1906 года — «Параскева Порфириева Калесниченко»."],"src":[{"t":"Татьяна Николаевна Яковченко, рассказ в переписке с Алёной Москалец, 2026","ref":"переписка"},{"t":"Брак 11.10.1906","ref":"индекс FamilySearch"}]},"vasilyM":{"sn":"Моргун","gn":"Василий (Фёдорович?)","st":"patr","meta":"прадед Татьяны; известен по отчеству сына","facts":["Жена — Степанида (со слов Татьяны Николаевны Яковченко).","Возможный кандидат по метрикам Гродовки: Василий Феодорович Моргун, жена Васса Афанасьевна; дети Евдокия (1873), Иоанн (24.09.1883), Ефрем (1891), Евдокия (1894). В книге умерших: «Села Гродовки крестьянин Василий Феодоров Моргун» умер 12 февраля 1901 года, 47 лет, по-видимому от тифа (скан прочитан). Значит, родился около 1854 года — раньше, чем начинаются книги Гродовки на FamilySearch (1872), поэтому его родителей онлайн не найти. Это версия: имя жены расходится с семейной памятью."]},"stepanidaM":{"sn":"","gn":"Степанида","st":"family","meta":"прабабушка Татьяны по папе","facts":["Жена Василия Моргуна, мать Ивана Васильевича. Её родителей Татьяна Николаевна хотела бы узнать."],"src":[{"t":"Татьяна Николаевна Яковченко, рассказ в переписке с Алёной Москалец, 2026","ref":"переписка"}]}}; window.EXTRA_KIDS = {"khrisanfB":[["Соломония (от Анны Осиповны)","1.08.1895","","doc","FamilySearch: https://www.familysearch.org/ark:/61903/1:1:6X72-27Z5","в 1915 вышла за Радиона Евменовича Мостового"],["Евфросиния","14.02.1897","","doc","FamilySearch: https://www.familysearch.org/ark:/61903/1:1:6X7K-Y3L8","в 1918 вышла за Ивана Захаровича Солода"],["Дионисий","15.03.1899","","doc","FamilySearch: https://www.familysearch.org/ark:/61903/1:1:6X7K-5FV9",""],["Николай","22.12.1900","","doc","FamilySearch: https://www.familysearch.org/ark:/61903/1:1:6X7K-5FKT",""],["Лукия","11.12.1902","8.06.1905","doc","FamilySearch",""],["Архипп","18.02.1906","","doc","FamilySearch: https://www.familysearch.org/ark:/61903/1:1:6X7G-7KR9",""],["Акилина и Леонтий, двойняшки","17.06.1907","","doc","FamilySearch",""],["Никита","ок. 1910","17.11.1913","doc","FamilySearch",""],["Илия","16.02.1913","29.11.1913","doc","FamilySearch",""],["Серафима","26.07.1914","","doc","FamilySearch: https://www.familysearch.org/ark:/61903/1:1:6X7P-ZN6Q",""]],"nataliaK":[["Марфа Моторная (от Антония Моторного)","1.09.1909","23.10.1919","doc","FamilySearch: https://www.familysearch.org/ark:/61903/1:1:6XWZ-GR4J","умерла от тифа, 10 лет; «Д. Зеленой Антония Моторнаго дочь Марфа»"],["Пётр Моторный","18.01.1912","22.11.1913","doc","FamilySearch: https://www.familysearch.org/ark:/61903/1:1:6X7G-VNZK",""],["Павел Моторный","28.06.1914","","doc","FamilySearch, индекс","что с ним стало — пока неизвестно"],["Анастасия Моторная","22.12.1917","","doc","FamilySearch, индекс","что с ней стало — неизвестно"],["Галина Безручко (от Павла Аверьяновича)","21.01.1921","","family","со слов Татьяны Николаевны Яковченко",""],["Мотя Безручко","1923","","family","со слов Татьяны Николаевны Яковченко","мама Татьяны и Люды"]],"vasilyM":[["Евдокия","15.08.1873","","doc","индекс FamilySearch","от Вассы Афанасьевны"],["Иоанн (Иван)","24.09.1883","27.10.1961","doc","FamilySearch: https://www.familysearch.org/ark:/61903/1:1:6X7G-PKCX","дедушка Татьяны, если это он"],["Ефрем","27.01.1891","","doc","FamilySearch: https://www.familysearch.org/ark:/61903/1:1:6X7G-P46N",""],["Евдокия","13.03.1894","15.10.1895","doc","индекс FamilySearch",""]],"ivanVM":[["Трофим (от первой жены, Феодосии)","16.03.1903","","doc","индекс FamilySearch",""],["Филипп (от первой жены)","3.07.1905","","doc","FamilySearch: https://www.familysearch.org/ark:/61903/1:1:6X7R-PM3R",""],["Стефан","28.11.1907","","doc","FamilySearch: https://www.familysearch.org/ark:/61903/1:1:6X7R-MFRF",""],["Василий","2.08.1909","","doc","FamilySearch: https://www.familysearch.org/ark:/61903/1:1:6X72-HQ2L",""],["Анна","25.07.1913","","doc","FamilySearch: https://www.familysearch.org/ark:/61903/1:1:6X72-VPG4",""],["Пётр","18.06.1915","","doc","FamilySearch: https://www.familysearch.org/ark:/61903/1:1:6X72-8SLK",""],["Георгий","22.04.1917","","doc","FamilySearch: https://www.familysearch.org/ark:/61903/1:1:6X72-JMS5",""],["Николай","1920-е","","family","со слов Татьяны Николаевны Яковченко","папа Татьяны и Люды; младший из двенадцати детей"]]}; /*/EXTRA*/
+if (!window.ROOT_PAGE) Object.keys(window.EXTRA_KIDS).forEach(k => { if (!KIDS[k]) KIDS[k] = window.EXTRA_KIDS[k]; });
 if (window.ROOT_KIDS) Object.assign(KIDS, window.ROOT_KIDS);
-KIDS.vladimirM = (KIDS.vladimirM||[]).concat([["Виктор", "15.10.1937", "12.2010", "family", "см. его карточку", "дедушка Алёны и Анны"], ["Вера", "1942", "2013", "family", "со слов Татьяны Николаевны Яковченко", "родная сестра Виктора. Мотя Павловна Безручко опекала её в Донецке, устроила на швейную фабрику; сначала Вера жила в её семье, потом получила жильё от фабрики. В 2011 году, видимо, приезжала в Сибирь на годовщину смерти брата. Дочь — Люда"]]);
-KIDS.pavelB = [["Лукия (в семье — Лукерья, «баба Луша»?)", "11.12.1908", "", "doc", "МК Гродовки 1908, № 264 (ГАДО ф.401)", "старшая сестра Кати. К свадьбе ей построили дом рядом с родительским, дворы разделял заборчик. В войну около года прятала в подвале сестёр Галину и Мотю от угона в Германию; им спускали еду. В старости её забрала к себе дочь Лидия в Новогродовку (со слов Татьяны Николаевны Яковченко). Мачеха Наталья растила «Лушу и Катю», так что Луша — это Лукия 1908 года"], ["Алексей", "10.10.1918", "", "doc", "МК Гродовки 1918", "в семье не помнят"], ["Галина (от Натальи Берёзки)", "21.01.1921", "", "family", "со слов семьи", "после войны окончила пединститут в Славянске, стала директором школы в своём селе Ивановка. Её дочери Валя и Нина, пока учились, жили в семье Моти (со слов Татьяны Николаевны Яковченко)"], ["Мотя Павловна (от Натальи Берёзки)", "1923", "", "family", "со слов Татьяны Николаевны Яковченко; её семейная схема", "Муж — Николай Иванович Моргун. Из Ивановки поступила в Киевский институт лёгкой промышленности. Была главным инженером швейной фабрики в Донецке, потом главным инженером швейного объединения «Донбасс»: семь фабрик в Донецке, Красноармейске, Артёмовске, Снежном и других городах. Опекала Веру Москалец, родную сестру Виктора, устроила её на фабрику. Дочери — Таня (муж Саша Яковченко) и Люда (муж Саша Лысых). Внуки — Аня, Алёна и Андрей; правнуки — Артём, Анастасия, Даниэль и Мишель. Полное имя, вероятно, Матрёна — наша догадка"]];
+KIDS.vladimirM = (KIDS.vladimirM||[]).concat([["Виктор", "15.10.1937", "12.2010", "family", "см. его карточку", "дедушка Алёны и Анны"], ["Александр", "", "", "family", "со слов Александра Викторовича Москальца", "младший брат Виктора и Веры; жил и умер в Кураховке"], ["Вера", "1942", "2013", "family", "со слов Татьяны Николаевны Яковченко", "родная сестра Виктора. Мотя Павловна Безручко опекала её в Донецке, устроила на швейную фабрику; сначала Вера жила в её семье, потом получила жильё от фабрики. В 2011 году, видимо, приезжала в Сибирь на годовщину смерти брата. Дочь — Люда"]]);
+KIDS.egor = (KIDS.egor||[]).concat([["Людмила (в браке Зверева)", "", "", "family", "со слов Александра Викторовича Москальца (форма на сайте, 4.12.2026)", "сестра Нелии Егоровны"], ["Полина Егоровна (в браке Булгакова)", "", "умерла", "family", "со слов Александра Викторовича Москальца (форма на сайте, 4.12.2026) и Алёны Александровны Москалец", "муж — Григорий Родионович Булгаков (умер); дочери — Татьяна (сейчас Попова) и Марина (умерла)", {"photo": "img/people/bulgakovy-skameika.jpg", "cap": "Слева направо: Татьяна Булгакова (сейчас Попова), Полина Булгакова, на руках Марина Булгакова, Григорий Родионович Булгаков. Фото — Александр Викторович Москалец; подпись — со слов Алёны Александровны Москалец, 4.12.2026"}], ["Галина Егоровна (в браке Мельникова)", "", "", "family", "со слов Александра Викторовича Москальца (форма на сайте, 4.12.2026); сын — со слов Алёны Александровны Москалец", "сын — Валера Мельников. Есть общее фото на Новый год с матерью Анной Дмитриевной и отцом — см. карточку Анны Дмитриевны"], ["Владимир Игнатьев", "", "", "family", "со слов Александра Викторовича Москальца (форма на сайте, 4.12.2026)", "брат Нелии Егоровны"]]);
+KIDS.viktor = (KIDS.viktor||[]).concat([["Александр Викторович", "", "", "family", "", "папа Алёны и Анны"], ["Ирина Викторовна (в браке Монастырная)", "1962", "", "family", "со слов Алёны Александровны Москалец, 4.12.2026", "сестра Александра Викторовича; на фото во дворе — малышкой на руках у мамы, Нелии Егоровны"]]);
+KIDS.anatolyP = (KIDS.anatolyP||[]).concat([["Ольга Анатольевна", "", "", "family", "", "мама Алёны и Анны"], ["Игорь Анатольевич Прокопов", "1966", "", "family", "со слов Алёны Александровны Москалец, 4.12.2026", "брат Ольги Анатольевны"]]);
+KIDS.pavelB = [["Лукия (в семье — Лукерья, «баба Луша»?)", "11.12.1908", "", "doc", "МК Гродовки 1908, № 264 (ГАДО ф.401)", "старшая сестра Кати. К свадьбе ей построили дом рядом с родительским, дворы разделял заборчик. В войну около года прятала в подвале сестёр Галину и Мотю от угона в Германию; им спускали еду. В старости её забрала к себе дочь Лидия в Новогродовку (со слов Татьяны Николаевны Яковченко). Мачеха Наталья растила «Лушу и Катю», так что Луша — это Лукия 1908 года"], ["Алексей", "10.10.1918", "", "doc", "МК Гродовки 1918", "в семье не помнят"], ["Галина (от Натальи Берёзки)", "21.01.1921", "", "family", "со слов семьи", "после войны окончила пединститут в Славянске, стала директором школы в своём селе Ивановка. Её дочери Валя и Нина, пока учились, жили в семье Моти (со слов Татьяны Николаевны Яковченко)"], ["Мотя Павловна (от Натальи Берёзки)", "1923", "14.12.2001", "family", "со слов Татьяны Николаевны Яковченко; её семейная схема", "Муж — Николай Иванович Моргун (7.12.1924 – 16.10.1994). Умерла в Донецке (форма на сайте, 4.12.2026, без подписи). Из Ивановки поступила в Киевский институт лёгкой промышленности. Была главным инженером швейной фабрики в Донецке, потом главным инженером швейного объединения «Донбасс»: семь фабрик в Донецке, Красноармейске, Артёмовске, Снежном и других городах. Опекала Веру Москалец, родную сестру Виктора, устроила её на фабрику. Дочери — Таня (муж Саша Яковченко) и Люда (муж Саша Лысых). Внуки — Аня, Алёна и Андрей; правнуки — Артём, Анастасия, Даниэль и Мишель. Полное имя, вероятно, Матрёна — наша догадка"]];
 const KST={doc:'документ',familio:'Familio',family:'со слов семьи',unclear:'неясно'};
 const PLACES = {
   ryabushki:{t:'Рябушки', sub:'Лебединский уезд, Харьковская губ. · ныне Сумская обл.', lon:34.52, lat:50.66, z:13, dir:'left', who:'Падалкины · родина Евфимии',
@@ -1007,9 +1302,9 @@ const PLACES = {
     hist:['Крупный торговый город на границе со степью, один из центров русско-азиатской торговли. В Гражданскую войну — тыл белых армий, затем место действия ЧК Первой революционной армии труда.'],
     life:'Фёдор Спиридонович перебрался сюда из посёлка и работал приказчиком — то есть умел считать и писать. В 1920 году его арестовали именно здесь. Переезд казака в город как раз перед революцией — скорее всего, попытка устроиться вне станичного уклада.',
     arch:'Следственное дело: ОГАЧО, ф. Р-467, оп. 3, дд. 751–755.'},
-  leningrad:{t:'Ленинград', sub:'депо Гатчина, станция Левашово', lon:30.32, lat:59.93, z:11, who:'Егор Игнатьев, 1941–42', sec:true,
+  leningrad:{t:'Ленинград — Петербург', sub:'депо Гатчина, станция Левашово', lon:30.32, lat:59.93, z:11, who:'Егор Игнатьев, 1941–42 · Алёна, учёба', sec:true,
     came:'Столица империи собирала людей отовсюду. В блокаду сюда же стягивали войска и железнодорожников со всей страны.', eth:'Многонациональный город; в 1941 году большинство — русские.', work:'Промышленность, порт, железные дороги; в блокаду — оборона города.',
-    hist:['Блокада началась 8 сентября 1941 года. Бронепоезда войск НКВД по охране железнодорожных сооружений выезжали на огневые позиции по ночам и били по скоплениям войск, связываясь с наблюдательными пунктами.'],
+    hist:['Сюда после школы приехала учиться Алёна Москалец; в 2018 году переехала в Москву (со слов Алёны Александровны Москалец).','Блокада началась 8 сентября 1941 года. Бронепоезда войск НКВД по охране железнодорожных сооружений выезжали на огневые позиции по ночам и били по скоплениям войск, связываясь с наблюдательными пунктами.'],
     life:'Егора вызвали в депо на другой день после начала войны и отправили на запад. Пропуска выписали в Ригу, но Рига была уже занята, и его направили в Ленинград. С 7 июля по 1 декабря 1941 года он водил БЭПО-110. В апреле 1942-го его вывезли домой истощённым, и восемь месяцев он ходил на костылях. Записи об участии в войне в военном билете так и не оказалось.',
     arch:'Справка № 052 от 1 декабря 1941 года в семейном архиве. Документы войск НКВД — РГВА.'},
   koynovo:{t:'Койново и Черноречка', sub:'Койновская волость, Барнаульский уезд, Томская губ. · ныне город Искитим', lon:83.3, lat:54.63, z:13, dir:'bottom', who:'Прокоповы и Казанцевы',
@@ -1031,7 +1326,11 @@ const PLACES = {
     came:'Кулундинскую степь заселяли в 1890–1910-е годы переселенцы из Украины, Поволжья и южных губерний России. Вторая волна — целина 1954–56 годов: комсомольские эшелоны из Украины, Москвы, Ленинграда и других мест.', eth:'Русские, украинцы, немцы (по соседству был Немецкий национальный район), казахи.', work:'Зерновое хозяйство — совхозы и МТС, железная дорога, соляные озёра Кулунды.',
     hist:['Кулундинская степь — главный целинный массив Алтая. Первый эшелон целинников пришёл в Барнаул в ночь на 1 марта 1954 года, за два года в край приехали 50 тысяч человек из сорока регионов, больше всего с Украины.','Станцию Леньки открыли в 1953 году: железную дорогу тянули как раз под целину.'],
     life:'Здесь сходятся две линии. Егор Игнатьев работал машинистом на новой дороге — копию его справки 1941 года заверил цехком подменного пункта Леньки. А Виктор Москалец, родившийся под Донецком в 1937-м, оказался в Благовещенском районе и на станции Кулунда: в 1954 году ему было семнадцать, самый возраст комсомольской путёвки. Их дети и поженились.',
-    arch:'Партийная карточка Виктора Москальца — Государственный архив Алтайского края. Медаль «За освоение целинных земель», если сохранилась в семье.'}
+    arch:'Партийная карточка Виктора Москальца — Государственный архив Алтайского края. Медаль «За освоение целинных земель», если сохранилась в семье.'},
+  novosibirsk:{t:'Новосибирск', sub:'Новосибирская обл. · до 1926 года Новониколаевск', lon:82.92, lat:55.03, z:11, dir:'right', who:'Алёна · родилась и жила до 18 лет', now:true,
+    hist:['Здесь родилась Алёна Москалец и жила до восемнадцати лет, потом уехала учиться в Петербург (со слов Алёны Александровны Москалец).','Город, где сошлись сибирские ветки семьи: Искитим, Койново и Черноречка — в шестидесяти километрах к югу.','Новониколаевск вырос с 1893 года у моста Транссибирской магистрали через Обь; в 1926 году переименован в Новосибирск.']},
+  moscow:{t:'Москва', sub:'', lon:37.62, lat:55.75, z:10, dir:'top', who:'Алёна с 2018 года · здесь живут её родители', now:true,
+    hist:['В 2018 году сюда из Петербурга переехала Алёна Москалец. Здесь живут её родители (со слов Алёны Александровны Москалец).']}
 };
 const CTRY={Russia:'Россия',Ukraine:'Украина',Kazakhstan:'Казахстан',Belarus:'Беларусь',Mongolia:'Монголия',China:'Китай',Finland:'Финляндия',Poland:'Польша',Romania:'Румыния',Turkey:'Турция',Uzbekistan:'Узбекистан',Georgia:'Грузия'};
 const CTRYPOS={Russia:[57.5,50],Ukraine:[49.2,31],Kazakhstan:[48.3,67],Belarus:[53.6,27.8],Mongolia:[47,96]};
@@ -1052,7 +1351,7 @@ let MAP=null, MARK={};
   if (window.ROOT_PLACES) Object.keys(PLACES).forEach(k => { if (!window.ROOT_PLACES.includes(k)) delete PLACES[k]; });
   Object.keys(PLACES).forEach(k=>{
     const p=PLACES[k];
-    const m=L.circleMarker([p.lat,p.lon],{radius:p.sec?6:8,color:css('--card'),weight:2,fillColor:p.sec?css('--ink-3'):css('--stamp'),fillOpacity:1});
+    const m=L.circleMarker([p.lat,p.lon],{radius:p.now?7:p.sec?6:8,color:css('--card'),weight:2,fillColor:p.now?css('--warn'):p.sec?css('--ink-3'):css('--stamp'),fillOpacity:1});
     m.bindTooltip(p.t,{permanent:true,direction:p.dir||'right',offset:({left:[-8,0],right:[8,0],top:[0,-8],bottom:[0,8]})[p.dir||'right'],className:'plabel'+(p.sec?' sec':''),interactive:true});
     m.getTooltip().on('click',()=>openPlace(k));
     m.on('click',()=>openPlace(k));
@@ -1198,7 +1497,7 @@ function openPlace(k) {
   }
   qi.addEventListener('input', doSearch);
   qr.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (!b) return;
-    qr.hidden = true; qi.value = ''; setView('focus'); setFocus(b.dataset.go, true); });
+    qr.hidden = true; qi.value = ''; if (window.famOpen) famOpen(b.dataset.go); else { setView('focus'); setFocus(b.dataset.go, true); } });
 
   const big = $('bigText');
   function setBig(on){ document.body.classList.toggle('big', on); big.setAttribute('aria-pressed', String(on)); big.textContent = on ? 'Обычный шрифт' : 'Крупнее шрифт'; try{localStorage.setItem('treeBig', on?'1':'0');}catch(e){} if(!$('chartSec').hidden) layout(); }
@@ -1432,8 +1731,8 @@ document.body.appendChild(LB);
 let lbK = null, lbI = 0;
 function lbShow(){ const [f, c] = PHOTOS[lbK][lbI]; LB.querySelector('img').src = phSrc(lbK,f); LB.querySelector('img').alt = c; LB.querySelector('figcaption').textContent = `${c} · ${GK} · ${lbI + 1} из ${PHOTOS[lbK].length}`; }
 LB.querySelector('.lbx').onclick = () => { LB.hidden = true; };
-LB.querySelector('.lbp').onclick = () => { lbI = (lbI - 1 + PHOTOS[lbK].length) % PHOTOS[lbK].length; lbShow(); };
-LB.querySelector('.lbn').onclick = () => { lbI = (lbI + 1) % PHOTOS[lbK].length; lbShow(); };
+LB.querySelector('.lbp').onclick = () => { if (LB.classList.contains('one')) return; lbI = (lbI - 1 + PHOTOS[lbK].length) % PHOTOS[lbK].length; lbShow(); };
+LB.querySelector('.lbn').onclick = () => { if (LB.classList.contains('one')) return; lbI = (lbI + 1) % PHOTOS[lbK].length; lbShow(); };
 document.addEventListener('keydown', e => { if (LB.hidden) return; if (e.key === 'Escape') { LB.hidden = true; e.stopPropagation(); } if (e.key === 'ArrowRight') LB.querySelector('.lbn').click(); if (e.key === 'ArrowLeft') LB.querySelector('.lbp').click(); }, true);
 
 /* клики: места, люди, фото */
@@ -1450,18 +1749,487 @@ document.addEventListener('click', e => {
 if (!document.getElementById('chartSec').hidden) layout();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!document.getElementById('chartSec').hidden) layout(); });
 let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (!document.getElementById('chartSec').hidden) layout(); }, 120); });
+/* ===== Кто кому кто: родство между любыми двумя людьми ===== */
+(function(){
+  const sec = document.getElementById('relq'); if (!sec) return;
+  const PA = window.P_ALL || P;
+  const SELFID = window.ROOT_SELF_ID || 'alyona';
+  const G = {};
+  function add(id, name, sex, parents, d, first){ if (G[id]) return; G[id] = {id, name, sex: sex||'', parents: (parents||[]).filter(Boolean), d: d||'', first: first || String(name).split(/[\s(,]/)[0]}; }
+  const okP = k => k && PA[k] && PA[k].st !== 'unknown';
+  const SX = {}; Object.keys(PA).forEach(k => { const n = PA[k]; if (!n) return; if (n.f) SX[n.f] = 'm'; if (n.m) SX[n.m] = 'f'; });
+  Object.keys(PA).forEach(k => {
+    const n = PA[k]; if (!n || n.st === 'unknown') return;
+    const id = k === 'self' ? SELFID : k;
+    const sex = k === 'self' ? 'f' : (n.sex || SX[k] || (n.role === 'f' ? 'm' : n.role === 'm' ? 'f' : ''));
+    add(id, k === 'self' ? (window.ROOT_SELF_NAME || 'Алёна Москалец') : fullName(n), sex, [n.f, n.m].filter(okP).map(x => x === 'self' ? SELFID : x), n.d, String(n.gn||'').split(/[\s(,]/)[0]);
+  });
+  const XP = (!window.ROOT_PAGE && window.EXTRA_P) ? window.EXTRA_P : {};
+  const XS = {}; Object.values(XP).forEach(n => { if (n.f) XS[n.f] = 'm'; if (n.m) XS[n.m] = 'f'; });
+  Object.keys(XP).forEach(k => { const n = XP[k]; const first = String(n.gn||'').split(/[\s(,]/)[0];
+    const sex = XS[k] || SX[k] || (/[ая]$/.test(first) ? 'f' : 'm');
+    add(k, fullName(n), sex, [n.f, n.m].filter(x => x && ((PA[x] && PA[x].st !== 'unknown') || XP[x])), n.d, first); });
+  const EX = [
+    ['alyona','Алёна Москалец','f',['alexander','mother']],
+    ['anna','Анна Москалец','f',['alexander','mother']],
+    ['sofia','София, дочь Анны','f',['anna']],
+    ['veraM','Вера Владимировна Москалец','f',['vladimirM','ekaterinaB'],'1942 – 2013'],
+    ['alexVM','Александр Владимирович Москалец','m',['vladimirM','ekaterinaB']],
+    ['lyudaV','Люда, дочь Веры','f',['veraM']],
+    ['lukiaB','Лукия (Луша) Павловна Безручко','f',['pavelB','evdokia'],'1908 – ?'],
+    ['alexeyB','Алексей Павлович Безручко','m',['pavelB','evdokia'],'1918 – ?'],
+    ['lidiaL','Лидия, дочь Луши','f',['lukiaB']],
+    ['nataliaK','Наталья Кирсановна Берёзка','f',[],'1888 – 1982'],
+    ['galinaB','Галина Павловна Безручко','f',['pavelB','nataliaK'],'1921 – ?'],
+    ['valyaG','Валя, дочь Галины','f',['galinaB']],
+    ['ninaG','Нина, дочь Галины','f',['galinaB']],
+    ['motyaB','Мотя Павловна Безручко','f',['pavelB','nataliaK'],'1923 – 2001'],
+    ['nikolaiM','Николай Иванович Моргун','m',[],'1924 – 1994'],
+    ['tatyanaY','Татьяна Яковченко','f',['nikolaiM','motyaB']],
+    ['lyudaL','Людмила Лысых','f',['nikolaiM','motyaB']],
+    ['anyaY','Аня, дочь Татьяны','f',['tatyanaY']],
+    ['artemY','Артём','m',['anyaY']],
+    ['anastasiaY','Анастасия','f',['anyaY']],
+    ['alyonaL','Алёна, дочь Людмилы','f',['lyudaL']],
+    ['andreyL','Андрей, сын Людмилы','m',['lyudaL']],
+    ['danielL','Даниэль','',['alyonaL']],
+    ['michelleL','Мишель','',['alyonaL']],
+    ['samuilB','Самуил (Самило) Аверьянович Безручко','m',['averkiy','paraskevaVB'],'1882 – ?']
+  ];
+  EX.forEach(e => { if (e[0] === SELFID && G[SELFID]) return; add(e[0], e[1], e[2], e[3], e[4]); });
+  // дети из списков «Дети» (кроме тех, кто уже есть выше)
+  const SKIP = {pavelB:1, vladimirM:1, nataliaK:1};
+  Object.keys(KIDS).forEach(X => {
+    if (SKIP[X] || !G[X]) return;
+    const kid = Object.keys(PA).find(k => PA[k] && (PA[k].f === X || PA[k].m === X));
+    const spouse = kid ? (PA[kid].f === X ? PA[kid].m : PA[kid].f) : null;
+    (KIDS[X] || []).forEach((c, i) => {
+      const nm = String(c[0]); if (/^Николай$/.test(nm)) return;
+      const first = nm.split(/[\s(,]/)[0];
+      const sex = /[ая]$/.test(first) && !/^(Илия|Никита|Кузьма|Фома)$/.test(first) ? 'f' : 'm';
+      const sn = G[X].name.split(' ')[0];
+      if (Object.values(G).some(g => g.parents.includes(X) && g.first === first)) return;
+      const base = nm.replace(/\s*\(.*$/,''); const sn2 = sex === 'f' && /(ов|ев|ёв|ин|ын)$/.test(sn) ? sn + 'а' : sn; const root = sn.replace(/[ао]$/,'');
+      add(X + '#' + i, base.includes(root) ? base : base + ' ' + sn2, sex, [X, okP(spouse) ? spouse : null], [c[1], c[2]].filter(Boolean).join(' – '));
+    });
+  });
+  // поиск предков с расстоянием
+  function up(id){ const D = {}; D[id] = 0; let fr = [id];
+    while (fr.length) { const nx = []; fr.forEach(x => (G[x] ? G[x].parents : []).forEach(p => { if (G[p] && D[p] === undefined) { D[p] = D[x] + 1; nx.push(p); } })); fr = nx; } return D; }
+  function path(from, to){ // цепочка вверх от from до to
+    const prev = {}; prev[from] = null; let fr = [from];
+    while (fr.length) { const nx = []; for (const x of fr) for (const p of (G[x] ? G[x].parents : [])) if (G[p] && !(p in prev)) { prev[p] = x; nx.push(p); } fr = nx; }
+    const out = []; let c = to; while (c) { out.unshift(c); c = prev[c]; } return out;
+  }
+  const PRA = k => 'пра'.repeat(Math.max(0, k));
+  const DEG = ['', '', 'двоюродн', 'троюродн', 'четвероюродн', 'пятиюродн', 'шестиюродн'];
+  function deg(n, sex){ const b = DEG[n] || (n + '-юродн'); return b + (sex === 'f' ? 'ая' : 'ый'); }
+  function term(dA, dB, sex){
+    const F = sex === 'f', M = sex === 'm';
+    const w = (m, f, x) => F ? f : M ? m : (x || m + ' / ' + f);
+    if (dA === 0 && dB === 0) return 'это один и тот же человек';
+    if (dA === 0) { if (dB === 1) return w('сын','дочь','ребёнок'); return PRA(dB-2) + w('внук','внучка'); }
+    if (dB === 0) { if (dA === 1) return w('отец','мать'); if (dA === 2) return w('дедушка','бабушка'); return PRA(dA-2) + w('дед','бабушка'); }
+    if (dA === 1 && dB === 1) return w('брат','сестра');
+    if (dA === 1) { if (dB === 2) return w('племянник','племянница'); return PRA(dB-3) + w('внучатый племянник','внучатая племянница'); }
+    if (dB === 1) { if (dA === 2) return w('дядя','тётя'); if (dA === 3) return w('двоюродный дедушка','двоюродная бабушка'); return w('двоюродный ' + PRA(dA-4) + 'прадед', 'двоюродная ' + PRA(dA-4) + 'прабабушка'); }
+    const n = Math.min(dA, dB);
+    if (dA === dB) return deg(n, sex) + ' ' + w('брат','сестра');
+    if (dA > dB) { const g = dA - dB; const base = g === 1 ? w('дядя','тётя') : g === 2 ? w('дедушка','бабушка') : PRA(g-2) + w('дед','бабушка'); return deg(g === 1 ? n : n + 1, sex) + ' ' + base; }
+    const g = dB - dA; const base = g === 1 ? w('племянник','племянница') : PRA(g-2) + w('внучатый племянник','внучатая племянница');
+    return (F ? deg(n,'f').replace('ая','ая') : deg(n, sex)) + ' ' + base;
+  }
+  function relate(a, b){
+    const A = up(a), B = up(b); let best = null;
+    Object.keys(A).forEach(x => { if (B[x] !== undefined) { const s = A[x] + B[x]; if (!best || s < best.s) best = {x, s, dA: A[x], dB: B[x]}; } });
+    if (!best) return null;
+    const commons = Object.keys(A).filter(x => B[x] !== undefined && A[x] === best.dA && B[x] === best.dB);
+    best.half = best.dA > 0 && best.dB > 0 && commons.length === 1 && !(best.dA === 0 || best.dB === 0);
+    best.commons = commons;
+    return best;
+  }
+  // интерфейс
+  const opts = Object.values(G).map(n => ({n, label: n.name + (n.d ? ' (' + n.d + ')' : '')})).sort((x, y) => x.label.localeCompare(y.label, 'ru'));
+  const byLabel = {}; opts.forEach(o => byLabel[o.label] = o.n.id);
+  window.FAM = {G, up, path, relate, term, SELFID, PA, byLabel, opts, okP};
+  const dl = document.getElementById('relq-list'); dl.innerHTML = opts.map(o => `<option value="${esc(o.label)}"></option>`).join('');
+  const ia = document.getElementById('relq-a'), ib = document.getElementById('relq-b'), out = document.getElementById('relq-out');
+  ia.value = opts.find(o => o.n.id === SELFID).label;
+  const nm = id => G[id].name;
+  function show(){
+    const a = byLabel[ia.value], b = byLabel[ib.value];
+    if (!a || !b) { out.innerHTML = '<p class="fnote">Выберите двух человек из списка — начните вводить имя.</p>'; return; }
+    const r = relate(a, b);
+    if (!r) { out.innerHTML = `<p>Общих предков у них в древе пока не найдено. Возможно, они родня через брак: например, муж и жена или свёкры.</p>`; return; }
+    const t = term(r.dA, r.dB, G[b].sex);
+    const ca = r.commons.map(nm).join(' и ');
+    const pa = path(a, r.x).slice(1, -1), pb = path(b, r.x).slice(1, -1);
+    const chain = s => s.length ? s.map(x => `<span class="rq-p">${esc(nm(x))}</span>`).join(' → ') : '';
+    let h = `<p class="rq-res"><b>${esc(nm(b))}</b> — ${esc(t)}${r.half ? ' <span class="rq-half">(сводное родство: общий предок только один)</span>' : ''}</p><p class="rq-for">для: ${esc(nm(a))}</p>`;
+    if (r.dA > 0 && r.dB > 0) h += `<p class="rq-why">Общий предок: <b>${esc(ca)}</b>.<br>${esc(nm(a))}: ${chain(pa) ? chain(pa) + ' → ' : ''}<b>${esc(ca.split(' и ')[0])}</b><br>${esc(nm(b))}: ${chain(pb) ? chain(pb) + ' → ' : ''}<b>${esc(ca.split(' и ')[0])}</b></p>`;
+    out.innerHTML = h;
+  }
+  window.FAM.relqShow = show;
+  ia.addEventListener('change', show); ib.addEventListener('change', show); ia.addEventListener('input', show); ib.addEventListener('input', show);
+  document.getElementById('relq-swap').addEventListener('click', () => { const t = ia.value; ia.value = ib.value; ib.value = t; show(); });
+  // пример по умолчанию
+  const ex = opts.find(o => o.n.id === (SELFID === 'alyona' ? 'tatyanaY' : 'alyona')); if (ex) { ib.value = ex.label; show(); }
+  // родоначальники
+  const roots = Object.keys(PA).filter(k => { const n = PA[k]; return n && n.st !== 'unknown' && n.gen >= 3 && !okP(n.f) && !okP(n.m); })
+    .map(k => PA[k]).sort((x, y) => (y.gen - x.gen) || String(x.line||'').localeCompare(String(y.line||''), 'ru'));
+  const rb = document.getElementById('relq-roots');
+  rb.innerHTML = roots.map(n => `<li><button type="button" data-person="${esc(n.id)}"><b>${esc(fullName(n))}</b><span>${esc([n.d, n.line ? 'линия ' + n.line : '', REL[n.gen] ? REL[n.gen][n.role==='f'?0:1] : ''].filter(Boolean).join(' · '))}</span></button></li>`).join('');
+  rb.addEventListener('click', e => { const b = e.target.closest('[data-person]'); if (b && clickable(P[b.dataset.person] && P[b.dataset.person].st)) select(b.dataset.person); });
+  // поделиться
+  document.getElementById('relq-share').addEventListener('click', async () => {
+    const url = location.href.split('#')[0]; const txt = 'Наша родословная — посмотри, найди себя и добавь свою ветку: ' + url;
+    try { if (navigator.share) { await navigator.share({title: 'Наша родословная', text: txt, url}); return; } } catch(e) { return; }
+    try { await navigator.clipboard.writeText(txt); document.getElementById('relq-share').textContent = 'Ссылка скопирована ✓'; } catch(e) { prompt('Скопируйте ссылку:', url); }
+  });
+})();
+
+/* ===== Родство и предки от любого человека; братья и сёстры; фото крупнее ===== */
+(function(){
+  const F = window.FAM; if (!F) return;
+  const {G, relate, term, path, SELFID, PA, byLabel, opts} = F;
+  const nm = id => G[id] ? G[id].name : id;
+  const labelOf = id => { const o = opts.find(o => o.n.id === id); return o ? o.label : ''; };
+  const pid = id => id === SELFID && PA.self ? 'self' : id;
+  const gid = k => k === 'self' ? SELFID : k;
+  const stOf = id => { const n = PA[pid(id)]; return n ? n.st : 'family'; };
+  function sibs(id){ const me = G[id]; if (!me || !me.parents.length) return [];
+    return Object.values(G).filter(g => g.id !== id && g.parents.some(p => me.parents.includes(p)))
+      .map(g => ({id: g.id, half: !(g.parents.length === me.parents.length && g.parents.every(p => me.parents.includes(p)))})); }
+  function kidsOf(id){ return Object.values(G).filter(g => g.parents.includes(id)).map(g => g.id); }
+  function relTo(a, b){ if (a === b) return 'это вы'; const r = relate(a, b); return r ? term(r.dA, r.dB, G[b].sex) + (r.half ? ' (сводн.)' : '') : ''; }
+  const chip = id => `<button type="button" data-g="${esc(id)}">${esc(nm(id))}</button>`;
+  let ME = null;
+  function genName(n){ n = String(n||''); if (/ия$/.test(n)) return n.slice(0,-1)+'и'; if (/[гкхжчшщ]а$/.test(n)) return n.slice(0,-1)+'и'; if (/а$/.test(n)) return n.slice(0,-1)+'ы'; if (/я$/.test(n)) return n.slice(0,-1)+'и'; if (/[йь]$/.test(n)) return n.slice(0,-1)+'я'; if (/[бвгдзклмнпрстфхцжчшщ]$/.test(n)) return n+'а'; return n; }
+  const base = () => ME || SELFID;
+  const whoG = () => ME ? genName(G[ME].first) : WHO;
+  function relLine(id){ const b = base(); if (id === b) return ME ? 'это вы' : ''; const r = relTo(b, id); return 'для ' + whoG() + ' — ' + (r || 'родня через брак, общих предков в древе нет'); }
+  function open(id){
+    const k = pid(id);
+    if (P[k] && clickable(P[k].st)) { select(k); return; }
+    if (window.EXTRA_P && window.EXTRA_P[id] && !P[id]) { openRich(id); return; }
+    openMini(id);
+  }
+  function showSheet(html, id){
+    document.getElementById('sheet-rel').textContent = relLine(id);
+    document.getElementById('sheet-body').innerHTML = html;
+    lastFocus = document.activeElement; current = null; highlight(null);
+    sheet.scrollTop = 0;
+    if (sheet.hidden) { sheet.hidden = false; scrim.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => sheet.classList.add('in'))); }
+    document.getElementById('close').focus({preventScroll: true});
+  }
+  function openRich(id){
+    const n = Object.assign({}, window.EXTRA_P[id], {id});
+    n.role = G[id] && G[id].sex === 'm' ? 'f' : 'm';
+    let h = render(n);
+    showSheet(h, id);
+    document.getElementById('addHere').hidden = true;
+  }
+  // строка из списка «Дети», где записан этот человек
+  function kidRow(id){
+    const m = /^(.+)#(\d+)$/.exec(id); if (m && KIDS[m[1]]) return KIDS[m[1]][+m[2]];
+    const g = G[id]; if (!g) return null;
+    for (const p of g.parents) { const r = (KIDS[p] || []).find(c => String(c[0]).split(/[\s(,]/)[0] === g.first); if (r) return r; }
+    return null;
+  }
+  window.famKidRow = kidRow;
+  window.famOpen = open;
+  function famBlock(id, withKids){
+    let h = '';
+    const s = sibs(id);
+    if (s.length) h += `<h3>Братья и сёстры</h3><div class="fchips">${s.map(x => chip(x.id) + (x.half ? '<span class="kc-d">&nbsp;(по одному из родителей)</span>' : '')).join('')}</div>`;
+    if (withKids) { const k = kidsOf(id); if (k.length) h += `<h3>Дети</h3><div class="fchips">${k.map(chip).join('')}</div>`; }
+    h += `<div class="famb"><button class="btn solid" type="button" data-kin="ped" data-who="${esc(id)}">Древо от этого человека</button>` +
+         (id !== ME ? `<button class="btn" type="button" data-kin="rel" data-who="${esc(id)}">Путь родства</button>` : '') + `</div>`;
+    return `<div class="fam">${h}</div>`;
+  }
+  const _r = render;
+  render = function(n){ return _r(n) + (G[gid(n.id)] ? famBlock(gid(n.id), false) : ''); };
+  function openMini(id){
+    const g = G[id]; if (!g) return;
+    let h = `<h2 id="sheet-title">${esc(g.name)}</h2>`;
+    if (g.d) h += `<dl><dt>Годы</dt><dd>${esc(g.d)}</dd></dl>`;
+    const kr = kidRow(id);
+    if (kr) {
+      if (kr[6] && kr[6].photo) h += `<figure class="pph"><img src="${esc(kr[6].photo)}" alt="${esc(g.name)}" loading="lazy"><figcaption>${esc(kr[6].cap || '')}</figcaption></figure>`;
+      if (kr[5]) h += `<h3>Что известно</h3><p>${esc(kr[5])}</p>`;
+      if (kr[4]) h += `<h3>Источник</h3><p class="fnote">${esc(kr[4])}</p>`;
+    }
+    if (g.parents.length) h += `<h3>Родители</h3><div class="fchips">${g.parents.map(chip).join('')}</div>`;
+    h += famBlock(id, true);
+    document.getElementById('sheet-rel').textContent = relLine(id);
+    document.getElementById('sheet-body').innerHTML = h;
+    document.getElementById('addHere').hidden = true;
+    lastFocus = document.activeElement; current = null; highlight(null);
+    sheet.scrollTop = 0;
+    if (sheet.hidden) { sheet.hidden = false; scrim.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => sheet.classList.add('in'))); }
+    document.getElementById('close').focus({preventScroll: true});
+  }
+  // ----- панель во вкладке «Целиком» -----
+  const iX = document.getElementById('kinX'), iA = document.getElementById('kinA'), out = document.getElementById('kinOut');
+  const bRel = document.getElementById('kinRel'), bPed = document.getElementById('kinPed'), bAll = document.getElementById('kinAll');
+  if (!iX) return;
+  iA.value = labelOf(SELFID);
+  let mode = 'all';
+  const card = (id, A) => { const r = relTo(A, id); return `<button type="button" class="kc s-${esc(stOf(id))}${id === A ? ' me' : ''}" data-g="${esc(id)}"><span class="kc-n">${esc(nm(id))}</span>${G[id].d ? `<span class="kc-d">${esc(G[id].d)}</span>` : ''}${r ? `<span class="kc-r">${esc(r)}</span>` : ''}</button>`; };
+  const sibLine = (id, skip) => { const s = sibs(id).filter(x => !skip.includes(x.id)); return s.length ? `<p class="ksib"${skip.length ? "" : " style=\"max-width:none\""}>Братья и сёстры: ${s.map(x => chip(x.id)).join(', ')}</p>` : ''; };
+  function drawRel(X, A){
+    const r = relate(A, X);
+    if (!r) return `<p>Общих предков у ${esc(nm(X))} и ${esc(nm(A))} в древе пока нет — возможно, это родство через брак.</p>`;
+    const pa = path(A, r.x).slice(0, -1).reverse(), pb = path(X, r.x).slice(0, -1).reverse();
+    const onPath = [].concat(pa, pb, r.commons);
+    const st = id => `<div class="lam-st">${id === X ? card(id, A).replace('class="kc ', 'class="kc sel ') : card(id, A)}${sibLine(id, onPath)}</div>`;
+    let h = `<p class="kin-res"><b>${esc(nm(X))}</b> — ${esc(term(r.dA, r.dB, G[X].sex))}${r.half ? ' (сводное родство: общий предок один)' : ''}.</p><p class="ksib" style="max-width:none">Считаем от: ${esc(nm(A))}.${r.dA && r.dB ? ' Общие предки — наверху, дальше две ветки вниз.' : ''}</p>`;
+    h += `<div class="lam"><div class="lam-top">${r.commons.map(c => card(c, A)).join('')}</div>`;
+    const cols = [pa, pb].filter(c => c.length);
+    h += `<div class="lam-cols">${cols.map(c => `<div class="lam-col">${c.map(st).join('')}</div>`).join('')}</div></div>`;
+    return h;
+  }
+  function drawPed(X, A){
+    const seen = {};
+    function node(id, d){
+      seen[id] = 1;
+      const ps = d < 14 ? G[id].parents.filter(p => G[p] && !seen[p]) : [];
+      const s = d ? sibs(id).length : 0;
+      const c = (d === 0 ? card(id, A).replace('class="kc ', 'class="kc sel ') : card(id, A)).replace('</button>', s ? `<span class="kc-d">+ ${s} ${s === 1 ? 'брат или сестра' : 'братьев и сестёр'}</span></button>` : '</button>');
+      return `<li><div class="pn">${c}</div>${ps.length ? `<ul>${ps.map(p => node(p, d + 1)).join('')}</ul>` : ''}</li>`;
+    }
+    const k = kidsOf(X);
+    return `<p class="kin-res">Древо: <b>${esc(nm(X))}</b>. Слева дети, справа родители, дальше — их родители. Нажмите на карточку, чтобы открыть историю.</p>${sibLine(X, []).replace('max-width:220px','')}<div class="pedw">${k.length ? `<ul class="pkids" aria-label="Дети">${k.map(c => `<li>${card(c, A)}</li>`).join('')}</ul>` : ''}<ul class="ped">${node(X, 0)}</ul></div>`;
+  }
+  function setMode(m){
+    mode = m; [[bRel,'rel'],[bPed,'ped'],[bAll,'all']].forEach(([b, v]) => b.setAttribute('aria-pressed', String(v === m)));
+    const X = byLabel[iX.value], A = byLabel[iA.value] || SELFID;
+    const all = m === 'all' || !X;
+    document.getElementById('scroller').hidden = !all; document.getElementById('legend').hidden = !all;
+    out.hidden = all; document.getElementById('kin').classList.toggle('off', all);
+    if (all) { if (m !== 'all') { bAll.setAttribute('aria-pressed','true'); out.hidden = true; } layout(); return; }
+    out.innerHTML = m === 'rel' ? drawRel(X, A) : drawPed(X, A);
+  }
+  bRel.addEventListener('click', () => setMode('rel'));
+  bPed.addEventListener('click', () => setMode('ped'));
+  bAll.addEventListener('click', () => setMode('all'));
+  document.getElementById('kinBack').addEventListener('click', () => setMode('all'));
+  document.getElementById('kin').classList.add('off');
+  const onX = () => { if (byLabel[iX.value]) setMode(mode === 'all' ? 'ped' : mode); };
+  iX.addEventListener('change', onX); iX.addEventListener('input', onX);
+  iA.addEventListener('change', () => { if (mode !== 'all') setMode(mode); });
+  window.famShow = function(id, m){
+    iX.value = labelOf(id); closeSheet();
+    if (document.body.dataset.page !== 'tree') { location.hash = 'derevo'; window.famRoute && window.famRoute(); }
+    if (ME) { const o = document.getElementById('meOut'); o.innerHTML = (id === ME ? '' : `<div class="me-nav"><button class="btn" type="button" data-meback="1">← Мои предки</button></div>`) + drawPed(id, ME); document.getElementById('tree').scrollIntoView({behavior: 'smooth', block: 'start'}); return; }
+    const vb = document.getElementById('vChart'); if (document.getElementById('chartSec').hidden) vb.click();
+    setMode(m); document.getElementById('kin').scrollIntoView({behavior: 'smooth', block: 'start'});
+  };
+  // клики
+  document.addEventListener('click', e => {
+    const k = e.target.closest('[data-kin]'); if (k) { e.preventDefault(); if (k.dataset.kin === 'rel') famRelPage(k.dataset.who); else famShow(k.dataset.who, k.dataset.kin); return; }
+    const mo = e.target.closest('#meOut [data-g]'); if (mo && ME) { e.preventDefault(); e.stopPropagation(); mePath(mo.dataset.g); return; }
+    const mb = e.target.closest('#meOut [data-meback]'); if (mb) { e.preventDefault(); setMe(ME, false); return; }
+    const mc = e.target.closest('#meOut [data-meopen]'); if (mc) { e.preventDefault(); open(mc.dataset.meopen); return; }
+    const g = e.target.closest('[data-g]'); if (g) { e.preventDefault(); open(g.dataset.g); return; }
+    const im = e.target.closest('.pph img'); if (im) {
+      LB.classList.add('one'); const fig = im.closest('figure'); const cap = fig && fig.querySelector('figcaption');
+      LB.querySelector('img').src = im.currentSrc || im.src; LB.querySelector('img').alt = im.alt; LB.querySelector('figcaption').textContent = cap ? cap.textContent : '';
+      LB.hidden = false; return;
+    }
+    if (e.target.closest('[data-ph]')) LB.classList.remove('one');
+  }, true);
+  LB.addEventListener('click', e => { if (e.target === LB) LB.hidden = true; });
+
+  // ----- «Кто вы?»: любой родственник — главный герой -----
+  const _sel = select;
+  select = function(k){ _sel(k); if (ME) { const l = relLine(gid(k)); if (l) document.getElementById('sheet-rel').textContent = l; } };
+  const enc = id => 'ya-' + id.replace(/#/g, '-');
+  const DEC = {}; Object.keys(G).forEach(id => { DEC[enc(id)] = id; DEC['kto-' + id.replace(/#/g, '-')] = id; }); delete DEC['kto-kto'];
+  const meIn = document.getElementById('meIn'), meSec = document.getElementById('meSec');
+  function setMe(id, scroll){
+    if (id === SELFID && !window.ROOT_PAGE) id = null;
+    ME = id && G[id] ? id : null;
+    try { if (ME) localStorage.setItem('treeMe', ME); else localStorage.removeItem('treeMe'); } catch(e) {}
+    const onTree = document.body.dataset.page === 'tree';
+    if (ME && (scroll || onTree)) { try { history.replaceState(null, '', '#' + enc(ME)); } catch(e) { location.hash = enc(ME); } if (!onTree) route(); }
+    else if (!ME && onTree) { try { history.replaceState(null, '', '#derevo'); } catch(e) {} }
+    iA.value = labelOf(base());
+    const ra = document.getElementById('relq-a'); if (ra) { ra.value = labelOf(base()); F.relqShow && F.relqShow(); }
+    meIn.value = ME ? labelOf(ME) : '';
+    const fw = document.getElementById('fromWho'); if (fw) fw.innerHTML = ME ? `Вы смотрите древо от лица: <b>${esc(nm(ME))}</b>. Слева вы, вправо — ваши предки; на каждой карточке написано, кем вам приходится этот человек.` : `Родство подписано от ${esc(WHO)}.`;
+    meSec.hidden = !ME; document.getElementById('tree').classList.toggle('me', !!ME);
+    if (!ME) return;
+    document.getElementById('me-h').textContent = 'Родословная: ' + nm(ME);
+    const s = sibs(ME), k = kidsOf(ME);
+    document.getElementById('me-sub').textContent = 'Слева вы, вправо — родители, бабушки, дедушки и дальше. На каждой карточке написано, кем вам приходится этот человек. Нажмите на любого, в том числе на брата или сестру, — здесь же появится путь родства между вами.';
+    document.getElementById('meOut').innerHTML = drawPed(ME, ME).replace(/^<p class="kin-res">.*?<\/p>/, '');
+    if (scroll) setTimeout(() => meSec.scrollIntoView({behavior: 'smooth', block: 'start'}), 40);
+    if (!sheet.hidden) closeSheet();
+  }
+  window.famSetMe = setMe;
+  window.famRelPage = function(id){
+    if (!sheet.hidden) closeSheet();
+    const ra = document.getElementById('relq-a'), rb = document.getElementById('relq-b');
+    ra.value = ME ? labelOf(ME) : ''; rb.value = labelOf(id);
+    location.hash = 'kto-kto'; route(); F.relqShow && F.relqShow();
+    if (!ME) setTimeout(() => { ra.focus(); }, 60);
+  };
+  // схема родства на странице «Кто кому кто»
+  const rqo = document.getElementById('relq-out');
+  if (rqo && F.relqShow) { const _s = F.relqShow; F.relqShow = function(){ _s(); const a = byLabel[document.getElementById('relq-a').value], b = byLabel[document.getElementById('relq-b').value];
+      let d = document.getElementById('relqDia'); if (!d) { d = document.createElement('div'); d.id = 'relqDia'; d.className = 'kin-out'; rqo.insertAdjacentElement('afterend', d); }
+      const html = (a && !ME ? `<p class="rq-me"><button type="button" class="linkb" data-meonly="${esc(a)}">Это я — запомнить</button>, чтобы по всему сайту родство подписывалось от вас.</p>` : '') + (a && b && a !== b ? drawRel(b, a).replace(/^<p class="kin-res">.*?<\/p>(<p class="ksib"[^>]*>.*?<\/p>)?/, '') : '');
+      if (d.dataset.last !== html) { d.innerHTML = html; d.dataset.last = html; } };
+    document.addEventListener('click', e => { const m = e.target.closest('[data-meonly]'); if (m) { setMe(m.dataset.meonly, false); F.relqShow(); } });
+    ['relq-a','relq-b'].forEach(i => { const el = document.getElementById(i); el.addEventListener('input', () => F.relqShow()); el.addEventListener('change', () => F.relqShow()); });
+    document.getElementById('relq-swap').addEventListener('click', () => setTimeout(() => F.relqShow(), 0));
+    F.relqShow(); }
+  function mePath(id){
+    const o = document.getElementById('meOut');
+    const body = id === ME ? drawPed(ME, ME).replace(/^<p class="kin-res">.*?<\/p>/, '') : drawRel(id, ME);
+    o.innerHTML = `<div class="me-nav"><button class="btn" type="button" data-meback="1">← Все предки</button><button class="btn" type="button" data-meopen="${esc(id)}">Открыть историю: ${esc(nm(id))}</button></div>` + body;
+    o.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+  }
+  window.famPickMe = () => { const id = byLabel[meIn.value]; if (id) setMe(id, true); };
+  document.getElementById('meReset').addEventListener('click', () => { setMe(null); });
+  document.addEventListener('click', e => { if (e.target.closest('[data-mereset]')) setMe(null); });
+  document.getElementById('meShare').addEventListener('click', async e => {
+    const url = location.href; const b = e.currentTarget;
+    try { await navigator.clipboard.writeText(url); b.textContent = 'Ссылка скопирована ✓'; } catch(err) { b.textContent = url; }
+  });
+  document.getElementById('seeAll').addEventListener('click', () => { location.hash = 'celikom'; });
+  window.famPickMe2 = () => { const v = document.getElementById('meIn2').value, id = byLabel[v]; if (id) setMe(id, true); };
+  // ----- страницы -----
+  const PG = {'': 'home', glavnaya: 'home', top: 'home', derevo: 'tree', celikom: 'tree', tree: 'tree', 'kto-kto': 'kin', relq: 'kin', sela: 'places', places: 'places', foto: 'photos', photos: 'photos', pomoch: 'help', howto: 'help', ask: 'help'};
+  const BASE = document.title;
+  const TTL = {home: BASE, tree: 'Древо', kin: 'Кто кому кто', places: 'Сёла и города', photos: 'Фото', help: 'Как помочь'};
+  function route(){
+    const h = decodeURIComponent(location.hash.slice(1));
+    const pg = PG[h] || (DEC[h] ? 'tree' : null); if (!pg) return;
+    const changed = document.body.dataset.page !== pg;
+    document.body.dataset.page = pg;
+    document.querySelectorAll('[data-nav]').forEach(a => { if (a.dataset.nav === pg) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    document.title = pg === 'home' ? BASE : TTL[pg] + ' · ' + BASE;
+    if (!sheet.hidden && changed) closeSheet();
+    if (DEC[h] && DEC[h] !== ME) setMe(DEC[h], false);
+    if (h === 'celikom') { if (document.getElementById('chartSec').hidden) document.getElementById('vChart').click(); setMode('all'); }
+    if (pg === 'tree' && !document.getElementById('chartSec').hidden) layout();
+    if (pg === 'places' && typeof MAP !== 'undefined' && MAP) setTimeout(() => { MAP.invalidateSize(); MAP.fitBounds(window.ROOT_BOUNDS || [[47,29],[60.5,91]], {padding: [10,10]}); }, 30);
+    if (changed) window.scrollTo(0, 0);
+  }
+  window.famRoute = route;
+  addEventListener('hashchange', route);
+  document.getElementById('navStory').addEventListener('click', () => document.getElementById('addGeneral').click());
+  // кнопка в карточке: «Смотреть от его лица»
+  const _fb = famBlock;
+  famBlock = function(id, wk){ return _fb(id, wk).replace('</div></div>', `<button class="btn" type="button" data-me="${esc(id)}">Это я — смотреть от моего лица</button></div></div>`); };
+  document.addEventListener('click', e => { const m = e.target.closest('[data-me]'); if (m) { e.preventDefault(); setMe(m.dataset.me, true); } }, true);
+  let start = null; const h = location.hash.slice(1);
+  if (DEC[h]) start = DEC[h]; else { try { const s = localStorage.getItem('treeMe'); if (s && G[s]) start = s; } catch(e) {} }
+  if (start) setMe(start, false); else { iA.value = labelOf(SELFID); const fw = document.getElementById('fromWho'); if (fw) fw.textContent = 'Родство подписано от ' + WHO + '.'; }
+  route();
+  // ----- братья и сёстры на карточках «Целиком» -----
+  Object.keys(P).forEach(k => { const n = P[k]; if (!n.el || n.st === 'unknown' || !G[gid(k)]) return; const c = sibs(gid(k)).length; if (c) n.el.insertAdjacentHTML('beforeend', `<span class="sibn">+ ${c} ${c === 1 ? 'брат или сестра' : (c < 5 ? 'брата и сестры' : 'братьев и сестёр')}</span>`); });
+  if (!document.getElementById('chartSec').hidden) layout();
+  // ----- все фото -----
+  const PH = [];
+  Object.keys(PA).forEach(k => { const n = PA[k]; if (n && n.photo) PH.push({src: n.photo, cap: n.photoCap || fullName(n), who: fullName(n), kind: 'fam'}); });
+  Object.keys(KIDS).forEach(X => (KIDS[X] || []).forEach(c => { if (c[6] && c[6].photo) PH.push({src: c[6].photo, cap: c[6].cap || c[0], who: c[0], kind: 'fam'}); }));
+  if (typeof PHOTOS !== 'undefined') Object.keys(PHOTOS).forEach(pk => (PHOTOS[pk] || []).forEach(([f, c]) => PH.push({src: phSrc(pk, f), cap: c + ' · ' + GK, who: (PLACES[pk] ? PLACES[pk].t : '') + ': ' + c, kind: pk})));
+  if (!PH.some(p => /natalia-berezka/.test(p.src))) PH.splice(4, 0, {src: 'img/people/natalia-berezka.jpg', cap: 'Наталья Кирсановна Берёзка. Фото из семейного архива Татьяны Николаевны Яковченко', who: 'Берёзка Наталья Кирсановна', kind: 'fam'});
+  const grid = document.getElementById('phgrid'), tabs = document.getElementById('phtabs'), more = document.getElementById('phMore');
+  const KINDS = [['all', 'Все']].concat([['fam', 'Семья']]).concat([...new Set(PH.map(p => p.kind).filter(k => k !== 'fam'))].map(k => [k, (PLACES[k] ? PLACES[k].t : k) + ' 1923']));
+  let phK = 'all', phAll = false;
+  function drawGal(){
+    const list = PH.map((p, i) => ({p, i})).filter(x => phK === 'all' || x.p.kind === phK);
+    const show = phAll ? list : list.slice(0, 12);
+    grid.innerHTML = show.map(({p, i}) => `<figure><button type="button" data-phi="${i}"><img src="${esc(p.src)}" alt="${esc(p.who)}" loading="lazy"></button><figcaption>${esc(p.who)}</figcaption></figure>`).join('');
+    more.hidden = phAll || list.length <= 12; more.textContent = 'Показать все фото (' + list.length + ')';
+    tabs.innerHTML = KINDS.map(([k, l]) => `<button type="button" class="tab" data-phk="${esc(k)}" aria-pressed="${k === phK}">${esc(l)}</button>`).join('');
+  }
+  if (grid) { drawGal(); more.addEventListener('click', () => { phAll = true; drawGal(); }); tabs.addEventListener('click', e => { const b = e.target.closest('[data-phk]'); if (b) { phK = b.dataset.phk; phAll = false; drawGal(); } }); }
+  // ----- цифры -----
+  const yrsAll = Object.values(PA).map(n => n && n.d ? String(n.d).match(/1[5-9]\d\d|20\d\d/) : null).filter(Boolean).map(m => +m[0]);
+  const st = document.getElementById('stats');
+  const gens = Math.max(...Object.values(PA).filter(n => n && n.gen !== undefined).map(n => n.gen)) + 1;
+  if (st) st.innerHTML = [
+    [Object.keys(G).length, 'человек в древе'],
+    [isFinite(gens) ? gens : '', 'поколений'],
+    [yrsAll.length ? Math.min(...yrsAll) : '', 'самая ранняя дата'],
+    [Object.keys(PLACES).length, 'сёл и городов'],
+    [PH.length, 'фотографий']
+  ].filter(x => x[0] !== '').map(([v, l]) => `<li><b>${esc(String(v))}</b><span>${esc(l)}</span></li>`).join('');
+  // ----- карточки сёл -----
+  const vc = document.getElementById('vcards');
+  if (vc) {
+    const keys = Object.keys(PLACES).filter(k => !window.ROOT_PLACES || window.ROOT_PLACES.includes(k)).sort((a, b) => (!!PLACES[a].sec - !!PLACES[b].sec));
+    const card = k => { const p = PLACES[k]; const ph = typeof PHOTOS !== 'undefined' && PHOTOS[k] && PHOTOS[k][0];
+      const fam = String(p.who || '').split('·')[0].trim(), why = String(p.who || '').split('·').slice(1).join('·').trim();
+      return `<li><button type="button" class="vcard${p.sec ? ' sec' : ''}${p.now ? ' now' : ''}${ph ? ' hasph' : ''}" data-vill="${esc(k)}">` +
+        (ph ? `<span class="vimg"><img src="${esc(phSrc(k, ph[0]))}" alt="" loading="lazy"><span class="vcnt">${PHOTOS[k].length} фото 1923 года</span></span>` : `<span class="pm" aria-hidden="true">${esc(p.t[0])}</span>`) +
+        `<span class="vtx"><span class="vt">${esc(p.t)}</span><span class="vs">${esc(p.sub || '')}</span>` +
+        (fam ? `<span class="vw">${esc(fam)}</span>` : '') + (why ? `<span class="vy">${esc(why)}</span>` : '') +
+        `<span class="vgo">Открыть историю села →</span></span></button></li>`; };
+    const main = keys.filter(k => !PLACES[k].sec && !PLACES[k].now), sec = keys.filter(k => PLACES[k].sec), now = keys.filter(k => PLACES[k].now);
+    vc.innerHTML = `<li class="vgh"><h3>Родовые места</h3><p>Где семья жила поколениями</p></li>` + main.map(card).join('') +
+      (sec.length ? `<li class="vgh"><h3>Куда переезжали</h3><p>Служба, стройки, война, Сибирь</p></li>` + sec.map(card).join('') : '') +
+      (now.length ? `<li class="vgh"><h3>Где мы сейчас</h3><p>Наше поколение</p></li>` + now.map(card).join('') : '');
+    vc.addEventListener('click', e => { const b = e.target.closest('[data-vill]'); if (!b) return; const k = b.dataset.vill, p = PLACES[k];
+      try { if (typeof MAP !== 'undefined' && MAP) MAP.flyTo([p.lat, p.lon], Math.max(MAP.getZoom(), 6), {duration: .6}); } catch(err) {}
+      openPlace(k); });
+    vc.addEventListener('mouseover', e => { const b = e.target.closest('[data-vill]'); if (!b || typeof MARK === 'undefined') return; Object.entries(MARK).forEach(([kk, m]) => m.setStyle({weight: kk === b.dataset.vill ? 5 : 2})); });
+  }
+  document.addEventListener('click', e => { const b = e.target.closest('[data-phi]'); if (!b) return; const p = PH[+b.dataset.phi];
+    LB.classList.add('one'); LB.querySelector('img').src = p.src; LB.querySelector('img').alt = p.who; LB.querySelector('figcaption').textContent = p.cap; LB.hidden = false; }, true);
+})();
+
+/* ===== Поиск: подсказки в полях и родные без своей карточки ===== */
+(function(){
+  const F = window.FAM; if (!F) return;
+  const {G, opts, byLabel, PA} = F;
+  const norm = t => String(t||'').toLowerCase().replace(/ё/g,'е').replace(/[()«»"',.?]/g,' ').replace(/\s+/g,' ').trim();
+  const L = opts.map(o => ({id: o.n.id, label: o.label, t: norm(o.label)}));
+  const find = q => { const w = norm(q).split(' ').filter(Boolean); if (!w.length) return []; return L.filter(x => w.every(s => x.t.includes(s))); };
+  window.attachAC = attach;
+  function attach(inp, onPick){
+    if (!inp) return;
+    inp.removeAttribute('list');
+    const ul = document.createElement('ul'); ul.className = 'qres acl'; ul.hidden = true; inp.insertAdjacentElement('afterend', ul);
+    const draw = () => {
+      if (byLabel[inp.value]) { ul.hidden = true; return; }
+      const h = find(inp.value).slice(0, 8);
+      if (norm(inp.value).length < 2) { ul.hidden = true; return; }
+      ul.hidden = false;
+      ul.innerHTML = h.length ? h.map(x => `<li><button type="button" data-pick="${esc(x.label)}"><span class="gn">${esc(x.label)}</span></button></li>`).join('') : '<li class="none">Никого не нашлось. Попробуйте только имя или фамилию.</li>';
+    };
+    inp.addEventListener('input', draw);
+    inp.addEventListener('focus', draw);
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { const h = find(inp.value); if (h[0]) { e.preventDefault(); inp.value = h[0].label; ul.hidden = true; onPick(); } } if (e.key === 'Escape') ul.hidden = true; });
+    ul.addEventListener('mousedown', e => e.preventDefault());
+    ul.addEventListener('click', e => { const b = e.target.closest('[data-pick]'); if (!b) return; inp.value = b.dataset.pick; ul.hidden = true; onPick(); });
+    inp.addEventListener('blur', () => setTimeout(() => { ul.hidden = true; }, 150));
+  }
+  attach(document.getElementById('kinX'), () => document.getElementById('kinX').dispatchEvent(new Event('input')));
+  attach(document.getElementById('kinA'), () => document.getElementById('kinA').dispatchEvent(new Event('change')));
+  attach(document.getElementById('relq-a'), () => F.relqShow && F.relqShow());
+  attach(document.getElementById('meIn'), () => window.famPickMe && window.famPickMe());
+  attach(document.getElementById('meIn2'), () => window.famPickMe2 && window.famPickMe2());
+  attach(document.getElementById('relq-b'), () => F.relqShow && F.relqShow());
+  // общий поиск: добавить тех, у кого нет своей карточки
+  const qi = document.getElementById('q'), qr = document.getElementById('qres');
+  if (qi && qr) qi.addEventListener('input', () => {
+    const q = norm(qi.value); if (q.length < 2) return;
+    const h = find(qi.value).filter(x => !(P[x.id] || (x.id === F.SELFID && P.self))).slice(0, 10);
+    qr.querySelectorAll('li').forEach(li => { const mt = li.querySelector('.mt'); if (mt && /^ребёнок:/.test(mt.textContent)) li.remove(); });
+    if (!h.length) return;
+    const none = qr.querySelector('.none'); if (none) none.remove();
+    qr.hidden = false;
+    qr.insertAdjacentHTML('beforeend', h.map(x => `<li><button type="button" data-g="${esc(x.id)}" data-qx="1"><span class="gn">${esc(G[x.id].name)}</span><span class="mt">${esc([G[x.id].d, ''].filter(Boolean).join(' · '))}</span></button></li>`).join(''));
+  });
+  if (qr) qr.addEventListener('click', e => { if (e.target.closest('[data-qx]')) { qr.hidden = true; qi.value = ''; } });
+})();
+
+
 </script>
 
-<!-- Yandex.Metrika counter -->
-<script type="text/javascript">
-    (function(m,e,t,r,i,k,a){
-        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-        m[i].l=1*new Date();
-        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114807116', 'ym');
-
-    ym(114807116, 'init', {ssr:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-</script>
-<noscript><div><img src="https://mc.yandex.ru/watch/114807116" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-<!-- /Yandex.Metrika counter -->
