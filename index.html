@@ -599,6 +599,45 @@ body:not([data-page="home"]) .sec-h h2,body:not([data-page="home"]) .relq>h2,bod
 .kc.sel{background:var(--ink);color:var(--paper);border-color:var(--ink);box-shadow:0 10px 24px -12px rgba(40,25,10,.6)}
 .kc.sel .kc-d,.kc.sel .kc-r{color:color-mix(in srgb,var(--paper) 78%,transparent)}
 .kc.sel.me{box-shadow:0 0 0 3px var(--stamp),0 10px 24px -12px rgba(40,25,10,.6)}
+
+/* вертикальное древо */
+.vtree{min-width:max-content;padding:4px 8px 12px;--ln:1.5px solid var(--rule-strong)}
+.vtree .kc{width:168px;font-size:14px}
+.vtree .kc.sib{opacity:.92}
+.vtree ul{list-style:none;margin:0;padding:0}
+.vtree ul.anc{display:block;padding:0}.vtree ul.anc::before{display:none}
+.anc ul.au{display:flex;justify-content:center;padding-bottom:22px;position:relative}
+.anc li.a{display:flex;flex-direction:column-reverse;align-items:center;position:relative;padding:0 5px 22px}
+.anc>li{display:flex;flex-direction:column-reverse;align-items:center;padding:0}
+.anc li.a::before,.anc li.a::after{content:'';position:absolute;bottom:0;right:50%;width:50%;height:22px;border-bottom:var(--ln)}
+.anc li.a::after{right:auto;left:50%;border-left:var(--ln)}
+.anc li.a:only-child::before{display:none}.anc li.a:only-child::after{border-bottom:0}
+.anc li.a:first-child::before,.anc li.a:last-child::after{border-bottom:0}
+.anc li.a:last-child::before{border-right:var(--ln)}
+.anc ul.au::before{content:'';position:absolute;bottom:0;left:50%;height:22px;border-left:var(--ln)}
+.vmid{display:flex;flex-direction:column;align-items:center}
+.sibrow{display:flex;gap:10px;position:relative;padding-top:14px;align-items:flex-start}
+.xcol{display:flex;flex-direction:column;align-items:center;position:relative}
+.sibrow>.xcol>.kc{position:relative}
+.sibrow>.xcol>.kc::before{content:'';position:absolute;top:-15px;left:50%;height:14px;border-left:var(--ln)}
+.sibrow.one>.xcol>.kc::before{display:none}
+.sibrow::before{content:'';position:absolute;top:0;left:84px;right:84px;border-top:var(--ln)}
+.sibrow>.kc{position:relative}
+.sibrow>.kc::before{content:'';position:absolute;top:-15px;left:50%;height:14px;border-left:var(--ln)}
+.sibrow.one{padding-top:0}.sibrow.one::before,.sibrow.one>.kc::before{display:none}
+.vkids{display:flex;justify-content:center;padding-top:22px!important;position:relative}
+.vkids::before{content:'';position:absolute;top:0;left:50%;height:22px;border-left:var(--ln)}
+.vkids li{position:relative;padding:22px 5px 0}
+.vkids li::before,.vkids li::after{content:'';position:absolute;top:0;right:50%;width:50%;height:22px;border-top:var(--ln)}
+.vkids li::after{right:auto;left:50%;border-left:var(--ln)}
+.vkids li:only-child{padding-top:0}.vkids li:only-child::before,.vkids li:only-child::after{display:none}
+.vkids li:first-child::before,.vkids li:last-child::after{border-top:0}
+.vkids li:last-child::before{border-right:var(--ln)}
+#meSec{flex:0 0 100%;width:100%;min-width:0;max-width:100%}
+#meOut,#kinOut{max-width:100%}
+.vstack{display:flex;flex-direction:column-reverse;align-items:center;gap:4px}
+.vmore{font:600 13px/1 var(--f-ui);color:var(--ink-2);background:none;border:1px dashed var(--rule-strong);padding:7px 10px;cursor:pointer;min-height:32px}
+.vmore:hover{color:var(--ink);border-color:var(--ink)}
 .hcta{margin-top:clamp(40px,6vw,72px);display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center;justify-content:space-between;padding:clamp(22px,4vw,40px);background:var(--card);border:1px solid var(--rule-strong)}
 .hcta h2{margin:0 0 6px;font:700 clamp(24px,2.6vw,30px)/1.2 var(--f-display)}.hcta p{margin:0;color:var(--ink-2);max-width:56ch}
 a.btn{text-decoration:none}
@@ -1991,16 +2030,30 @@ let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() 
   }
   function drawPed(X, A){
     const seen = {};
+    const cnt = n => `${n} ${n === 1 ? 'брат или сестра' : (n < 5 ? 'брата и сестры' : 'братьев и сестёр')}`;
     function node(id, d){
       seen[id] = 1;
-      const ps = d < 14 ? G[id].parents.filter(p => G[p] && !seen[p]) : [];
-      const s = d ? sibs(id).length : 0;
-      const c = (d === 0 ? card(id, A).replace('class="kc ', 'class="kc sel ') : card(id, A)).replace('</button>', s ? `<span class="kc-d">+ ${s} ${s === 1 ? 'брат или сестра' : 'братьев и сестёр'}</span></button>` : '</button>');
-      return `<li><div class="pn">${c}</div>${ps.length ? `<ul>${ps.map(p => node(p, d + 1)).join('')}</ul>` : ''}</li>`;
+      const all = G[id].parents.filter(p => G[p] && !seen[p]);
+      const ps = d < 3 ? all : [];
+      const s = sibs(id).length;
+      const more = !ps.length && all.length ? `<button type="button" class="vmore" data-kin="ped" data-who="${esc(id)}">↑ Предки дальше</button>` : '';
+      const c = card(id, A).replace('</button>', s ? `<span class="kc-d">+ ${cnt(s)}</span></button>` : '</button>');
+      return `<li class="a">${more ? `<div class="vstack">${c}${more}</div>` : c}${ps.length ? `<ul class="au">${ps.map(p => node(p, d + 1)).join('')}</ul>` : ''}</li>`;
     }
+    seen[X] = 1;
+    const ps = G[X].parents.filter(p => G[p]);
+    const sb = sibs(X).map(x => x.id).filter(id => !seen[id]);
+    const half = Math.ceil(sb.length / 2);
+    const row = sb.slice(0, half).concat([X], sb.slice(half));
     const k = kidsOf(X);
-    return `<p class="kin-res">Древо: <b>${esc(nm(X))}</b>. Слева дети, справа родители, дальше — их родители. Нажмите на карточку, чтобы открыть историю.</p>${sibLine(X, []).replace('max-width:220px','')}<div class="pedw">${k.length ? `<ul class="pkids" aria-label="Дети">${k.map(c => `<li>${card(c, A)}</li>`).join('')}</ul>` : ''}<ul class="ped">${node(X, 0)}</ul></div>`;
+    const kids = k.length ? `<ul class="vkids">${k.map(c => `<li>${card(c, A)}</li>`).join('')}</ul>` : '';
+    const rowHtml = row.map(id => id === X ? `<div class="xcol">${card(id, A).replace('class="kc ', 'class="kc sel ')}${kids}</div>` : card(id, A).replace('class="kc ', 'class="kc sib ')).join('');
+    const anc = ps.length ? `<ul class="au">${ps.map(p => node(p, 1)).join('')}</ul>` : '';
+    return `<p class="kin-res">Древо: <b>${esc(nm(X))}</b>. Вверху родители и дальше их предки, в одном ряду — братья и сёстры, внизу дети. Нажмите на карточку, чтобы открыть историю.</p>` +
+      `<div class="vtree"><ul class="anc"><li><div class="vmid"><div class="sibrow${row.length > 1 ? '' : ' one'}">${rowHtml}</div></div>${anc}</li></ul></div>`;
   }
+  function centerSel(box){ requestAnimationFrame(() => { const s = box && box.querySelector('.kc.sel'); if (!s) return; const br = box.getBoundingClientRect(), sr = s.getBoundingClientRect(); box.scrollLeft += (sr.left + sr.width / 2) - (br.left + br.width / 2); }); }
+  window.famCenter = centerSel;
   function setMode(m){
     mode = m; [[bRel,'rel'],[bPed,'ped'],[bAll,'all']].forEach(([b, v]) => b.setAttribute('aria-pressed', String(v === m)));
     const X = byLabel[iX.value], A = byLabel[iA.value] || SELFID;
@@ -2008,7 +2061,7 @@ let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() 
     document.getElementById('scroller').hidden = !all; document.getElementById('legend').hidden = !all;
     out.hidden = all; document.getElementById('kin').classList.toggle('off', all);
     if (all) { if (m !== 'all') { bAll.setAttribute('aria-pressed','true'); out.hidden = true; } layout(); return; }
-    out.innerHTML = m === 'rel' ? drawRel(X, A) : drawPed(X, A);
+    out.innerHTML = m === 'rel' ? drawRel(X, A) : drawPed(X, A); centerSel(out);
   }
   bRel.addEventListener('click', () => setMode('rel'));
   bPed.addEventListener('click', () => setMode('ped'));
@@ -2021,7 +2074,7 @@ let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() 
   window.famShow = function(id, m){
     iX.value = labelOf(id); closeSheet();
     if (document.body.dataset.page !== 'tree') { location.hash = 'derevo'; window.famRoute && window.famRoute(); }
-    if (ME) { const o = document.getElementById('meOut'); o.innerHTML = (id === ME ? '' : `<div class="me-nav"><button class="btn" type="button" data-meback="1">← Мои предки</button></div>`) + drawPed(id, ME); document.getElementById('tree').scrollIntoView({behavior: 'smooth', block: 'start'}); return; }
+    if (ME) { const o = document.getElementById('meOut'); o.innerHTML = (id === ME ? '' : `<div class="me-nav"><button class="btn" type="button" data-meback="1">← Мои предки</button></div>`) + drawPed(id, ME); centerSel(o); document.getElementById('tree').scrollIntoView({behavior: 'smooth', block: 'start'}); return; }
     const vb = document.getElementById('vChart'); if (document.getElementById('chartSec').hidden) vb.click();
     setMode(m); document.getElementById('kin').scrollIntoView({behavior: 'smooth', block: 'start'});
   };
@@ -2063,7 +2116,7 @@ let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() 
     document.getElementById('me-h').textContent = 'Родословная: ' + nm(ME);
     const s = sibs(ME), k = kidsOf(ME);
     document.getElementById('me-sub').textContent = 'Слева вы, вправо — родители, бабушки, дедушки и дальше. На каждой карточке написано, кем вам приходится этот человек. Нажмите на любого, в том числе на брата или сестру, — здесь же появится путь родства между вами.';
-    document.getElementById('meOut').innerHTML = drawPed(ME, ME).replace(/^<p class="kin-res">.*?<\/p>/, '');
+    document.getElementById('meOut').innerHTML = drawPed(ME, ME).replace(/^<p class="kin-res">.*?<\/p>/, ''); centerSel(document.getElementById('meOut'));
     if (scroll) setTimeout(() => meSec.scrollIntoView({behavior: 'smooth', block: 'start'}), 40);
     if (!sheet.hidden) closeSheet();
   }
